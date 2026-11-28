@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-28T18:51:06.241Z",
-  "updatedAt": 1795891866241,
+  "exportedAt": "2026-11-28T18:54:55.672Z",
+  "updatedAt": 1795892095672,
   "daily": {
     "categories": [
       {
@@ -851,6 +851,36 @@
         "memo": "",
         "time": "",
         "createdAt": 1795891866241
+      },
+      {
+        "id": "todo_1795891887688_38r7l",
+        "title": "휴일고려",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-21",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795891887689
+      },
+      {
+        "id": "todo_1795892090608_r8dj5",
+        "title": "가천대 면접 1",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795892090608
+      },
+      {
+        "id": "todo_1795892095672_i19l7",
+        "title": "가천대 면접2",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-04",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795892095672
       }
     ]
   },
