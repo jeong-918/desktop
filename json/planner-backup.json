@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-28T18:49:55.560Z",
-  "updatedAt": 1795891795560,
+  "exportedAt": "2026-11-28T18:51:06.241Z",
+  "updatedAt": 1795891866241,
   "daily": {
     "categories": [
       {
@@ -811,6 +811,46 @@
         "memo": "",
         "time": "",
         "createdAt": 1795891795560
+      },
+      {
+        "id": "todo_1795891806072_72lon",
+        "title": "미강고 시험시작",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-08",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795891806072
+      },
+      {
+        "id": "todo_1795891818488_c3bed",
+        "title": "미강고 종료 / 휴일고려",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-14",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795891818488
+      },
+      {
+        "id": "todo_1795891861329_g0fy8",
+        "title": "미사고 종료",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-10",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795891861329
+      },
+      {
+        "id": "todo_1795891866241_t8bpq",
+        "title": "휴일고려",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-11",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795891866241
       }
     ]
   },
