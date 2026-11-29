@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-28T10:43:04.578Z",
+  "exportedAt": "2026-11-29T02:45:54.894Z",
   "version": 3,
   "data": {
     "students": [
@@ -11677,6 +11677,13 @@
         "studentId": "stu_muuvk470gwfd",
         "date": "2026-11-27",
         "content": "오전 등원 지각 벌점 1점",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mx0a7vd4r1zc",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-11-27",
+        "content": "오전 등원 지각 벌점 1점  (누적 3점)",
         "scope": "week"
       }
     ],
