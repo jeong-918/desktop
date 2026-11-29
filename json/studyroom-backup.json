@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T02:50:34.559Z",
+  "exportedAt": "2026-11-29T02:52:03.227Z",
   "version": 3,
   "data": {
     "students": [
@@ -11152,6 +11152,30 @@
         "end": "15:00",
         "minutes": 60,
         "note": ""
+      },
+      {
+        "id": "log_mx18sfc0z8t4",
+        "studentId": "stu_mwuet65bj030",
+        "date": "2026-11-28",
+        "subject": "기타",
+        "type": "기타학습",
+        "eval": "학습완료",
+        "start": "19:00",
+        "end": "21:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx18sqb2iq8l",
+        "studentId": "stu_mwuet65bj030",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "보완필요",
+        "start": "21:00",
+        "end": "22:00",
+        "minutes": 60,
+        "note": ""
       }
     ],
     "counseling": [
@@ -11720,6 +11744,13 @@
         "studentId": "stu_mvxa04ymfwd2",
         "date": "2026-11-27",
         "content": "오전 등원 지각 벌점 1점  (누적 3점)",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mx18toywxgud",
+        "studentId": "stu_mwuet65bj030",
+        "date": "2026-11-28",
+        "content": "첫주 진행사항에 대한 적응 및 그간 진행해본 경험과 비교해서 안착여부를 인터뷰를 통해 확인했습니다.",
         "scope": "week"
       }
     ],
