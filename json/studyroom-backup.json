@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T03:56:24.053Z",
+  "exportedAt": "2026-11-29T03:59:28.303Z",
   "version": 3,
   "data": {
     "students": [
@@ -11667,6 +11667,30 @@
         "start": "19:00",
         "end": "19:50",
         "minutes": 50,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b4ojje7i9",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-11-28",
+        "subject": "국어",
+        "type": "복습+문풀",
+        "eval": "학습완료",
+        "start": "20:00",
+        "end": "22:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b8fsluub1",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-11-28",
+        "subject": "국어",
+        "type": "복습",
+        "eval": "학습완료",
+        "start": "10:00",
+        "end": "12:00",
+        "minutes": 120,
         "note": ""
       }
     ],
