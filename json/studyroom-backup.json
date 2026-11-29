@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T04:01:53.816Z",
+  "exportedAt": "2026-11-29T04:06:09.814Z",
   "version": 3,
   "data": {
     "students": [
@@ -11799,6 +11799,42 @@
         "start": "16:20",
         "end": "17:00",
         "minutes": 40,
+        "note": ""
+      },
+      {
+        "id": "log_mx1bc3x1neom",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-11-28",
+        "subject": "사회",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "10:20",
+        "end": "11:00",
+        "minutes": 40,
+        "note": ""
+      },
+      {
+        "id": "log_mx1bcd121knr",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-11-28",
+        "subject": "지학",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "11:00",
+        "end": "12:00",
+        "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mx1bh1k9zmf6",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-11-28",
+        "subject": "사회",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "13:00",
+        "end": "14:00",
+        "minutes": 60,
         "note": ""
       }
     ],
