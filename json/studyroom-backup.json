@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T02:57:46.845Z",
+  "exportedAt": "2026-11-29T02:58:46.042Z",
   "version": 3,
   "data": {
     "students": [
@@ -11259,6 +11259,42 @@
         "start": "10:00",
         "end": "12:00",
         "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx191d21nf6z",
+        "studentId": "stu_mvxa0b80pl0k",
+        "date": "2026-11-28",
+        "subject": "영어",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "13:00",
+        "end": "13:30",
+        "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_mx19203cvz1l",
+        "studentId": "stu_mvxa0b80pl0k",
+        "date": "2026-11-28",
+        "subject": "국어",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "13:30",
+        "end": "14:00",
+        "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_mx192d7pdo2e",
+        "studentId": "stu_mvxa0b80pl0k",
+        "date": "2026-11-28",
+        "subject": "사회",
+        "type": "복습+문풀",
+        "eval": "보완필요",
+        "start": "14:00",
+        "end": "17:00",
+        "minutes": 180,
         "note": ""
       }
     ],
