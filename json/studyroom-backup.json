@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T03:13:04.470Z",
+  "exportedAt": "2026-11-29T03:14:04.918Z",
   "version": 3,
   "data": {
     "students": [
@@ -11391,6 +11391,42 @@
         "start": "20:00",
         "end": "20:30",
         "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_mx19l6ywevr1",
+        "studentId": "stu_mvxa0qh4w0xv",
+        "date": "2026-11-28",
+        "subject": "사회",
+        "type": "기타학습",
+        "eval": "학습완료",
+        "start": "21:00",
+        "end": "22:00",
+        "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mx19lwc6vagm",
+        "studentId": "stu_mvxa1j4qx0kd",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "인강+문풀",
+        "eval": "학습완료",
+        "start": "10:00",
+        "end": "12:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx19m2g2nlh2",
+        "studentId": "stu_mvxa1j4qx0kd",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "인강+문풀",
+        "eval": "학습완료",
+        "start": "13:00",
+        "end": "14:00",
+        "minutes": 60,
         "note": ""
       }
     ],
