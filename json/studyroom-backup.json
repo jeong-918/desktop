@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T03:59:28.303Z",
+  "exportedAt": "2026-11-29T04:00:53.163Z",
   "version": 3,
   "data": {
     "students": [
@@ -11688,6 +11688,66 @@
         "subject": "국어",
         "type": "복습",
         "eval": "학습완료",
+        "start": "10:00",
+        "end": "12:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b8toqw5sy",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "13:00",
+        "end": "16:30",
+        "minutes": 210,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b95dg6zn6",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "16:30",
+        "end": "17:00",
+        "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b9e4ldw9h",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "20:30",
+        "minutes": 150,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b9leknedp",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-11-28",
+        "subject": "영어",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "20:30",
+        "end": "22:00",
+        "minutes": 90,
+        "note": ""
+      },
+      {
+        "id": "log_mx1ba96qw95n",
+        "studentId": "stu_mvx9zk6negj6",
+        "date": "2026-11-28",
+        "subject": "한국사",
+        "type": "복습+문풀",
+        "eval": "보완필요",
         "start": "10:00",
         "end": "12:00",
         "minutes": 120,
