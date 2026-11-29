@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-29T13:37:18.722Z",
-  "updatedAt": 1795959438722,
+  "exportedAt": "2026-11-29T15:55:04.091Z",
+  "updatedAt": 1795967704091,
   "daily": {
     "categories": [
       {
@@ -921,6 +921,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1795928146831
+      },
+      {
+        "id": "todo_1795967704091_21wob",
+        "title": "일본어 필사책 2권 사기",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795967704091
       }
     ]
   },
