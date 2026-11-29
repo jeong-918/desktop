@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-28T18:54:55.672Z",
-  "updatedAt": 1795892095672,
+  "exportedAt": "2026-11-29T04:41:42.835Z",
+  "updatedAt": 1795927302835,
   "daily": {
     "categories": [
       {
@@ -777,7 +777,7 @@
         "title": "선우쌤 학원 가천대 면접 구글양식 재정리",
         "categoryId": "cat_1792046741546",
         "date": "2026-11-29",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795864170459
