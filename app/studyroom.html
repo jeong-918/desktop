@@ -27,10 +27,12 @@
     };
   </script>
   <style>
+    * { box-sizing: border-box; }
     html, body { font-family: Pretendard, sans-serif; background: #eef1f6; }
     .view { display: none; }
     .view.active { display: block; }
-    .nav-btn.active { background: #c9a227; color: #14213d; }
+    .nav-btn.active { background: #c9a227; color: #14213d; font-weight: 700; }
+    .sidebar-collapsed #app-sidebar { display: none; }
     .sch-input { width: 4.6rem; text-align: center; font-size: 12px; }
     .sch-input:focus { outline: 2px solid #c9a227; outline-offset: -1px; background: #fffbeb; }
     .sticky-col { position: sticky; left: 0; background: #fff; z-index: 2; }
@@ -39,65 +41,107 @@
     .sch-scroll .sticky-col { z-index: 4; }
     .sch-scroll thead .sticky-col { z-index: 5; background: #14213d; }
     .sch-fit { width: 100%; table-layout: fixed; }
-    .sch-fit .sch-input { width: 100%; min-width: 0; font-size: 11px; padding: 2px; }
+    .sch-fit .sch-input { width: 100%; min-width: 0; font-size: 11px; padding: 2px 1px; }
     .consult-box { min-height: 180px; }
     .break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
-    .chart-box { position: relative; height: 240px; }
-    .chart-box.sm { height: 180px; }
+    .chart-box { position: relative; height: 210px; }
+    .chart-box.sm { height: 165px; }
+    .chart-box.donut { height: 225px; }
     .chart-box.lg { height: 280px; }
-    @page { size: A4; margin: 10mm; }
+    .report-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .report-kpi {
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #14213d;
+      border-radius: 8px;
+      padding: 8px 6px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .report-kpi.accent { border-top-color: #c9a227; }
+    .report-opinion {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #14213d;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      min-height: 54px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-size: 11px;
+      color: #1e293b;
+    }
+    @page { size: A4; margin: 8mm; }
     @media print {
-      body { background: #fff !important; }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
       .no-print { display: none !important; }
       main, aside { display: none !important; }
-      #print-root { display: block !important; box-shadow: none !important; }
+      #print-root { display: block !important; box-shadow: none !important; margin: 0 !important; }
+      #print-root .a4-sheet { width: 100% !important; min-height: auto !important; padding: 4mm !important; box-shadow: none !important; }
     }
     .a4-sheet {
       width: 210mm;
       min-height: 297mm;
       background: #fff;
-      color: #111;
-      padding: 12mm;
+      color: #111827;
+      padding: 11mm 12mm;
       box-sizing: border-box;
     }
-    .heat { height: 18px; border-radius: 3px; }
+    .heat { height: 20px; border-radius: 4px; font-weight: 600; }
   </style>
 </head>
 <body class="min-h-screen text-slate-800">
   <div class="flex min-h-screen">
-    <aside class="no-print w-64 shrink-0 bg-navy-900 text-white flex flex-col h-screen sticky top-0">
-      <div class="px-5 py-6 border-b border-white/10">
-        <p class="text-gold text-xs tracking-widest font-semibold">ACADEMY SUITE</p>
-        <h1 class="text-lg font-bold mt-1 leading-snug">학습관리 통합 시스템</h1>
-        <p class="text-white/60 text-xs mt-2" id="today-label"></p>
+    <aside id="app-sidebar" class="no-print w-64 shrink-0 bg-navy-900 text-white flex flex-col h-screen sticky top-0">
+      <div class="px-5 py-5 border-b border-white/10">
+        <p class="text-gold text-[11px] tracking-widest font-semibold">ACADEMY SUITE</p>
+        <h1 class="text-lg font-bold mt-0.5 leading-snug">학습관리 통합 시스템</h1>
+        <p class="text-white/60 text-xs mt-1.5" id="today-label"></p>
       </div>
-      <nav class="flex-1 min-h-0 p-3 space-y-1 text-sm overflow-y-auto" id="side-nav"></nav>
-      <div class="p-4 border-t border-white/10 space-y-2 text-xs">
-        <button id="btn-export" class="w-full bg-white/10 hover:bg-white/20 rounded-lg py-2 transition"><i class="fa-solid fa-download mr-1"></i>데이터 백업</button>
-        <label class="w-full bg-white/10 hover:bg-white/20 rounded-lg py-2 transition block text-center cursor-pointer">
-          <i class="fa-solid fa-upload mr-1"></i>데이터 복원
-          <input id="btn-import" type="file" accept="application/json" class="hidden" />
-        </label>
-        <button id="btn-sync-pull" class="w-full bg-white/10 hover:bg-white/20 rounded-lg py-2 transition" title="GitHub 서버 백업으로 이 기기 데이터 교체"><i class="fa-solid fa-cloud-arrow-down mr-1"></i>서버 동기화</button>
-        <button id="btn-sync-push" class="w-full bg-white/10 hover:bg-white/20 rounded-lg py-2 transition" title="지금 GitHub(json/studyroom-backup.json)에 업로드"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>서버 업로드</button>
-        <button id="btn-sync-settings" class="w-full bg-white/10 hover:bg-white/20 rounded-lg py-2 transition" title="GitHub 유지 + Firebase 추가"><i class="fa-solid fa-gear mr-1"></i>자동동기화 설정</button>
+      <nav class="flex-1 min-h-0 p-2.5 space-y-0.5 text-sm overflow-y-auto" id="side-nav"></nav>
+      <div class="p-3 border-t border-white/10 space-y-2 text-xs">
+        <div id="sync-badge" class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-[11px] text-white/75" title="자동동기화 상태">
+          <span id="sync-badge-dot" class="inline-block w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="sync-badge-text" class="truncate">동기화 대기</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btn-sync-pull" class="bg-white/10 hover:bg-white/20 rounded-lg py-2 px-2 transition truncate" title="GitHub 서버 백업으로 이 기기 데이터 교체"><i class="fa-solid fa-cloud-arrow-down mr-1"></i>동기화</button>
+          <button id="btn-sync-push" class="bg-gold/90 hover:bg-gold text-navy-900 font-semibold rounded-lg py-2 px-2 transition truncate" title="지금 GitHub(json/studyroom-backup.json)에 업로드"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>업로드</button>
+          <button id="btn-export" class="bg-white/10 hover:bg-white/20 rounded-lg py-1.5 px-2 transition truncate"><i class="fa-solid fa-download mr-1"></i>백업</button>
+          <label class="bg-white/10 hover:bg-white/20 rounded-lg py-1.5 px-2 transition block text-center cursor-pointer truncate">
+            <i class="fa-solid fa-upload mr-1"></i>복원
+            <input id="btn-import" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+        <button id="btn-sync-settings" class="w-full bg-white/5 hover:bg-white/15 border border-white/10 rounded-lg py-1.5 transition text-white/80" title="GitHub 유지 + Firebase 추가"><i class="fa-solid fa-gear mr-1"></i>자동동기화 설정</button>
       </div>
     </aside>
 
     <main class="flex-1 min-w-0">
-      <header class="no-print bg-white border-b px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="view-title" class="text-xl font-bold text-navy-900">대시보드</h2>
-          <p id="view-sub" class="text-sm text-slate-500">선택 날짜의 업무와 전날 미확인 건을 확인합니다.</p>
+      <header class="no-print bg-white border-b px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="btn-toggle-sidebar" type="button" class="h-9 w-9 shrink-0 rounded-lg border hover:bg-slate-50 text-slate-600" title="사이드바 접기/펼치기">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="view-title" class="text-lg sm:text-xl font-bold text-navy-900 truncate">대시보드</h2>
+            <p id="view-sub" class="text-xs sm:text-sm text-slate-500 truncate">선택 날짜의 업무와 전날 미확인 건을 확인합니다.</p>
+          </div>
         </div>
-        <div id="date-nav" class="flex items-center gap-2">
+        <div id="date-nav" class="flex items-center gap-1.5 sm:gap-2">
           <button id="btn-prev" class="h-9 w-9 rounded-lg border hover:bg-slate-50"><i class="fa-solid fa-chevron-left"></i></button>
-          <input id="anchor-date" type="date" class="border rounded-lg px-3 py-1.5 text-sm" />
+          <input id="anchor-date" type="date" class="border rounded-lg px-2.5 py-1.5 text-sm" />
           <button id="btn-next" class="h-9 w-9 rounded-lg border hover:bg-slate-50"><i class="fa-solid fa-chevron-right"></i></button>
-          <button id="btn-today" class="px-3 h-9 rounded-lg bg-navy-900 text-white text-sm">오늘</button>
+          <button id="btn-today" class="px-3 h-9 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm transition">오늘</button>
         </div>
       </header>
-      <div class="p-6">
+      <div class="p-4 sm:p-6">
         <section class="view active" id="view-dashboard"></section>
         <section class="view" id="view-students"></section>
         <section class="view" id="view-schedule"></section>
@@ -113,6 +157,7 @@
       </div>
     </main>
   </div>
+
   <!-- GitHub + Firebase 동기화 설정 -->
   <div id="sync-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 no-print" style="background:rgba(15,23,42,.55);">
     <div class="bg-white rounded-2xl w-full max-w-2xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -124,14 +169,14 @@
         <p class="text-sm font-bold text-navy-900 mb-3"><i class="fa-brands fa-github mr-1"></i>GitHub 동기화 (기존 유지)</p>
         <label class="block text-xs font-bold text-slate-600 mb-1.5">Access Token (fine-grained)</label>
         <input id="sync-token-input" type="password" placeholder="github_pat_..." class="w-full border rounded-lg px-3 py-2.5 text-sm mb-1.5" />
-        <p class="text-[11px] text-slate-400 leading-5 mb-3">기존 desktop 저장소용 토큰을 그대로 사용하세요. 토큰은 이 기기 브라우저에만 저장됩니다. 왼쪽의 서버 동기화·서버 업로드는 이전과 같이 GitHub만 다룹니다.</p>
+        <p class="text-[11px] text-slate-400 leading-5 mb-3">기존 desktop 저장소용 토큰을 그대로 사용하세요. 토큰은 이 기기 브라우저에만 저장됩니다. 토큰이 있으면 동기화 시 GitHub API에서 최신 백업을 바로 읽어옵니다.</p>
         <label class="flex items-center gap-2.5 bg-slate-50 border rounded-xl p-3 text-sm cursor-pointer">
           <input id="sync-auto-input" type="checkbox" class="w-4 h-4" />
           <span class="font-semibold text-slate-700">GitHub 자동 백업 (수정 후 5초 뒤 업로드)</span>
         </label>
       </div>
       <div class="border rounded-xl p-4 mb-4">
-        <p class="text-sm font-bold text-navy-900 mb-1"><i class="fa-solid fa-fire mr-1 text-amber-500"></i>Firebase 동기화 (추가)</p>
+        <p class="text-sm font-bold text-navy-900 mb-1"><i class="fa-solid fa-fire mr-1 text-gold"></i>Firebase 동기화 (추가)</p>
         <p class="text-[11px] text-slate-500 leading-5 mb-3">아직 가입 전이어도 앱은 그대로 동작합니다. 프로젝트 생성 후 값만 넣으면 GitHub과 별도로 Realtime Database에 동기화됩니다. 이 설정은 백업 파일에 포함되지 않고 이 브라우저에만 저장됩니다.</p>
         <label class="flex items-center gap-2.5 bg-amber-50 border border-amber-100 rounded-xl p-3 text-sm cursor-pointer mb-3">
           <input id="fb-enabled-input" type="checkbox" class="w-4 h-4" />
@@ -151,8 +196,8 @@
         </label>
         <div class="flex flex-wrap gap-2 mb-3">
           <button id="fb-test-btn" type="button" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50">연결 테스트</button>
-          <button id="fb-push-btn" type="button" class="text-sm bg-amber-500 text-white rounded-lg px-3 py-2 hover:bg-amber-600">Firebase 업로드</button>
-          <button id="fb-pull-btn" type="button" class="text-sm bg-navy-900 text-white rounded-lg px-3 py-2">Firebase 가져오기</button>
+          <button id="fb-push-btn" type="button" class="text-sm bg-gold text-navy-900 font-semibold rounded-lg px-3 py-2 hover:opacity-90">Firebase 업로드</button>
+          <button id="fb-pull-btn" type="button" class="text-sm bg-navy-900 text-white rounded-lg px-3 py-2 hover:bg-navy-800">Firebase 가져오기</button>
         </div>
         <pre class="text-[10px] bg-slate-900 text-slate-100 rounded-lg p-3 overflow-auto leading-4">Realtime Database 규칙 예시
 {
@@ -167,7 +212,7 @@
       <p id="sync-status-text" class="text-xs text-slate-500 bg-slate-50 rounded-lg px-3 py-2 mb-5">마지막 업로드: 기록 없음</p>
       <div class="flex justify-end gap-2">
         <button id="sync-cancel-btn" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">닫기</button>
-        <button id="sync-save-btn" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">저장</button>
+        <button id="sync-save-btn" class="px-5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold">저장</button>
       </div>
     </div>
   </div>
@@ -224,17 +269,18 @@
       let selectedStudentId = (seatedStudents()[0] || db.students[0] || {}).id || "";
       let reportStudentId = selectedStudentId;
       let statsPeriod = "week";
-      let counselScope = "week"; // 주간/월간 담임의견 분리
+      let counselScope = "week";
       let statsScope = "one";
       let charts = {};
-      let scheduleMode = "person"; // person | all. 두 화면은 같은 스케줄 칸을 사용
-      let scheduleDay = (new Date().getDay() + 6) % 7; // 월=0
+      let scheduleMode = "person";
+      let scheduleDay = (new Date().getDay() + 6) % 7;
       let consultStudentId = "";
       let consultEditId = "";
       let consultTypeFilter = "";
       let consultFrom = "";
       let consultTo = "";
       let consultListAll = false;
+      let studyEntryState = { date: "", start: "10:00", end: "11:00" };
 
       const $ = (sel) => document.querySelector(sel);
 
@@ -337,21 +383,49 @@
         });
         const other = total - rows.reduce((a, b) => a + b.minutes, 0);
         if (other > 0) rows.push({ label: "그 외(예습 등)", color: "#64748b", minutes: other, pct: total ? Math.round(other / total * 100) : 0 });
-        if (total && rows.length) rows[rows.length - 1].pct = Math.max(0, 100 - rows.slice(0, -1).reduce((a, b) => a + b.pct, 0));
+        if (total && rows.length) {
+          const sumPct = rows.reduce((a, b) => a + b.pct, 0);
+          const diff = 100 - sumPct;
+          if (diff !== 0) {
+            let maxIdx = -1;
+            let maxMin = 0;
+            rows.forEach((r, idx) => {
+              if (r.minutes > maxMin) { maxMin = r.minutes; maxIdx = idx; }
+            });
+            if (maxIdx >= 0) rows[maxIdx].pct = Math.max(0, rows[maxIdx].pct + diff);
+          }
+        }
         return { total, rows };
       }
       function mixBlock(logs, canvasId) {
         const pack = mixStats(logs);
-        return `<div class="border rounded p-2 mb-4">
-          <p class="text-xs font-bold mb-1">학습유형 비율</p>
-          <p class="text-[10px] text-slate-500 mb-1">순수공부시간 기준 · 강의수강(인강) / 과제(과제·수행) / 학습(복습·문제풀이·복습+문풀·인강+문풀) / 기타학습·오답정리·영단어 · 합계 ${fmtMin(pack.total)}</p>
-          <div class="chart-box sm"><canvas id="${canvasId}"></canvas></div>
-          ${pack.rows.map((r) => `<div class="flex justify-between text-[11px] border-b py-0.5"><span>${r.label}</span><span>${fmtMin(r.minutes)} · ${r.pct}%</span></div>`).join("")}
+        return `<div class="report-card mb-3">
+          <div class="flex justify-between items-baseline mb-1">
+            <p class="text-xs font-bold text-navy-900">학습유형 비율</p>
+            <p class="text-[10px] text-slate-500">순수공부시간 합계 ${fmtMin(pack.total)}</p>
+          </div>
+          <p class="text-[10px] text-slate-400 mb-2">강의수강(인강) / 과제(과제·수행) / 학습(복습·문제풀이·복습+문풀·인강+문풀) / 기타학습·오답정리·영단어</p>
+          <div class="grid grid-cols-12 gap-3 items-center">
+            <div class="col-span-5"><div class="chart-box sm"><canvas id="${canvasId}"></canvas></div></div>
+            <div class="col-span-7 space-y-1">
+              ${pack.rows.map((r) => `<div class="flex items-center justify-between text-[11px] border-b border-slate-100 py-1">
+                <span class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-sm shrink-0" style="background:${r.color}"></span><span>${r.label}</span></span>
+                <span class="font-semibold text-slate-700">${fmtMin(r.minutes)} · ${r.pct}%</span>
+              </div>`).join("")}
+            </div>
+          </div>
         </div>`;
       }
       function drawMix(id, logs) {
         const pack = mixStats(logs);
-        makeChart(id, { type: "doughnut", data: { labels: pack.rows.map((r) => r.label), datasets: [{ data: pack.rows.map((r) => r.minutes), backgroundColor: pack.rows.map((r) => r.color) }] }, options: { plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 9 } } } } } });
+        makeChart(id, {
+          type: "doughnut",
+          data: {
+            labels: pack.rows.map((r) => r.label),
+            datasets: [{ data: pack.rows.map((r) => r.minutes), backgroundColor: pack.rows.map((r) => r.color), borderWidth: 1, borderColor: "#fff" }]
+          },
+          options: { cutout: "58%", plugins: { legend: { display: false } } }
+        });
       }
       function studentMeta(id) {
         const s = db.students.find((x) => x.id === id);
@@ -380,7 +454,6 @@
       function normEval(v) {
         return EVAL_MIGRATE[v] || (EVALS.includes(v) ? v : "");
       }
-      // 해당 월에 걸친 월~일 주를 1주차부터 부여 (날짜/7 분할 금지)
       function monthWeeks(yy, mm) {
         const last = new Date(yy, mm, 0).getDate();
         const order = [];
@@ -458,7 +531,7 @@
           requests: [], workNotes: [], consultLogs: [], consultTypes: []
         });
       }
-      function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); scheduleAutoPush(); } // 데이터 변경 시 자동 업로드 예약
+      function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); scheduleAutoPush(); }
 
       function studentSelect(id, selected, list) {
         const arr = list || seatedStudents();
@@ -472,7 +545,7 @@
       function buildNav() {
         const nav = $("#side-nav");
         nav.innerHTML = NAV.map((item) => `
-          <button data-view="${item.id}" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition flex items-center gap-3 ${item.id === currentView ? "active" : ""}">
+          <button data-view="${item.id}" class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 transition flex items-center gap-3 ${item.id === currentView ? "active" : ""}">
             <i class="fa-solid ${item.icon} w-5 text-center"></i><span>${item.title}</span>
           </button>`).join("");
         nav.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -495,7 +568,13 @@
         if (bar) bar.classList.toggle("hidden", currentView === "schedule");
       }
       function subjectAxis() {
-        return { y: yPlain(), x: { ticks: { maxRotation: 45, minRotation: 0, autoSkip: false, font: { size: 9 } } } };
+        return {
+          y: yPlain(),
+          x: {
+            grid: { display: false },
+            ticks: { maxRotation: 40, minRotation: 0, autoSkip: false, font: { size: 9 } }
+          }
+        };
       }
       function render() {
         $("#today-label").textContent = toISO(new Date()) + " · " + ["일","월","화","수","목","금","토"][new Date().getDay()] + "요일";
@@ -512,8 +591,8 @@
 
       function kpi(label, value, icon, cls) {
         return `<div class="bg-white rounded-2xl border p-4 flex items-center gap-3">
-          <div class="h-11 w-11 rounded-xl ${cls} flex items-center justify-center"><i class="fa-solid ${icon}"></i></div>
-          <div><p class="text-xs text-slate-500">${label}</p><p class="text-lg font-bold text-navy-900">${value}</p></div>
+          <div class="h-11 w-11 rounded-xl ${cls} flex items-center justify-center shrink-0"><i class="fa-solid ${icon}"></i></div>
+          <div class="min-w-0"><p class="text-xs text-slate-500 truncate">${label}</p><p class="text-lg font-bold text-navy-900 truncate">${value}</p></div>
         </div>`;
       }
       function subjectBars(logs) {
@@ -545,7 +624,7 @@
       }
       function checkBtn(kind, id, checked) {
         if (checked) return `<span class="text-[11px] text-emerald-600 font-semibold"><i class="fa-solid fa-check mr-1"></i>확인됨</span>`;
-        return `<button data-kind="${kind}" data-check="${id}" class="text-xs bg-navy-900 text-white rounded px-2 py-1">근무자 확인</button>`;
+        return `<button data-kind="${kind}" data-check="${id}" class="text-xs bg-navy-900 hover:bg-navy-800 text-white rounded px-2 py-1 transition">근무자 확인</button>`;
       }
       function bindCheck(root, onDone) {
         root.querySelectorAll("[data-check]").forEach((btn) => {
@@ -580,7 +659,7 @@
         $("#view-dashboard").innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
             ${kpi("선택일 출석 기록", checked + " / " + seatedStudents().length + "명", "fa-user-check", "bg-emerald-50 text-emerald-700")}
-            ${kpi("이번 주 순수공부", fmtMin(weekMin), "fa-clock", "bg-indigo-50 text-indigo-700")}
+            ${kpi("이번 주 순수공부", fmtMin(weekMin), "fa-clock", "bg-slate-100 text-navy-900")}
             ${kpi("선택일 미확인", (reqPack.todayItems.filter((x) => !x.checked).length + workPack.todayItems.filter((x) => !x.checked).length) + "건", "fa-bell", "bg-amber-50 text-amber-700")}
             ${kpi("전날 미확인", unconf + "건", "fa-circle-exclamation", "bg-rose-50 text-rose-700")}
           </div>
@@ -595,7 +674,7 @@
                     <p class="text-sm font-semibold truncate">${escapeHtml(studentName(s.id))}</p>
                     <p class="text-[11px] text-slate-400 truncate">${escapeHtml(s.school || "-")}</p>
                     <p class="mt-2 text-xs"><span class="px-2 py-0.5 rounded-full ${ATTEND_COLOR[rec?.status] || "bg-slate-100 text-slate-500"}">${rec?.status || "미기록"}</span></p>
-                                      </div>`).join("")}
+                  </div>`).join("")}
               </div>
             </div>
             <div class="bg-white rounded-2xl border p-5">
@@ -615,7 +694,7 @@
           <div class="border rounded-xl p-3 mb-2 ${!item.checked && badge ? "bg-rose-50/50" : ""}">
             <div class="flex justify-between items-center gap-2">
               <div class="flex items-center gap-2">
-                ${item.kind ? `<span class="text-[11px] px-2 py-0.5 rounded-full ${item.kind === "협조" ? "bg-indigo-100 text-indigo-700" : "bg-slate-100"}">${item.kind}</span>` : ""}
+                ${item.kind ? `<span class="text-[11px] px-2 py-0.5 rounded-full ${item.kind === "협조" ? "bg-navy-900/10 text-navy-900 font-semibold" : "bg-slate-100"}">${item.kind}</span>` : ""}
                 <span class="text-xs text-slate-400">${item.studentId ? studentName(item.studentId) : (item.kind ? item.date : "전체")}</span>
                 ${badge ? `<span class="text-[10px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded">${badge}</span>` : ""}
               </div>
@@ -639,15 +718,15 @@
         const list = rosterStudents();
         $("#view-students").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4">
-            <p class="text-sm font-semibold mb-2">신규 입반</p>
-            <div class="flex flex-wrap gap-2 items-end">
-              <label class="text-sm">이름<input id="new-name" maxlength="20" class="border rounded-lg px-2 py-1.5 block" /></label>
-              <label class="text-sm">학교<input id="new-school" maxlength="30" class="border rounded-lg px-2 py-1.5 block" /></label>
-              <label class="text-sm">학년<input id="new-grade" maxlength="12" class="border rounded-lg px-2 py-1.5 block" placeholder="예: 고2" /></label>
-              <label class="text-sm">자리<select id="new-seat" class="border rounded-lg px-2 py-1.5 block"><option value="">나중에</option>${freeSeats().map((n) => `<option value="${n}">${n}번</option>`).join("")}</select></label>
-              <button id="add-student" type="button" class="bg-navy-900 text-white rounded-lg px-3 py-2 text-sm">명단 추가</button>
+            <p class="text-sm font-bold text-navy-900 mb-2.5">신규 입반</p>
+            <div class="flex flex-wrap gap-2.5 items-end">
+              <label class="text-xs font-medium text-slate-600">이름<input id="new-name" maxlength="20" class="border rounded-lg px-2.5 py-1.5 text-sm block mt-1" /></label>
+              <label class="text-xs font-medium text-slate-600">학교<input id="new-school" maxlength="30" class="border rounded-lg px-2.5 py-1.5 text-sm block mt-1" /></label>
+              <label class="text-xs font-medium text-slate-600">학년<input id="new-grade" maxlength="12" class="border rounded-lg px-2.5 py-1.5 text-sm block mt-1" placeholder="예: 고2" /></label>
+              <label class="text-xs font-medium text-slate-600">자리<select id="new-seat" class="border rounded-lg px-2.5 py-1.5 text-sm block mt-1 bg-white"><option value="">나중에</option>${freeSeats().map((n) => `<option value="${n}">${n}번</option>`).join("")}</select></label>
+              <button id="add-student" type="button" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-3.5 py-2 text-sm transition">명단 추가</button>
             </div>
-            <p class="text-xs text-slate-400 mt-2">배치된 학생만 출석·스케줄·학습 입력이 됩니다. 해제해도 기록은 남고, 다시 배치하면 그 자리에서 이어집니다. 새 학생은 기존 칸 이름을 덮어쓰지 말고 명단에 추가하세요.</p>
+            <p class="text-xs text-slate-400 mt-2.5">배치된 학생만 출석·스케줄·학습 입력이 됩니다. 해제해도 기록은 남고, 다시 배치하면 그 자리에서 이어집니다. 새 학생은 기존 칸 이름을 덮어쓰지 말고 명단에 추가하세요.</p>
           </div>
           <div class="bg-white rounded-2xl border overflow-hidden">
             <div class="px-5 py-3 border-b text-sm text-slate-500">배치 ${seated.length} / ${MAX_STUDENTS} · 명단 ${list.length}명</div>
@@ -660,8 +739,8 @@
                     <td class="px-3 py-2"><input data-stu="${s.id}" data-f="name" maxlength="20" value="${escapeHtml(s.name)}" class="border rounded-lg px-2 py-1.5 w-full" /></td>
                     <td class="px-3 py-2"><input data-stu="${s.id}" data-f="school" maxlength="30" value="${escapeHtml(s.school)}" class="border rounded-lg px-2 py-1.5 w-full" /></td>
                     <td class="px-3 py-2"><input data-stu="${s.id}" data-f="grade" maxlength="12" value="${escapeHtml(s.grade)}" class="border rounded-lg px-2 py-1.5 w-full" /></td>
-                    <td class="px-3 py-2"><select data-assign="${s.id}" class="border rounded-lg px-2 py-1.5"><option value="">선택</option>${freeSeats(s.id).concat(s.seat ? [s.seat] : []).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b).map((n) => `<option value="${n}" ${s.seat === n ? "selected" : ""}>${n}번</option>`).join("")}</select></td>
-                    <td class="px-3 py-2 whitespace-nowrap"><button type="button" data-clear="${s.id}" class="text-xs border rounded px-2 py-1">해제</button> <button type="button" data-remove="${s.id}" class="text-xs text-rose-600 border rounded px-2 py-1">삭제</button></td>
+                    <td class="px-3 py-2"><select data-assign="${s.id}" class="border rounded-lg px-2 py-1.5 bg-white"><option value="">선택</option>${freeSeats(s.id).concat(s.seat ? [s.seat] : []).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b).map((n) => `<option value="${n}" ${s.seat === n ? "selected" : ""}>${n}번</option>`).join("")}</select></td>
+                    <td class="px-3 py-2 whitespace-nowrap"><button type="button" data-clear="${s.id}" class="text-xs border rounded px-2 py-1 hover:bg-slate-50">해제</button> <button type="button" data-remove="${s.id}" class="text-xs text-rose-600 border rounded px-2 py-1 hover:bg-rose-50">삭제</button></td>
                   </tr>`).join("") : `<tr><td colspan="6" class="px-3 py-8 text-center text-slate-400">등록된 학생이 없습니다.</td></tr>`}
               </tbody>
             </table></div>
@@ -724,7 +803,6 @@
         }
         return db.schedules[sid];
       }
-      // 개인별·전체 인원이 같은 칸을 읽고 쓴다
       function getSchCell(sid, day, hour) {
         if (!sid) return "";
         const g = routineGrid(sid);
@@ -779,6 +857,7 @@
       function commitSchInput(inp) {
         if (!inp || inp.disabled) return;
         inp.value = Array.from(inp.value).slice(0, 5).join("");
+        inp.title = inp.value;
         setSchCell(inp.dataset.sid, inp.dataset.day, inp.dataset.hour, inp.value);
         save();
       }
@@ -800,13 +879,13 @@
       function renderSchedule() {
         if (!seatedStudents().find((s) => s.id === selectedStudentId)) selectedStudentId = (seatedStudents()[0] || {}).id || "";
         const cols = seatColumns();
-        const modeBtn = (id, label) => '<button type="button" data-sch-mode="' + id + '" class="px-3 py-2 text-sm ' + (scheduleMode === id ? "bg-navy-900 text-white" : "bg-white text-slate-700") + '">' + label + "</button>";
-        const dayBtn = (i) => '<button type="button" data-sch-day="' + i + '" class="px-3 py-2 text-sm ' + (scheduleDay === i ? "bg-gold text-navy-900 font-semibold" : "bg-white") + '">' + DAYS[i] + "</button>";
+        const modeBtn = (id, label) => '<button type="button" data-sch-mode="' + id + '" class="px-3 py-2 text-sm ' + (scheduleMode === id ? "bg-navy-900 text-white" : "bg-white text-slate-700 hover:bg-slate-50") + '">' + label + "</button>";
+        const dayBtn = (i) => '<button type="button" data-sch-day="' + i + '" class="px-3 py-2 text-sm ' + (scheduleDay === i ? "bg-gold text-navy-900 font-semibold" : "bg-white hover:bg-slate-50") + '">' + DAYS[i] + "</button>";
         const personHead = DAYS.map((d) => '<th class="px-2 py-2 text-center">' + d + "</th>").join("");
         const personBody = HOURS.map((h, ri) => {
           const cells = DAYS.map((_, di) => {
             const val = getSchCell(selectedStudentId, di, h);
-            return '<td class="px-1 py-1 text-center"><input maxlength="5" autocomplete="off" data-sid="' + selectedStudentId + '" data-day="' + di + '" data-hour="' + h + '" data-row="' + ri + '" data-col="' + di + '" data-maxrow="' + (HOURS.length - 1) + '" data-maxcol="6" value="' + escapeHtml(val) + '" class="sch-input border rounded px-1 py-1" ' + (selectedStudentId ? "" : "disabled") + " /></td>";
+            return '<td class="px-1 py-1 text-center"><input maxlength="5" autocomplete="off" title="' + escapeHtml(val) + '" data-sid="' + selectedStudentId + '" data-day="' + di + '" data-hour="' + h + '" data-row="' + ri + '" data-col="' + di + '" data-maxrow="' + (HOURS.length - 1) + '" data-maxcol="6" value="' + escapeHtml(val) + '" class="sch-input border rounded px-1 py-1" ' + (selectedStudentId ? "" : "disabled") + " /></td>";
           }).join("");
           return '<tr class="border-t"><td class="px-2 py-1 font-semibold bg-slate-50 whitespace-nowrap text-center sticky-col">' + pad(h) + ":00–" + pad(h + 1) + ":00</td>" + cells + "</tr>";
         }).join("");
@@ -814,18 +893,18 @@
         const allBody = HOURS.map((h, ri) => {
           const cells = cols.map((s, ci) => {
             const val = s.empty ? "" : getSchCell(s.id, scheduleDay, h);
-            return '<td class="px-0.5 py-0.5 text-center"><input maxlength="5" autocomplete="off" data-sid="' + s.id + '" data-day="' + scheduleDay + '" data-hour="' + h + '" data-row="' + ri + '" data-col="' + ci + '" data-maxrow="' + (HOURS.length - 1) + '" data-maxcol="' + (MAX_STUDENTS - 1) + '" value="' + escapeHtml(val) + '" class="sch-input border rounded" ' + (s.empty ? "disabled" : "") + " /></td>";
+            return '<td class="px-0.5 py-0.5 text-center"><input maxlength="5" autocomplete="off" title="' + escapeHtml(val) + '" data-sid="' + s.id + '" data-day="' + scheduleDay + '" data-hour="' + h + '" data-row="' + ri + '" data-col="' + ci + '" data-maxrow="' + (HOURS.length - 1) + '" data-maxcol="' + (MAX_STUDENTS - 1) + '" value="' + escapeHtml(val) + '" class="sch-input border rounded" ' + (s.empty ? "disabled" : "") + " /></td>";
           }).join("");
           return '<tr class="border-t"><td class="px-1 py-1 font-semibold bg-slate-50 text-center sticky-col whitespace-nowrap">' + pad(h) + "</td>" + cells + "</tr>";
         }).join("");
         $("#view-schedule").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4 flex flex-wrap gap-3 items-center">
             <div class="inline-flex rounded-lg border overflow-hidden">${modeBtn("person", "개인별")}${modeBtn("all", "전체 인원")}</div>
-            ${scheduleMode === "person" ? `<label class="text-sm">학생</label>${studentSelect("sch-student", selectedStudentId)}` : `<div class="inline-flex rounded-lg border overflow-hidden">${DAYS.map((_, i) => dayBtn(i)).join("")}</div>`}
+            ${scheduleMode === "person" ? `<label class="text-sm text-slate-600">학생</label>${studentSelect("sch-student", selectedStudentId)}` : `<div class="inline-flex rounded-lg border overflow-hidden">${DAYS.map((_, i) => dayBtn(i)).join("")}</div>`}
             <span class="text-xs text-slate-400">같은 루틴 · 칸당 5글자 · 방향키·Tab·Enter</span>
             <button id="clear-routine" class="ml-auto text-sm border rounded-lg px-3 py-2 hover:bg-rose-50 text-rose-600">${scheduleMode === "person" ? "이 학생 비우기" : "이 요일 전체 비우기"}</button>
           </div>
-          <p class="text-xs text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-lg px-3 py-2 mb-3">개인별과 전체 인원은 같은 칸을 사용합니다. 한쪽에서 입력을 마치면 다른 화면을 열었을 때 바로 같은 내용이 보입니다.</p>
+          <p class="text-xs text-navy-900 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 mb-3">개인별과 전체 인원은 같은 칸을 사용합니다. 한쪽에서 입력을 마치면 다른 화면을 열었을 때 바로 같은 내용이 보입니다.</p>
           ${scheduleMigrated ? `<p class="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-3">이전 주차별 스케줄은 내용이 있는 가장 최근 주를 고정 루틴으로 가져왔습니다.</p>` : ""}
           ${scheduleMode === "person" ? `
           <div class="bg-white rounded-2xl border overflow-auto sch-scroll">
@@ -833,9 +912,9 @@
           </div>
           <p class="text-xs text-slate-400 mt-2">←→는 요일, ↑↓·Enter는 시간입니다. 여기 입력한 값은 전체 인원 화면의 같은 요일·시간에 반영됩니다.</p>` : `
           <div class="bg-white rounded-2xl border sch-scroll">
-            <table class="sch-fit text-xs"><thead class="bg-navy-900 text-white"><tr><th class="px-1 py-2 text-center sticky-col w-16">시간</th>${allHead}</tr></thead><tbody>${allBody}</tbody></table>
+            <table class="sch-fit text-xs"><thead class="bg-navy-900 text-white"><tr><th class="px-1 py-2 text-center sticky-col w-14">시간</th>${allHead}</tr></thead><tbody>${allBody}</tbody></table>
           </div>
-          <p class="text-xs text-slate-400 mt-2">${DAYS[scheduleDay]}요일 · 자리 1–${MAX_STUDENTS}. 여기서 고친 칸은 그 학생의 개인별 스케줄에도 바로 반영됩니다.</p>`}`;
+          <p class="text-xs text-slate-400 mt-2">${DAYS[scheduleDay]}요일 · 자리 1–${MAX_STUDENTS}. 칸 위에 마우스를 올리면 전체 글자가 보입니다.</p>`}`;
         $("#view-schedule").querySelectorAll("[data-sch-mode]").forEach((btn) => btn.addEventListener("click", () => {
           scheduleMode = btn.dataset.schMode;
           renderSchedule();
@@ -905,17 +984,18 @@
       function renderAttend() {
         const dates = weekDates(anchor);
         const today = toISO(new Date());
+        const todayInView = dates.some((d) => toISO(d) === today);
         const students = seatedStudents();
         const maxR = Math.max(0, students.length - 1);
         $('#view-attend').innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4 space-y-3">
-            <div class="flex flex-wrap gap-3 items-center"><span class="text-sm text-slate-500">${weekLabel(anchor)}</span><span class="text-xs bg-navy-900 text-white px-2 py-1 rounded">당일 일괄: ${today}</span></div>
+            <div class="flex flex-wrap gap-3 items-center"><span class="text-sm text-slate-500">${weekLabel(anchor)}</span><span class="text-xs bg-navy-900 text-white px-2.5 py-1 rounded">당일 일괄: ${today}</span>${todayInView ? '' : '<span class="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">현재 다른 주를 보고 있습니다 (일괄 버튼은 오늘 날짜에 적용)</span>'}</div>
             <div class="flex flex-wrap gap-2 items-center">
               <label class="text-sm flex items-center gap-2"><input id="chk-all" type="checkbox" /> 전체 선택</label>
-              <select id="bulk-status" class="border rounded-lg px-2 py-2 text-sm">${ATTEND.map((a) => `<option>${a}</option>`).join('')}</select>
-              <button type="button" id="bulk-apply" class="text-sm bg-indigo-600 text-white rounded-lg px-3 py-2">선택 학생 동일 적용</button>
-              <button type="button" id="fill-attend" class="text-sm bg-emerald-600 text-white rounded-lg px-3 py-2">전원 출석(입실)</button>
-              <button type="button" id="clear-attend" class="text-sm bg-slate-200 text-slate-800 rounded-lg px-3 py-2">전원 출석 해제</button>
+              <select id="bulk-status" class="border rounded-lg px-2 py-2 text-sm bg-white">${ATTEND.map((a) => `<option>${a}</option>`).join('')}</select>
+              <button type="button" id="bulk-apply" class="text-sm bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-3 py-2 transition">선택 학생 동일 적용</button>
+              <button type="button" id="fill-attend" class="text-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-3 py-2 transition">전원 출석(입실)</button>
+              <button type="button" id="clear-attend" class="text-sm border bg-slate-50 hover:bg-slate-100 text-slate-800 rounded-lg px-3 py-2 transition">전원 출석 해제</button>
             </div>
             <p class="text-xs text-slate-400">시간은 기록하지 않습니다. ←→·Tab은 요일 이동, ↑↓는 출석 유형 변경입니다.</p>
           </div>
@@ -923,19 +1003,28 @@
             <th class="px-2 py-2 sticky-col">선택</th><th class="px-3 py-2 sticky-col">학생</th>
             ${dates.map((d, i) => `<th class="px-3 py-2">${DAYS[i]} ${toISO(d).slice(5)}${toISO(d) === today ? ' · 당일' : ''}</th>`).join('')}
           </tr></thead><tbody>
-            ${students.map((s, ri) => `<tr class="border-t"><td class="px-2 py-2 sticky-col text-center"><input type="checkbox" class="stu-chk" data-sid="${s.id}" /></td><td class="px-3 py-2 sticky-col font-semibold whitespace-nowrap">${escapeHtml(studentName(s.id))}<div class="text-[10px] text-slate-400 font-normal">${escapeHtml(s.grade || '')}</div></td>${dates.map((d, ci) => { const iso = toISO(d); const rec = (db.attendance[s.id] || {})[iso] || { status: '' }; return `<td class="px-2 py-2"><select data-sid="${s.id}" data-date="${iso}" data-row="${ri}" data-col="${ci}" data-maxrow="${maxR}" data-maxcol="6" class="att-cell border rounded px-1 py-1 w-32"><option value="">미기록</option>${ATTEND.map((a) => `<option value="${a}" ${rec.status === a ? 'selected' : ''}>${a}</option>`).join('')}</select></td>`; }).join('')}</tr>`).join('')}
+            ${students.map((s, ri) => `<tr class="border-t"><td class="px-2 py-2 sticky-col text-center"><input type="checkbox" class="stu-chk" data-sid="${s.id}" /></td><td class="px-3 py-2 sticky-col font-semibold whitespace-nowrap">${escapeHtml(studentName(s.id))}<div class="text-[10px] text-slate-400 font-normal">${escapeHtml(s.grade || '')}</div></td>${dates.map((d, ci) => { const iso = toISO(d); const rec = (db.attendance[s.id] || {})[iso] || { status: '' }; return `<td class="px-2 py-2"><select data-sid="${s.id}" data-date="${iso}" data-row="${ri}" data-col="${ci}" data-maxrow="${maxR}" data-maxcol="6" class="att-cell border rounded px-1 py-1 w-32 bg-white"><option value="">미기록</option>${ATTEND.map((a) => `<option value="${a}" ${rec.status === a ? 'selected' : ''}>${a}</option>`).join('')}</select></td>`; }).join('')}</tr>`).join('')}
           </tbody></table></div>`;
         $('#view-attend').querySelectorAll('.att-cell').forEach((el) => el.addEventListener('change', () => { ensureAttend(el.dataset.sid, el.dataset.date).status = el.value; save(); }));
         bindAttendGrid($('#view-attend'));
         $('#chk-all').addEventListener('change', (e) => { $('#view-attend').querySelectorAll('.stu-chk').forEach((c) => { c.checked = e.target.checked; }); });
+        const confirmBulkDay = () => {
+          if (todayInView) return true;
+          return confirm('현재 보고 있는 주가 아닌 오늘(' + today + ') 출석에 적용됩니다. 계속할까요?');
+        };
         $('#bulk-apply').addEventListener('click', () => {
           const ids = Array.from($('#view-attend').querySelectorAll('.stu-chk:checked')).map((c) => c.dataset.sid);
           if (!ids.length) { alert('적용할 학생을 체크하세요.'); return; }
+          if (!confirmBulkDay()) return;
           const status = $('#bulk-status').value;
           ids.forEach((sid) => { ensureAttend(sid, today).status = status; });
           save(); renderAttend();
         });
-        $('#fill-attend').addEventListener('click', () => { seatedStudents().forEach((s) => { ensureAttend(s.id, today).status = '입실'; }); save(); renderAttend(); });
+        $('#fill-attend').addEventListener('click', () => {
+          if (!confirmBulkDay()) return;
+          seatedStudents().forEach((s) => { ensureAttend(s.id, today).status = '입실'; });
+          save(); renderAttend();
+        });
         $('#clear-attend').addEventListener('click', () => {
           if (!confirm('당일(' + today + ') 전원 출석 기록을 해제할까요?')) return;
           seatedStudents().forEach((s) => { if (db.attendance[s.id]) db.attendance[s.id][today] = { status: '', time: '' }; });
@@ -960,41 +1049,58 @@
           });
         });
       }
-      function renderStudy() {
+      function refreshStudySummary() {
+        const weekISO = weekDates(anchor).map(toISO);
+        const countedISO = studyWeekISO(anchor);
+        const logs = db.studyLogs.filter((l) => l.studentId === selectedStudentId && weekISO.includes(l.date));
+        const counted = logs.filter((l) => countedISO.includes(l.date));
+        const total = counted.reduce((a, b) => a + (b.minutes || 0), 0);
+        const doneRate = counted.length ? Math.round(counted.filter((l) => normEval(l.eval) === '학습완료').length / counted.length * 100) : 0;
+        const elTot = $('#st-total'), elCnt = $('#st-count'), elAvg = $('#st-avg'), elRate = $('#st-rate');
+        if (elTot) elTot.textContent = fmtMin(total);
+        if (elCnt) elCnt.textContent = counted.length + '건';
+        if (elAvg) elAvg.textContent = fmtMin(Math.round(total / 6));
+        if (elRate) elRate.textContent = doneRate + '%';
+        const subBox = $('#st-sub-bars'), typeBox = $('#st-type-bars');
+        if (subBox) subBox.innerHTML = subjectBars(counted);
+        if (typeBox) typeBox.innerHTML = typeBars(counted);
+      }
+      function renderStudy(focusAfterAdd) {
         const weekISO = weekDates(anchor).map(toISO);
         const countedISO = studyWeekISO(anchor);
         if (!seatedStudents().find((s) => s.id === selectedStudentId)) selectedStudentId = (seatedStudents()[0] || {}).id || '';
+        const defaultDate = (studyEntryState.date && weekISO.includes(studyEntryState.date)) ? studyEntryState.date : toISO(anchor);
         const logs = db.studyLogs.filter((l) => l.studentId === selectedStudentId && weekISO.includes(l.date)).sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')));
         const counted = logs.filter((l) => countedISO.includes(l.date));
         const total = counted.reduce((a, b) => a + (b.minutes || 0), 0);
         const doneRate = counted.length ? Math.round(counted.filter((l) => normEval(l.eval) === '학습완료').length / counted.length * 100) : 0;
         const maxR = Math.max(0, logs.length - 1);
         const cell = (row, col, kind) => `data-row="${row}" data-col="${col}" data-maxrow="${maxR}" data-maxcol="6" data-kind="${kind}"`;
-        const cls = 'st-cell border rounded px-1 py-1 w-full min-w-[96px]';
+        const cls = 'st-cell border rounded px-1.5 py-1 w-full min-w-[96px] bg-white';
         $('#view-study').innerHTML = `
           <div id="study-entry" class="bg-white rounded-2xl border p-4 mb-4">
             <div class="flex flex-wrap gap-3 items-end">
-              <label class="text-sm">학생<div>${studentSelect('st-student', selectedStudentId)}</div></label>
-              <label class="text-sm">날짜<input id="st-date" type="date" class="border rounded-lg px-2 py-2 block" value="${toISO(anchor)}" /></label>
-              <label class="text-sm">과목<select id="st-sub" class="border rounded-lg px-2 py-2 block">${SUBJECTS.map((s) => `<option>${escapeHtml(s)}</option>`).join('')}</select></label>
-              <label class="text-sm">학습유형<select id="st-type" class="border rounded-lg px-2 py-2 block">${typeOptions('')}</select></label>
-              <label class="text-sm">완료평가<select id="st-eval" class="border rounded-lg px-2 py-2 block">${EVALS.map((s) => `<option>${escapeHtml(s)}</option>`).join('')}</select></label>
-              <label class="text-sm">시작<input id="st-start" type="time" value="10:00" class="border rounded-lg px-2 py-2 block" /></label>
-              <label class="text-sm">종료<input id="st-end" type="time" value="11:00" class="border rounded-lg px-2 py-2 block" /></label>
-              <label class="text-sm flex-1 min-w-[160px]">메모<input id="st-note" maxlength="40" class="border rounded-lg px-2 py-2 w-full block" placeholder="선택" /></label>
-              <button type="button" id="st-add" class="bg-navy-900 text-white rounded-lg px-4 py-2 h-10">추가</button>
+              <label class="text-xs font-medium text-slate-600">학생<div class="mt-1">${studentSelect('st-student', selectedStudentId)}</div></label>
+              <label class="text-xs font-medium text-slate-600">날짜<input id="st-date" type="date" class="border rounded-lg px-2 py-2 text-sm block mt-1" value="${defaultDate}" /></label>
+              <label class="text-xs font-medium text-slate-600">과목<select id="st-sub" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white">${SUBJECTS.map((s) => `<option>${escapeHtml(s)}</option>`).join('')}</select></label>
+              <label class="text-xs font-medium text-slate-600">학습유형<select id="st-type" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white">${typeOptions('')}</select></label>
+              <label class="text-xs font-medium text-slate-600">완료평가<select id="st-eval" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white">${EVALS.map((s) => `<option>${escapeHtml(s)}</option>`).join('')}</select></label>
+              <label class="text-xs font-medium text-slate-600">시작<input id="st-start" type="time" value="${studyEntryState.start || '10:00'}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
+              <label class="text-xs font-medium text-slate-600">종료<input id="st-end" type="time" value="${studyEntryState.end || '11:00'}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
+              <label class="text-xs font-medium text-slate-600 flex-1 min-w-[160px]">메모<input id="st-note" maxlength="40" class="border rounded-lg px-2 py-2 text-sm w-full block mt-1" placeholder="선택" /></label>
+              <button type="button" id="st-add" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 h-10 text-sm transition">추가</button>
             </div>
-            <p class="text-xs text-slate-400 mt-2">일요일 입력도 목록에 표시됩니다. 주간 합계·평균은 월–토만 계산합니다. 드롭다운·시간은 방향키로 값을 바꾸고, Enter 또는 추가로 저장합니다.</p>
+            <p class="text-xs text-slate-400 mt-2.5">일요일 입력도 목록에 표시됩니다. 주간 합계·평균은 월–토만 계산합니다. 드롭다운·시간은 방향키로 값을 바꾸고, Enter 또는 추가로 저장합니다.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">이번 주 순수공부 (월–토)</p><p id="st-total" class="text-lg font-bold">${fmtMin(total)}</p></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">월–토 기록</p><p id="st-count" class="text-lg font-bold">${counted.length}건</p></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">주간 평균(월–토 6일)</p><p id="st-avg" class="text-lg font-bold">${fmtMin(Math.round(total / 6))}</p></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">학습완료 비율</p><p id="st-rate" class="text-lg font-bold">${doneRate}%</p></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">이번 주 순수공부 (월–토)</p><p id="st-total" class="text-lg font-bold text-navy-900">${fmtMin(total)}</p></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">월–토 기록</p><p id="st-count" class="text-lg font-bold text-navy-900">${counted.length}건</p></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">주간 평균(월–토 6일)</p><p id="st-avg" class="text-lg font-bold text-navy-900">${fmtMin(Math.round(total / 6))}</p></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs text-slate-500">학습완료 비율</p><p id="st-rate" class="text-lg font-bold text-navy-900">${doneRate}%</p></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="bg-white rounded-2xl border p-4"><h3 class="font-bold mb-3">과목별 (월–토)</h3>${subjectBars(counted)}</div>
-            <div class="bg-white rounded-2xl border p-4"><h3 class="font-bold mb-3">학습유형별 (월–토)</h3>${typeBars(counted)}</div>
+            <div class="bg-white rounded-2xl border p-4"><h3 class="font-bold text-navy-900 mb-3">과목별 (월–토)</h3><div id="st-sub-bars" class="space-y-1.5">${subjectBars(counted)}</div></div>
+            <div class="bg-white rounded-2xl border p-4"><h3 class="font-bold text-navy-900 mb-3">학습유형별 (월–토)</h3><div id="st-type-bars" class="space-y-1.5">${typeBars(counted)}</div></div>
           </div>
           <div class="bg-white rounded-2xl border overflow-auto"><table class="min-w-full text-sm"><thead class="bg-slate-50"><tr>
             <th class="px-2 py-2 text-left">날짜</th><th class="px-2 py-2 text-left">시작</th><th class="px-2 py-2 text-left">종료</th><th class="px-2 py-2 text-left">과목</th><th class="px-2 py-2 text-left">유형</th><th class="px-2 py-2 text-left">완료평가</th><th class="px-2 py-2 text-left">메모</th><th class="px-2 py-2 text-left">시간</th><th></th>
@@ -1006,11 +1112,15 @@
           if (!$('#st-student').value) { alert('학생을 선택하세요.'); return; }
           if (!$('#st-date').value) { alert('날짜를 선택하세요.'); return; }
           if (!minutes) { alert('종료 시간이 시작 시간보다 뒤여야 합니다.'); return; }
+          studyEntryState = { date: $('#st-date').value, start, end };
           db.studyLogs.push({ id: uid('log'), studentId: $('#st-student').value, date: $('#st-date').value, subject: $('#st-sub').value, type: $('#st-type').value, eval: $('#st-eval').value, start, end, minutes, note: $('#st-note').value.trim() });
-          save(); selectedStudentId = $('#st-student').value; renderStudy();
+          save(); selectedStudentId = $('#st-student').value; renderStudy(true);
         };
         $('#st-student').value = selectedStudentId;
         $('#st-student').addEventListener('change', (e) => { selectedStudentId = e.target.value; reportStudentId = selectedStudentId; renderStudy(); });
+        $('#st-date').addEventListener('change', (e) => { studyEntryState.date = e.target.value; });
+        $('#st-start').addEventListener('change', (e) => { studyEntryState.start = e.target.value; });
+        $('#st-end').addEventListener('change', (e) => { studyEntryState.end = e.target.value; });
         $('#st-add').addEventListener('click', addStudyLog);
         $('#study-entry').addEventListener('keydown', (e) => {
           if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
@@ -1019,17 +1129,38 @@
         });
         const commitLog = (el) => {
           const log = db.studyLogs.find((l) => l.id === el.dataset.log); if (!log) return;
-          log[el.dataset.f] = el.dataset.f === 'note' ? el.value.trim() : el.value;
-          if (el.dataset.f === 'start' || el.dataset.f === 'end') {
-            const minutes = minutesBetween(log.start, log.end); if (!minutes) return;
-            log.minutes = minutes; const cell = document.querySelector('[data-min="' + log.id + '"]'); if (cell) cell.textContent = fmtMin(minutes);
+          const field = el.dataset.f;
+          const nextVal = field === 'note' ? el.value.trim() : el.value;
+          if (field === 'start' || field === 'end') {
+            const nextStart = field === 'start' ? nextVal : log.start;
+            const nextEnd = field === 'end' ? nextVal : log.end;
+            const minutes = minutesBetween(nextStart, nextEnd);
+            if (!minutes) {
+              el.value = log[field] || '';
+              alert('종료 시간이 시작 시간보다 뒤여야 합니다.');
+              return;
+            }
+            log[field] = nextVal;
+            log.minutes = minutes;
+            const minCell = document.querySelector('[data-min="' + log.id + '"]');
+            if (minCell) minCell.textContent = fmtMin(minutes);
+          } else {
+            log[field] = nextVal;
           }
           save();
-          if (el.dataset.f === 'date' && !weekDates(anchor).map(toISO).includes(log.date)) renderStudy();
+          if (field === 'date') renderStudy();
+          else refreshStudySummary();
         };
-        $('#view-study').querySelectorAll('.st-cell[data-log]').forEach((el) => { el.addEventListener('change', () => commitLog(el)); if (el.dataset.kind === 'text') el.addEventListener('blur', () => commitLog(el)); });
+        $('#view-study').querySelectorAll('.st-cell[data-log]').forEach((el) => {
+          el.addEventListener('change', () => commitLog(el));
+          if (el.dataset.kind === 'text') el.addEventListener('blur', () => commitLog(el));
+        });
         bindStudyGrid($('#view-study'));
         $('#view-study').querySelectorAll('[data-del]').forEach((btn) => btn.addEventListener('click', () => { db.studyLogs = db.studyLogs.filter((l) => l.id !== btn.dataset.del); save(); renderStudy(); }));
+        if (focusAfterAdd) {
+          const subEl = $('#st-sub');
+          if (subEl) subEl.focus();
+        }
       }
 
       function destroyCharts() {
@@ -1037,7 +1168,12 @@
         charts = {};
       }
       function yPlain() {
-        return { beginAtZero: true, title: { display: false }, ticks: { maxRotation: 0, minRotation: 0, font: { size: 10 } } };
+        return {
+          beginAtZero: true,
+          title: { display: false },
+          grid: { color: "#f1f5f9" },
+          ticks: { maxRotation: 0, minRotation: 0, font: { size: 10 }, color: "#64748b" }
+        };
       }
       function makeChart(id, cfg) {
         const el = document.getElementById(id);
@@ -1092,20 +1228,20 @@
       }
 
       function reportHeader(title, period, sid) {
-        return `<div class="flex justify-between items-end border-b-2 border-navy-900 pb-2 mb-3">
+        return `<div class="border-b-2 border-navy-900 pb-2.5 mb-3 flex justify-between items-end break-inside-avoid">
           <div>
-            <p class="text-[10px] tracking-widest text-slate-500">LEARNING REPORT</p>
-            <h3 class="text-xl font-black text-navy-900">${title}</h3>
-            <p class="text-xs text-slate-500">${period}</p>
+            <p class="text-[10px] tracking-[0.18em] font-bold text-gold">LEARNING REPORT</p>
+            <h3 class="text-xl font-black text-navy-900 leading-tight mt-0.5">${title}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${period}</p>
           </div>
-          <div class="text-right text-sm">
-            <p class="font-bold">${escapeHtml(studentName(sid))}</p>
-            <p class="text-xs text-slate-500">${escapeHtml(studentMeta(sid) || "학교/학년 미입력")}</p>
+          <div class="text-right bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <p class="font-bold text-sm text-navy-900">${escapeHtml(studentName(sid))}</p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(studentMeta(sid) || "학교/학년 미입력")}</p>
           </div>
         </div>`;
       }
-      function miniStat(k, v) {
-        return `<div class="border rounded p-2 text-center"><p class="text-[10px] text-slate-500">${k}</p><p class="font-bold text-sm">${v}</p></div>`;
+      function miniStat(k, v, accent) {
+        return `<div class="report-kpi ${accent ? "accent" : ""}"><p class="text-[10px] text-slate-500 font-medium">${k}</p><p class="font-extrabold text-sm text-navy-900 mt-0.5">${v}</p></div>`;
       }
 
       function renderWeekReport() {
@@ -1124,52 +1260,55 @@
 
         $("#view-week-report").innerHTML = `
           <div class="no-print bg-white rounded-2xl border p-4 mb-4 flex flex-wrap gap-3 items-center">
-            <label class="text-sm">학생</label>
+            <label class="text-sm text-slate-600">학생</label>
             ${studentSelect("wr-student", reportStudentId, rosterStudents())}
             <span class="text-sm text-slate-500">${weekLabel(anchor)}</span>
-            <button id="wr-copy-op" class="text-sm border rounded-lg px-3 py-2">의견 복사</button>
-            <button id="wr-print" class="ml-auto bg-navy-900 text-white rounded-lg px-4 py-2 text-sm"><i class="fa-solid fa-print mr-1"></i>A4 인쇄</button>
-            <button id="wr-pdf" class="bg-gold text-navy-900 font-semibold rounded-lg px-4 py-2 text-sm"><i class="fa-solid fa-file-pdf mr-1"></i>PDF 저장</button>
+            <button id="wr-copy-op" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50">의견 복사</button>
+            <button id="wr-print" class="ml-auto bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 text-sm transition"><i class="fa-solid fa-print mr-1"></i>A4 인쇄</button>
+            <button id="wr-pdf" class="bg-gold hover:opacity-90 text-navy-900 font-semibold rounded-lg px-4 py-2 text-sm transition"><i class="fa-solid fa-file-pdf mr-1"></i>PDF 저장</button>
           </div>
           <div id="week-sheet" class="a4-sheet mx-auto shadow-xl rounded-sm">
             ${reportHeader("주간 학습 리포트", weekLabel(anchor), reportStudentId)}
-            <div class="grid grid-cols-4 gap-2 mb-4">
-              ${miniStat("순수 공부시간", fmtMin(total))}
+            <div class="grid grid-cols-4 gap-2 mb-1.5 break-inside-avoid">
+              ${miniStat("순수 공부시간", fmtMin(total), true)}
               ${miniStat("입실일", att.present + "일")}
-              ${miniStat("학습완료 비율", doneRate + "%")}
+              ${miniStat("학습완료 비율", doneRate + "%", true)}
               ${miniStat("학습 기록", logs.length + "건")}
             </div>
-            <p class="text-[10px] text-slate-400 -mt-3 mb-3">입실일 = 입실 + 지각 + 중도입실</p>
-            <div class="grid grid-cols-2 gap-3 mb-4">
-              <div class="border rounded p-2"><p class="text-xs font-bold mb-1">과목별 공부시간 (분)</p><div class="chart-box"><canvas id="c-sub"></canvas></div></div>
-              <div class="border rounded p-2"><p class="text-xs font-bold mb-1">학습유형별 공부시간 (분)</p><div class="chart-box"><canvas id="c-type"></canvas></div></div>
+            <p class="text-[10px] text-slate-400 mb-3">입실일 = 입실 + 지각 + 중도입실 · 주간 학습 집계는 월–토 기준</p>
+            <div class="grid grid-cols-2 gap-3 mb-3 break-inside-avoid">
+              <div class="report-card"><p class="text-xs font-bold text-navy-900 mb-1.5">과목별 공부시간 (분)</p><div class="chart-box"><canvas id="c-sub"></canvas></div></div>
+              <div class="report-card"><p class="text-xs font-bold text-navy-900 mb-1.5">학습유형별 공부시간 (분)</p><div class="chart-box donut"><canvas id="c-type"></canvas></div></div>
             </div>
-            <div class="border rounded p-2 mb-4"><p class="text-xs font-bold mb-1">요일별 순수공부시간 (분)</p><div class="chart-box sm"><canvas id="c-day"></canvas></div></div>
-            <div class="border rounded p-2 mb-4">
-              <div class="flex justify-between items-end mb-1">
-                <p class="text-xs font-bold">과목별 완료평가 (횟수 · 학습완료 비율)</p>
+            <div class="report-card mb-3"><p class="text-xs font-bold text-navy-900 mb-1.5">요일별 순수공부시간 (분)</p><div class="chart-box sm"><canvas id="c-day"></canvas></div></div>
+            <div class="report-card mb-3">
+              <div class="flex justify-between items-end mb-1.5">
+                <p class="text-xs font-bold text-navy-900">과목별 완료평가 (횟수 · 학습완료 비율)</p>
                 <p class="text-[10px] text-slate-500">전체 ${doneAll}/${logs.length || 0}건 학습완료 (${doneRate}%)</p>
               </div>
               <div class="chart-box sm"><canvas id="c-eval"></canvas></div>
-              <div class="grid grid-cols-4 gap-1 mt-2 text-[9px] text-center">
-                ${ev.map((r) => `<div class="border rounded py-1"><div class="font-semibold">${r.s}</div><div>${r.n}회</div><div style="color:${EVAL_COLOR["학습완료"]}">${r.n ? r.rate + "%" : "-"}</div></div>`).join("")}
+              <div class="grid grid-cols-6 gap-1 mt-2 text-[9px] text-center">
+                ${ev.map((r) => `<div class="border border-slate-200 rounded py-1 bg-slate-50/70"><div class="font-semibold text-slate-700">${r.s}</div><div class="text-slate-500">${r.n}회 · <span class="font-bold" style="color:${r.n ? EVAL_COLOR["학습완료"] : "#94a3b8"}">${r.n ? r.rate + "%" : "-"}</span></div></div>`).join("")}
               </div>
             </div>
-            <p class="text-xs font-bold mb-1">출석 타임라인</p>
-            <div class="grid grid-cols-7 gap-1 mb-4">
-              ${isoList.map((iso, i) => {
-                const rec = (db.attendance[reportStudentId] || {})[iso] || {};
-                return `<div class="border rounded p-1 text-center text-[11px]">
-                  <div class="font-semibold">${DAYS[i]}</div>
-                  <div>${iso.slice(5)}</div>
-                  <div class="mt-1 px-1 rounded ${ATTEND_COLOR[rec.status] || "bg-slate-100"}">${rec.status || "-"}</div>
-                  <div class="text-slate-500">${rec.time || ""}</div>
-                </div>`;
-              }).join("")}
+            <div class="report-card mb-3">
+              <p class="text-xs font-bold text-navy-900 mb-1.5">출석 타임라인</p>
+              <div class="grid grid-cols-7 gap-1.5">
+                ${isoList.map((iso, i) => {
+                  const rec = (db.attendance[reportStudentId] || {})[iso] || {};
+                  return `<div class="border border-slate-200 rounded-md p-1.5 text-center text-[11px] bg-slate-50/50">
+                    <div class="font-bold text-navy-900">${DAYS[i]}</div>
+                    <div class="text-[10px] text-slate-500">${iso.slice(5)}</div>
+                    <div class="mt-1 px-1 py-0.5 rounded text-[10px] font-medium ${ATTEND_COLOR[rec.status] || "bg-slate-100 text-slate-400"}">${rec.status || "-"}</div>
+                  </div>`;
+                }).join("")}
+              </div>
             </div>
             ${mixBlock(logs, "c-mix")}
-            <p class="text-xs font-bold mb-1">담임선생님 의견 (주간리포트)</p>
-            <div class="text-[11px] border rounded p-2 min-h-[48px] whitespace-pre-wrap">${opinions.length ? opinions.map((c) => "· " + c.date + " " + escapeHtml(c.content)).join("\n") : "없음"}</div>
+            <div class="break-inside-avoid">
+              <p class="text-xs font-bold text-navy-900 mb-1.5">담임선생님 의견 (주간리포트)</p>
+              <div class="report-opinion">${opinions.length ? opinions.map((c) => "· " + c.date + " " + escapeHtml(c.content)).join("\n") : "기록된 의견이 없습니다."}</div>
+            </div>
             <p class="text-[10px] text-slate-400 mt-3 text-right">출력일 ${toISO(new Date())}</p>
           </div>`;
         $("#wr-student").value = reportStudentId;
@@ -1178,18 +1317,18 @@
         destroyCharts();
         makeChart("c-sub", {
           type: "bar",
-          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => logs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]) }] },
+          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => logs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]), borderRadius: 3 }] },
           options: { plugins: { legend: { display: false } }, scales: subjectAxis() }
         });
         makeChart("c-type", {
           type: "doughnut",
-          data: { labels: STUDY_TYPES, datasets: [{ data: STUDY_TYPES.map((s) => logs.filter((l) => l.type === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: STUDY_TYPES.map((s) => TYPE_COLOR[s]) }] },
-          options: { plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 9 } } } } }
+          data: { labels: STUDY_TYPES, datasets: [{ data: STUDY_TYPES.map((s) => logs.filter((l) => l.type === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: STUDY_TYPES.map((s) => TYPE_COLOR[s]), borderWidth: 1, borderColor: "#fff" }] },
+          options: { cutout: "52%", plugins: { legend: { position: "bottom", labels: { boxWidth: 8, padding: 6, font: { size: 8.5 } } } } }
         });
         makeChart("c-day", {
           type: "bar",
-          data: { labels: DAYS.slice(0, 6).map((d, i) => d + " " + studyISO[i].slice(5)), datasets: [{ data: daily, backgroundColor: "#1c2e54" }] },
-          options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { ticks: { maxRotation: 0, minRotation: 0, font: { size: 10 } } } } }
+          data: { labels: DAYS.slice(0, 6).map((d, i) => d + " " + studyISO[i].slice(5)), datasets: [{ data: daily, backgroundColor: "#1c2e54", borderRadius: 4 }] },
+          options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0, font: { size: 10 } } } } }
         });
         makeChart("c-eval", {
           type: "bar",
@@ -1203,7 +1342,7 @@
           },
           options: {
             plugins: {
-              legend: { position: "top", labels: { boxWidth: 10, font: { size: 10 } } },
+              legend: { position: "top", labels: { boxWidth: 10, font: { size: 9.5 } } },
               tooltip: {
                 callbacks: {
                   footer: (items) => {
@@ -1213,7 +1352,7 @@
                 }
               }
             },
-            scales: { x: { stacked: true, ticks: { maxRotation: 0, minRotation: 0 } }, y: { stacked: true, ...yPlain() } }
+            scales: { x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0, font: { size: 9.5 } } }, y: { stacked: true, ...yPlain() } }
           }
         });
         $("#wr-print").addEventListener("click", () => printSheet("week-sheet"));
@@ -1229,6 +1368,7 @@
         const isoList = Array.from({ length: last }, (_, i) => mk + "-" + pad(i + 1));
         const logs = db.studyLogs.filter((l) => l.studentId === reportStudentId && l.date.startsWith(mk));
         const total = logs.reduce((a, b) => a + (b.minutes || 0), 0);
+        const sundayMin = logs.filter((l) => isSundayISO(l.date)).reduce((a, b) => a + (b.minutes || 0), 0);
         const att = attendSummary(reportStudentId, isoList);
         const daily = dailyMinutes(logs, isoList);
         const weeks = monthWeeks(yy, mm);
@@ -1237,59 +1377,68 @@
         const maxDay = Math.max(1, ...daily);
         const doneAll = logs.filter((l) => normEval(l.eval) === "학습완료").length;
         const doneRate = logs.length ? Math.round(doneAll / logs.length * 100) : 0;
-        const ev = evalBySubject(logs);
 
         $("#view-month-report").innerHTML = `
           <div class="no-print bg-white rounded-2xl border p-4 mb-4 flex flex-wrap gap-3 items-center">
-            <label class="text-sm">학생</label>
+            <label class="text-sm text-slate-600">학생</label>
             ${studentSelect("mr-student", reportStudentId, rosterStudents())}
             <span class="text-sm text-slate-500">${yy}년 ${mm}월</span>
-            <button id="mr-copy-op" class="text-sm border rounded-lg px-3 py-2">의견 복사</button>
-            <button id="mr-print" class="ml-auto bg-navy-900 text-white rounded-lg px-4 py-2 text-sm"><i class="fa-solid fa-print mr-1"></i>A4 인쇄</button>
-            <button id="mr-pdf" class="bg-gold text-navy-900 font-semibold rounded-lg px-4 py-2 text-sm"><i class="fa-solid fa-file-pdf mr-1"></i>PDF 저장</button>
+            <button id="mr-copy-op" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50">의견 복사</button>
+            <button id="mr-print" class="ml-auto bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 text-sm transition"><i class="fa-solid fa-print mr-1"></i>A4 인쇄</button>
+            <button id="mr-pdf" class="bg-gold hover:opacity-90 text-navy-900 font-semibold rounded-lg px-4 py-2 text-sm transition"><i class="fa-solid fa-file-pdf mr-1"></i>PDF 저장</button>
           </div>
           <div id="month-sheet" class="a4-sheet mx-auto shadow-xl rounded-sm">
             ${reportHeader("월간 학습 리포트", yy + "년 " + mm + "월", reportStudentId)}
-            <div class="grid grid-cols-4 gap-2 mb-4">
-              ${miniStat("월 순수공부", fmtMin(total))}
+            <div class="grid grid-cols-4 gap-2 mb-1.5 break-inside-avoid">
+              ${miniStat("월 순수공부", fmtMin(total), true)}
               ${miniStat("일평균", fmtMin(Math.round(total / last)))}
               ${miniStat("입실일", att.present + "일")}
-              ${miniStat("학습완료 비율", doneRate + "%")}
+              ${miniStat("학습완료 비율", doneRate + "%", true)}
             </div>
-            <p class="text-[10px] text-slate-400 -mt-3 mb-3">입실일 = 입실 + 지각 + 중도입실 · 주차 합산은 월–토. 히트맵은 저장된 학습이 있는 날만 색이 들어갑니다.</p>
-            <div class="grid grid-cols-2 gap-3 mb-4">
-              <div class="border rounded p-2"><p class="text-xs font-bold mb-1">과목별 순수공부시간 (분)</p><div class="chart-box"><canvas id="m-sub"></canvas></div></div>
-              <div class="border rounded p-2"><p class="text-xs font-bold mb-1">학습유형별 공부시간 (분)</p><div class="chart-box"><canvas id="m-type"></canvas></div></div>
+            <p class="text-[10px] text-slate-400 mb-3">입실일 = 입실 + 지각 + 중도입실 · 주차별 차트는 월–토 기준${sundayMin ? " (일요일 학습 " + fmtMin(sundayMin) + "은 월 합계·히트맵에 반영)" : ""}</p>
+            <div class="grid grid-cols-2 gap-3 mb-3 break-inside-avoid">
+              <div class="report-card"><p class="text-xs font-bold text-navy-900 mb-1.5">과목별 순수공부시간 (분)</p><div class="chart-box"><canvas id="m-sub"></canvas></div></div>
+              <div class="report-card"><p class="text-xs font-bold text-navy-900 mb-1.5">학습유형별 공부시간 (분)</p><div class="chart-box donut"><canvas id="m-type"></canvas></div></div>
             </div>
-            <div class="border rounded p-2 mb-4"><p class="text-xs font-bold mb-1">주차별 순수공부시간 (분) · 월–토 기준</p><div class="chart-box sm"><canvas id="m-week"></canvas></div></div>
-            <p class="text-xs font-bold mb-1">일별 공부 히트맵</p>
-            <p class="text-[10px] text-slate-500 mb-1">색이 진할수록 그날 순수공부시간이 많습니다. 연한 회색은 기록 없음(0분)입니다. 가장 진한 칸은 이번 달 최다 공부일입니다.</p>
-            <div class="flex items-center gap-2 text-[10px] text-slate-500 mb-2">
-              <span>적음</span>
-              <span class="heat w-5" style="background:rgba(20,33,61,0.08)"></span>
-              <span class="heat w-5" style="background:rgba(20,33,61,0.35)"></span>
-              <span class="heat w-5" style="background:rgba(20,33,61,0.65)"></span>
-              <span class="heat w-5" style="background:rgba(20,33,61,1)"></span>
-              <span>많음</span>
-            </div>
-            <div class="grid grid-cols-7 gap-1 mb-4">
-              ${["일","월","화","수","목","금","토"].map((d) => `<div class="text-[9px] text-center text-slate-400">${d}</div>`).join("")}
-              ${(() => {
-                const first = new Date(yy, mm - 1, 1);
-                const padLeft = first.getDay();
-                let html = Array.from({ length: padLeft }, () => "<div></div>").join("");
-                isoList.forEach((iso, i) => {
-                  const m = daily[i] || 0;
-                  if (!m) html += `<div class="heat text-[9px] text-center leading-[18px] text-slate-300 bg-slate-50" title="${iso} · 기록 없음">${i + 1}</div>`;
-                  else html += `<div class="heat text-[9px] text-center leading-[18px] text-white" style="background:rgba(20,33,61,${0.25 + 0.75 * (m / maxDay)})" title="${iso} · ${m}분">${i + 1}</div>`;
-                });
-                return html;
-              })()}
+            <div class="report-card mb-3"><p class="text-xs font-bold text-navy-900 mb-1.5">주차별 순수공부시간 (분) · 월–토 기준</p><div class="chart-box sm"><canvas id="m-week"></canvas></div></div>
+            <div class="report-card mb-3">
+              <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                <p class="text-xs font-bold text-navy-900">일별 공부 히트맵</p>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500">
+                  <span>적음</span>
+                  <span class="inline-block h-3.5 w-4 rounded-sm" style="background:rgba(20,33,61,0.12)"></span>
+                  <span class="inline-block h-3.5 w-4 rounded-sm" style="background:rgba(20,33,61,0.38)"></span>
+                  <span class="inline-block h-3.5 w-4 rounded-sm" style="background:rgba(20,33,61,0.68)"></span>
+                  <span class="inline-block h-3.5 w-4 rounded-sm" style="background:rgba(20,33,61,1)"></span>
+                  <span>많음</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-400 mb-2">색이 진할수록 해당 날짜 순수공부시간이 많으며, 연한 회색은 기록 없음(0분)입니다.</p>
+              <div class="grid grid-cols-7 gap-1">
+                ${["일","월","화","수","목","금","토"].map((d) => `<div class="text-[9px] text-center font-semibold text-slate-400 pb-0.5">${d}</div>`).join("")}
+                ${(() => {
+                  const first = new Date(yy, mm - 1, 1);
+                  const padLeft = first.getDay();
+                  let html = Array.from({ length: padLeft }, () => "<div></div>").join("");
+                  isoList.forEach((iso, i) => {
+                    const m = daily[i] || 0;
+                    if (!m) {
+                      html += `<div class="heat text-[10px] text-center leading-[20px] text-slate-300 bg-slate-50 border border-slate-100" title="${iso} · 기록 없음">${i + 1}</div>`;
+                    } else {
+                      const alpha = 0.22 + 0.78 * (m / maxDay);
+                      const txtColor = alpha >= 0.55 ? "#ffffff" : "#14213d";
+                      html += `<div class="heat text-[10px] text-center leading-[20px]" style="background:rgba(20,33,61,${alpha.toFixed(2)});color:${txtColor}" title="${iso} · ${m}분">${i + 1}</div>`;
+                    }
+                  });
+                  return html;
+                })()}
+              </div>
             </div>
             ${mixBlock(logs, "m-mix")}
-            <p class="text-[10px] text-slate-400 mb-3">입실일은 상단 지표(입실+지각+중도입실)로 확인합니다.</p>
-            <p class="text-xs font-bold mb-1">담임선생님 의견 (월간리포트)</p>
-            <div class="text-[11px] border rounded p-2 min-h-[56px] whitespace-pre-wrap">${opinions.length ? opinions.map((c) => "· " + c.date + " " + escapeHtml(c.content)).join("\n") : "없음"}</div>
+            <div class="break-inside-avoid">
+              <p class="text-xs font-bold text-navy-900 mb-1.5">담임선생님 의견 (월간리포트)</p>
+              <div class="report-opinion">${opinions.length ? opinions.map((c) => "· " + c.date + " " + escapeHtml(c.content)).join("\n") : "기록된 의견이 없습니다."}</div>
+            </div>
             <p class="text-[10px] text-slate-400 mt-3 text-right">출력일 ${toISO(new Date())}</p>
           </div>`;
         $("#mr-student").value = reportStudentId;
@@ -1298,18 +1447,18 @@
         destroyCharts();
         makeChart("m-sub", {
           type: "bar",
-          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => logs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]) }] },
+          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => logs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]), borderRadius: 3 }] },
           options: { plugins: { legend: { display: false } }, scales: subjectAxis() }
         });
         makeChart("m-type", {
           type: "doughnut",
-          data: { labels: STUDY_TYPES, datasets: [{ data: STUDY_TYPES.map((s) => logs.filter((l) => l.type === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: STUDY_TYPES.map((s) => TYPE_COLOR[s]) }] },
-          options: { plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 9 } } } } }
+          data: { labels: STUDY_TYPES, datasets: [{ data: STUDY_TYPES.map((s) => logs.filter((l) => l.type === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: STUDY_TYPES.map((s) => TYPE_COLOR[s]), borderWidth: 1, borderColor: "#fff" }] },
+          options: { cutout: "52%", plugins: { legend: { position: "bottom", labels: { boxWidth: 8, padding: 6, font: { size: 8.5 } } } } }
         });
         makeChart("m-week", {
           type: "bar",
-          data: { labels: weeks.map((w) => w.label + " " + w.range), datasets: [{ data: weekBuckets, backgroundColor: "#c9a227" }] },
-          options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { ticks: { maxRotation: 0, minRotation: 0, font: { size: 9 } } } } }
+          data: { labels: weeks.map((w) => w.label + " " + w.range), datasets: [{ data: weekBuckets, backgroundColor: "#c9a227", borderRadius: 4 }] },
+          options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0, font: { size: 9 } } } } }
         });
         $("#mr-print").addEventListener("click", () => printSheet("month-sheet"));
         drawMix("m-mix", logs);
@@ -1318,20 +1467,45 @@
 
       function printSheet(id) {
         const src = document.getElementById(id);
+        if (!src) return;
         const root = $("#print-root");
-        root.innerHTML = src.outerHTML;
+        const clone = src.cloneNode(true);
+        const origCanvases = src.querySelectorAll("canvas");
+        const cloneCanvases = clone.querySelectorAll("canvas");
+        origCanvases.forEach((orig, idx) => {
+          const target = cloneCanvases[idx];
+          if (!target) return;
+          try {
+            const img = document.createElement("img");
+            img.src = orig.toDataURL("image/png");
+            img.style.width = "100%";
+            img.style.height = "100%";
+            img.style.objectFit = "contain";
+            img.style.display = "block";
+            target.replaceWith(img);
+          } catch (e) {}
+        });
+        root.innerHTML = "";
+        root.appendChild(clone);
         root.classList.remove("hidden");
-        window.print();
-        setTimeout(() => { root.classList.add("hidden"); root.innerHTML = ""; }, 400);
+        const cleanup = () => {
+          root.classList.add("hidden");
+          root.innerHTML = "";
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        setTimeout(() => { window.print(); }, 60);
       }
       function pdfSheet(id, filename) {
         const el = document.getElementById(id);
+        if (!el) return;
         html2pdf().set({
-          margin: 0,
+          margin: [6, 0, 6, 0],
           filename: filename + ".pdf",
           image: { type: "jpeg", quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          pagebreak: { mode: ["css", "legacy"] }
         }).from(el).save();
       }
 
@@ -1341,24 +1515,24 @@
         $("#view-counsel").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4">
             <div class="flex rounded-lg overflow-hidden border w-fit mb-3">
-              <button data-scope="week" class="px-3 py-2 text-sm ${counselScope === "week" ? "bg-navy-900 text-white" : "bg-white"}">주간리포트</button>
-              <button data-scope="month" class="px-3 py-2 text-sm ${counselScope === "month" ? "bg-navy-900 text-white" : "bg-white"}">월간리포트</button>
+              <button data-scope="week" class="px-3 py-2 text-sm ${counselScope === "week" ? "bg-navy-900 text-white" : "bg-white hover:bg-slate-50"}">주간리포트</button>
+              <button data-scope="month" class="px-3 py-2 text-sm ${counselScope === "month" ? "bg-navy-900 text-white" : "bg-white hover:bg-slate-50"}">월간리포트</button>
             </div>
             <p class="text-xs text-slate-500 mb-3">${counselScope === "week" ? "주간 리포트에만 반영됩니다." : "월간 리포트에만 반영됩니다."} 기존에 구분 없이 저장된 의견은 주간리포트로 유지됩니다.</p>
             <div class="flex flex-wrap gap-3 items-end">
-              <label class="text-sm">학생<div>${studentSelect("cn-student", selectedStudentId, rosterStudents())}</div></label>
-              <label class="text-sm">날짜<input id="cn-date" type="date" value="${toISO(anchor)}" class="border rounded-lg px-2 py-2 block" /></label>
-              <label class="text-sm flex-1 min-w-[240px]">담임선생님 의견 (${counselScope === "week" ? "주간리포트" : "월간리포트"})<textarea id="cn-content" rows="2" class="border rounded-lg px-2 py-2 w-full block" placeholder="의견을 입력하세요"></textarea></label>
-              <button id="cn-add" class="bg-navy-900 text-white rounded-lg px-4 py-2">저장</button>
+              <label class="text-xs font-medium text-slate-600">학생<div class="mt-1">${studentSelect("cn-student", selectedStudentId, rosterStudents())}</div></label>
+              <label class="text-xs font-medium text-slate-600">날짜<input id="cn-date" type="date" value="${toISO(anchor)}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
+              <label class="text-xs font-medium text-slate-600 flex-1 min-w-[240px]">담임선생님 의견 (${counselScope === "week" ? "주간리포트" : "월간리포트"})<textarea id="cn-content" rows="2" class="border rounded-lg px-2.5 py-2 text-sm w-full block mt-1" placeholder="의견을 입력하세요"></textarea></label>
+              <button id="cn-add" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 text-sm transition">저장</button>
             </div>
           </div>
           <div class="bg-white rounded-2xl border p-4 mb-4 flex flex-wrap gap-2 items-center">
-            <button id="cn-copy-all" class="text-sm border rounded-lg px-3 py-2"><i class="fa-regular fa-copy mr-1"></i>이 학생 의견 전체 복사</button>
-            <span class="text-sm text-slate-500">다른 학생에게 복사</span>
-            <select id="cn-target" class="border rounded-lg px-2 py-2 text-sm">
+            <button id="cn-copy-all" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50"><i class="fa-regular fa-copy mr-1"></i>이 학생 의견 전체 복사</button>
+            <span class="text-sm text-slate-500 ml-1">다른 학생에게 복사</span>
+            <select id="cn-target" class="border rounded-lg px-2 py-2 text-sm bg-white">
               ${rosterStudents().filter((s) => s.id !== selectedStudentId).map((s) => `<option value="${s.id}">${escapeHtml(studentName(s.id))}</option>`).join("")}
             </select>
-            <button id="cn-copy-to" class="text-sm bg-indigo-600 text-white rounded-lg px-3 py-2">선택 학생에게 복사</button>
+            <button id="cn-copy-to" class="text-sm bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-3 py-2 transition">선택 학생에게 복사</button>
           </div>
           <div class="space-y-3">
             ${list.length ? list.map((c) => `
@@ -1369,8 +1543,8 @@
                     <p class="text-sm whitespace-pre-wrap mt-2">${escapeHtml(c.content)}</p>
                   </div>
                   <div class="flex gap-2 shrink-0">
-                    <button data-copy="${c.id}" class="text-indigo-600 text-xs">복사</button>
-                    <button data-del="${c.id}" class="text-rose-500 text-xs">삭제</button>
+                    <button data-copy="${c.id}" class="text-navy-900 hover:underline text-xs font-medium">복사</button>
+                    <button data-del="${c.id}" class="text-rose-500 hover:underline text-xs">삭제</button>
                   </div>
                 </div>
               </div>`).join("") : `<div class="bg-white rounded-2xl border p-8 text-center text-slate-400">담임선생님 의견이 없습니다.</div>`}
@@ -1472,9 +1646,9 @@
         if (!list.length) { alert("내보낼 상담 기록이 없습니다."); return; }
         const sheet = document.createElement("div");
         sheet.className = "a4-sheet";
-        sheet.innerHTML = '<div class="flex justify-between items-end border-b-2 border-navy-900 pb-2 mb-3"><div><p class="text-[10px] tracking-widest text-slate-500">COUNSEL LOG</p><h3 class="text-xl font-black text-navy-900">개인별 상담 기록</h3></div><p class="text-xs text-slate-500">출력일 ' + toISO(new Date()) + " · " + list.length + '건</p></div>' + list.map((r) => {
+        sheet.innerHTML = '<div class="flex justify-between items-end border-b-2 border-navy-900 pb-2 mb-3"><div><p class="text-[10px] tracking-widest text-gold font-bold">COUNSEL LOG</p><h3 class="text-xl font-black text-navy-900">개인별 상담 기록</h3></div><p class="text-xs text-slate-500">출력일 ' + toISO(new Date()) + " · " + list.length + '건</p></div>' + list.map((r) => {
           const v = consultView(r);
-          return '<div class="border rounded p-2 mb-2 break-inside-avoid"><p class="text-xs font-bold">' + escapeHtml(v.name) + " · " + escapeHtml(v.school || "-") + " · " + escapeHtml(v.grade || "-") + (v.orphan ? ' <span class="text-rose-600">(명단 삭제)</span>' : "") + '</p><p class="text-[11px] text-slate-500 mb-1">' + escapeHtml(r.date || "") + " · " + escapeHtml(r.type || "유형없음") + '</p><p class="text-xs whitespace-pre-wrap">' + escapeHtml(r.content || "") + "</p></div>";
+          return '<div class="border rounded-lg p-2.5 mb-2 break-inside-avoid"><p class="text-xs font-bold text-navy-900">' + escapeHtml(v.name) + " · " + escapeHtml(v.school || "-") + " · " + escapeHtml(v.grade || "-") + (v.orphan ? ' <span class="text-rose-600">(명단 삭제)</span>' : "") + '</p><p class="text-[11px] text-slate-500 mb-1">' + escapeHtml(r.date || "") + " · " + escapeHtml(r.type || "유형없음") + '</p><p class="text-xs whitespace-pre-wrap leading-relaxed">' + escapeHtml(r.content || "") + "</p></div>";
         }).join("");
         if (typeof html2pdf === "undefined") { alert("PDF 라이브러리를 불러오지 못했습니다."); return; }
         html2pdf().set({ margin: [8, 8, 8, 8], filename: "상담기록_" + toISO(new Date()) + ".pdf", image: { type: "jpeg", quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" }, jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }, pagebreak: { mode: ["css", "legacy"] } }).from(sheet).save();
@@ -1490,15 +1664,15 @@
         const formDate = editing ? editing.date : toISO(new Date());
         const formType = editing ? (editing.type || "") : (db.consultTypes[0] || "");
         const formContent = editing ? (editing.content || "") : "";
-        const typeOptions = db.consultTypes.slice();
-        if (formType && !typeOptions.includes(formType)) typeOptions.unshift(formType);
+        const typeOpts = db.consultTypes.slice();
+        if (formType && !typeOpts.includes(formType)) typeOpts.unshift(formType);
         const knownTypes = Array.from(new Set(db.consultTypes.concat(db.consultLogs.map((r) => r.type).filter(Boolean))));
         const list = filteredConsultLogs();
         const opt = (s, orphan) => '<option value="' + s.id + '"' + (s.id === consultStudentId ? " selected" : "") + ">" + escapeHtml(s.name || "이름없음") + (orphan ? " (명단 삭제)" : "") + "</option>";
         $("#view-consult-log").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4">
             <div class="flex flex-wrap gap-3 items-end">
-              <label class="text-sm">학생
+              <label class="text-xs font-medium text-slate-600">학생
                 <select id="cl-student" class="border rounded-lg px-3 py-2 text-sm bg-white block mt-1 min-w-[180px]">
                   ${people.live.length ? `<optgroup label="현재 명단">${people.live.map((s) => opt(s, false)).join("")}</optgroup>` : ""}
                   ${people.orphans.length ? `<optgroup label="명단에서 삭제됨 · 기록 유지">${people.orphans.map((s) => opt(s, true)).join("")}</optgroup>` : ""}
@@ -1509,46 +1683,46 @@
                 <p class="text-[11px] text-slate-400">이름 / 학교 / 학년 ${meta.orphan ? "· 저장 당시 정보" : "· 명단 연동"}</p>
                 <p class="font-semibold text-navy-900">${escapeHtml(meta.name || "-")} · ${escapeHtml(meta.school || "-")} · ${escapeHtml(meta.grade || "-")}</p>
               </div>
-              <label class="text-sm">상담 유형
+              <label class="text-xs font-medium text-slate-600">상담 유형
                 <select id="cl-type" class="border rounded-lg px-3 py-2 text-sm bg-white block mt-1 min-w-[140px]">
-                  ${typeOptions.length ? typeOptions.map((t) => '<option' + (t === formType ? " selected" : "") + ">" + escapeHtml(t) + "</option>").join("") : '<option value="">유형을 먼저 추가</option>'}
+                  ${typeOpts.length ? typeOpts.map((t) => '<option' + (t === formType ? " selected" : "") + ">" + escapeHtml(t) + "</option>").join("") : '<option value="">유형을 먼저 추가</option>'}
                 </select>
               </label>
-              <label class="text-sm">상담일자<input id="cl-date" type="date" value="${formDate}" class="border rounded-lg px-3 py-2 text-sm block mt-1" /></label>
+              <label class="text-xs font-medium text-slate-600">상담일자<input id="cl-date" type="date" value="${formDate}" class="border rounded-lg px-3 py-2 text-sm block mt-1" /></label>
               <div class="ml-auto flex flex-wrap gap-2">
                 <button id="cl-xlsx" type="button" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50"><i class="fa-solid fa-file-excel mr-1 text-emerald-600"></i>현재 목록 엑셀</button>
                 <button id="cl-xlsx-all" type="button" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50">전체 엑셀</button>
-                <button id="cl-pdf" type="button" class="text-sm bg-gold text-navy-900 font-semibold rounded-lg px-3 py-2"><i class="fa-solid fa-file-pdf mr-1"></i>현재 목록 PDF</button>
-                <button id="cl-pdf-all" type="button" class="text-sm border rounded-lg px-3 py-2">전체 PDF</button>
+                <button id="cl-pdf" type="button" class="text-sm bg-gold hover:opacity-90 text-navy-900 font-semibold rounded-lg px-3 py-2 transition"><i class="fa-solid fa-file-pdf mr-1"></i>현재 목록 PDF</button>
+                <button id="cl-pdf-all" type="button" class="text-sm border rounded-lg px-3 py-2 hover:bg-slate-50">전체 PDF</button>
               </div>
             </div>
-            <label class="text-sm block mt-3">내용<textarea id="cl-content" rows="8" class="consult-box border rounded-lg px-3 py-2 w-full mt-1 text-sm" placeholder="상담 내용을 입력하세요. 다른 기능과 연동되지 않으며, 명단을 삭제해도 이 기록은 남습니다.">${escapeHtml(formContent)}</textarea></label>
+            <label class="text-xs font-medium text-slate-600 block mt-3">내용<textarea id="cl-content" rows="8" class="consult-box border rounded-lg px-3 py-2 w-full mt-1 text-sm" placeholder="상담 내용을 입력하세요. 다른 기능과 연동되지 않으며, 명단을 삭제해도 이 기록은 남습니다.">${escapeHtml(formContent)}</textarea></label>
             <div class="flex gap-2 mt-3">
-              <button id="cl-save" type="button" class="bg-navy-900 text-white rounded-lg px-4 py-2 text-sm">${editing ? "수정 반영" : "상담 기록 저장"}</button>
-              ${editing ? '<button id="cl-cancel" type="button" class="border rounded-lg px-4 py-2 text-sm">새 기록</button>' : ""}
+              <button id="cl-save" type="button" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 text-sm transition">${editing ? "수정 반영" : "상담 기록 저장"}</button>
+              ${editing ? '<button id="cl-cancel" type="button" class="border rounded-lg px-4 py-2 text-sm hover:bg-slate-50">새 기록</button>' : ""}
             </div>
           </div>
           <div class="bg-white rounded-2xl border p-4 mb-4">
             <p class="text-sm font-bold text-navy-900 mb-2">상담 유형 관리</p>
             <div class="flex flex-wrap gap-2 mb-2">
               <input id="cl-new-type" maxlength="20" class="border rounded-lg px-3 py-2 text-sm" placeholder="예: 학습상담, 학부모상담" />
-              <button id="cl-add-type" type="button" class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-sm">유형 추가</button>
+              <button id="cl-add-type" type="button" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-3 py-2 text-sm transition">유형 추가</button>
             </div>
             <div class="flex flex-wrap gap-2">${db.consultTypes.length ? db.consultTypes.map((t) => '<span class="inline-flex items-center gap-1 bg-slate-100 rounded-full pl-3 pr-1 py-1 text-xs">' + escapeHtml(t) + '<button type="button" data-type-del="' + escapeHtml(t) + '" class="w-5 h-5 rounded-full hover:bg-rose-100 text-rose-600">×</button></span>').join("") : '<span class="text-xs text-slate-400">등록된 유형이 없습니다.</span>'}</div>
             <p class="text-[11px] text-slate-400 mt-2">유형을 지워도 이미 저장된 상담 내용은 삭제되지 않습니다.</p>
           </div>
           <div class="bg-white rounded-2xl border p-4">
             <div class="flex flex-wrap gap-2 items-end mb-3">
-              <label class="text-xs">목록 범위<select id="cl-scope" class="border rounded-lg px-2 py-2 text-sm block mt-1"><option value="one" ${consultListAll ? "" : "selected"}>선택 학생</option><option value="all" ${consultListAll ? "selected" : ""}>전체 기록</option></select></label>
-              <label class="text-xs">유형 필터<select id="cl-filter-type" class="border rounded-lg px-2 py-2 text-sm block mt-1"><option value="">전체 유형</option>${knownTypes.map((t) => '<option' + (t === consultTypeFilter ? " selected" : "") + ">" + escapeHtml(t) + "</option>").join("")}</select></label>
-              <label class="text-xs">시작일<input id="cl-from" type="date" value="${consultFrom}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
-              <label class="text-xs">종료일<input id="cl-to" type="date" value="${consultTo}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
+              <label class="text-xs text-slate-600">목록 범위<select id="cl-scope" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white"><option value="one" ${consultListAll ? "" : "selected"}>선택 학생</option><option value="all" ${consultListAll ? "selected" : ""}>전체 기록</option></select></label>
+              <label class="text-xs text-slate-600">유형 필터<select id="cl-filter-type" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white"><option value="">전체 유형</option>${knownTypes.map((t) => '<option' + (t === consultTypeFilter ? " selected" : "") + ">" + escapeHtml(t) + "</option>").join("")}</select></label>
+              <label class="text-xs text-slate-600">시작일<input id="cl-from" type="date" value="${consultFrom}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
+              <label class="text-xs text-slate-600">종료일<input id="cl-to" type="date" value="${consultTo}" class="border rounded-lg px-2 py-2 text-sm block mt-1" /></label>
               <span class="text-xs text-slate-400 ml-auto">${list.length}건</span>
             </div>
             <div class="space-y-2">
               ${list.length ? list.map((r) => {
                 const v = consultView(r);
-                return `<article class="border rounded-xl p-3"><div class="flex flex-wrap gap-2 items-center text-sm"><span class="font-bold text-navy-900">${escapeHtml(v.name)}</span><span class="text-slate-500">${escapeHtml(v.school || "-")} · ${escapeHtml(v.grade || "-")}</span><span class="text-xs bg-slate-100 rounded px-2 py-0.5">${escapeHtml(r.type || "유형없음")}</span><input type="date" data-cl-date="${r.id}" value="${r.date || ""}" class="border rounded px-2 py-1 text-xs" />${v.orphan ? '<span class="text-[11px] text-rose-600">명단에서 삭제됨 · 기록 유지</span>' : ""}<span class="ml-auto flex gap-1"><button type="button" data-cl-edit="${r.id}" class="text-xs border rounded px-2 py-1">수정</button><button type="button" data-cl-del="${r.id}" class="text-xs border rounded px-2 py-1 text-rose-600">삭제</button></span></div><p class="text-sm whitespace-pre-wrap mt-2 text-slate-700">${escapeHtml(r.content || "")}</p></article>`;
+                return `<article class="border rounded-xl p-3"><div class="flex flex-wrap gap-2 items-center text-sm"><span class="font-bold text-navy-900">${escapeHtml(v.name)}</span><span class="text-slate-500">${escapeHtml(v.school || "-")} · ${escapeHtml(v.grade || "-")}</span><span class="text-xs bg-slate-100 rounded px-2 py-0.5">${escapeHtml(r.type || "유형없음")}</span><input type="date" data-cl-date="${r.id}" value="${r.date || ""}" class="border rounded px-2 py-1 text-xs" />${v.orphan ? '<span class="text-[11px] text-rose-600">명단에서 삭제됨 · 기록 유지</span>' : ""}<span class="ml-auto flex gap-1"><button type="button" data-cl-edit="${r.id}" class="text-xs border rounded px-2 py-1 hover:bg-slate-50">수정</button><button type="button" data-cl-del="${r.id}" class="text-xs border rounded px-2 py-1 text-rose-600 hover:bg-rose-50">삭제</button></span></div><p class="text-sm whitespace-pre-wrap mt-2 text-slate-700">${escapeHtml(r.content || "")}</p></article>`;
               }).join("") : '<p class="text-sm text-slate-400 py-6 text-center">조건에 맞는 상담 기록이 없습니다.</p>'}
             </div>
           </div>`;
@@ -1666,28 +1840,28 @@
         const recent = db.requests.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 80);
         $("#view-requests").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4">
-            <p class="text-sm font-semibold mb-3">${day} 사전 요청 등록 · 대시보드에는 해당 날짜 + 전날 미확인만 표시</p>
+            <p class="text-sm font-semibold text-navy-900 mb-3">${day} 사전 요청 등록 · 대시보드에는 해당 날짜 + 전날 미확인만 표시</p>
             <div class="flex flex-wrap gap-3 items-end">
-              <label class="text-sm">대상 학생<select id="rq-student" class="border rounded-lg px-2 py-2 block">
+              <label class="text-xs font-medium text-slate-600">대상 학생<select id="rq-student" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white">
                 <option value="">전체</option>
                 ${rosterStudents().map((s) => `<option value="${s.id}">${escapeHtml(studentName(s.id))}</option>`).join("")}
               </select></label>
-              <label class="text-sm flex-1 min-w-[240px]">요청 내용<textarea id="rq-content" rows="2" class="border rounded-lg px-2 py-2 w-full" placeholder="예: 학부모 면담 자료 준비"></textarea></label>
-              <button id="rq-add" class="bg-navy-900 text-white rounded-lg px-4 py-2">저장</button>
+              <label class="text-xs font-medium text-slate-600 flex-1 min-w-[240px]">요청 내용<textarea id="rq-content" rows="2" class="border rounded-lg px-2.5 py-2 text-sm w-full block mt-1" placeholder="예: 학부모 면담 자료 준비"></textarea></label>
+              <button id="rq-add" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 text-sm transition">저장</button>
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl border p-4">
-              <h3 class="font-bold mb-3">선택일 요청</h3>
+              <h3 class="font-bold text-navy-900 mb-3">선택일 요청</h3>
               ${list.length ? list.map((r) => itemCard(r, r.studentId ? studentName(r.studentId) : "전체", "rq")).join("") : `<p class="text-sm text-slate-400">해당 날짜 요청이 없습니다.</p>`}
             </div>
             <div class="bg-white rounded-2xl border p-4">
               <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                <h3 class="font-bold">최근 기록</h3>
+                <h3 class="font-bold text-navy-900">최근 기록</h3>
                 <div class="flex gap-2 items-center">
                   <label class="text-xs flex items-center gap-1"><input id="recent-all" type="checkbox" /> 전체선택</label>
-                  <button id="recent-del-sel" class="text-xs border rounded px-2 py-1">선택 삭제</button>
-                  <button id="recent-del-all" class="text-xs bg-rose-600 text-white rounded px-2 py-1">일괄 삭제</button>
+                  <button id="recent-del-sel" class="text-xs border rounded px-2 py-1 hover:bg-slate-50">선택 삭제</button>
+                  <button id="recent-del-all" class="text-xs bg-rose-600 hover:bg-rose-700 text-white rounded px-2 py-1 transition">일괄 삭제</button>
                 </div>
               </div>
               ${recent.length ? recent.map((r) => recentRow(r, "· " + escapeHtml(r.studentId ? studentName(r.studentId) : "전체"))).join("") : `<p class="text-sm text-slate-400">기록이 없습니다.</p>`}
@@ -1717,25 +1891,25 @@
         const recent = db.workNotes.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 80);
         $("#view-work").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4">
-            <p class="text-sm font-semibold mb-3">${day} 업무 협조 / 참고 공유 · 대시보드에는 해당 날짜 + 전날 미확인만 표시</p>
+            <p class="text-sm font-semibold text-navy-900 mb-3">${day} 업무 협조 / 참고 공유 · 대시보드에는 해당 날짜 + 전날 미확인만 표시</p>
             <div class="flex flex-wrap gap-3 items-end">
-              <label class="text-sm">구분<select id="wk-kind" class="border rounded-lg px-2 py-2 block"><option>협조</option><option>참고</option></select></label>
-              <label class="text-sm flex-1 min-w-[240px]">내용<textarea id="wk-content" rows="2" class="border rounded-lg px-2 py-2 w-full" placeholder="당일 대시보드에 표시됩니다."></textarea></label>
-              <button id="wk-add" class="bg-navy-900 text-white rounded-lg px-4 py-2">저장</button>
+              <label class="text-xs font-medium text-slate-600">구분<select id="wk-kind" class="border rounded-lg px-2 py-2 text-sm block mt-1 bg-white"><option>협조</option><option>참고</option></select></label>
+              <label class="text-xs font-medium text-slate-600 flex-1 min-w-[240px]">내용<textarea id="wk-content" rows="2" class="border rounded-lg px-2.5 py-2 text-sm w-full block mt-1" placeholder="당일 대시보드에 표시됩니다."></textarea></label>
+              <button id="wk-add" class="bg-navy-900 hover:bg-navy-800 text-white rounded-lg px-4 py-2 text-sm transition">저장</button>
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl border p-4">
-              <h3 class="font-bold mb-3">선택일 공유 사항</h3>
+              <h3 class="font-bold text-navy-900 mb-3">선택일 공유 사항</h3>
               ${list.length ? list.map((w) => itemCard(w, w.kind, "wk")).join("") : `<p class="text-sm text-slate-400">해당 날짜 공유 사항이 없습니다.</p>`}
             </div>
             <div class="bg-white rounded-2xl border p-4">
               <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                <h3 class="font-bold">최근 기록</h3>
+                <h3 class="font-bold text-navy-900">최근 기록</h3>
                 <div class="flex gap-2 items-center">
                   <label class="text-xs flex items-center gap-1"><input id="recent-all" type="checkbox" /> 전체선택</label>
-                  <button id="recent-del-sel" class="text-xs border rounded px-2 py-1">선택 삭제</button>
-                  <button id="recent-del-all" class="text-xs bg-rose-600 text-white rounded px-2 py-1">일괄 삭제</button>
+                  <button id="recent-del-sel" class="text-xs border rounded px-2 py-1 hover:bg-slate-50">선택 삭제</button>
+                  <button id="recent-del-all" class="text-xs bg-rose-600 hover:bg-rose-700 text-white rounded px-2 py-1 transition">일괄 삭제</button>
                 </div>
               </div>
               ${recent.length ? recent.map((w) => recentRow(w, "· " + (w.kind || ""))).join("") : `<p class="text-sm text-slate-400">기록이 없습니다.</p>`}
@@ -1799,7 +1973,11 @@
         return lines;
       }
       function analyzeAll(rows, isoList, label) {
-        const named = rows.filter((r) => db.students.find((s) => s.id === r.sid && s.name) || true);
+        const namedOnly = rows.filter((r) => {
+          const s = db.students.find((x) => x.id === r.sid);
+          return s && String(s.name || "").trim();
+        });
+        const named = namedOnly.length ? namedOnly : rows;
         const withData = named.filter((r) => r.n || r.att.recorded);
         const lines = [];
         const avgMin = named.length ? Math.round(named.reduce((a, b) => a + b.min, 0) / named.length) : 0;
@@ -1832,12 +2010,12 @@
         $("#view-stats").innerHTML = `
           <div class="bg-white rounded-2xl border p-4 mb-4 flex flex-wrap gap-3 items-center">
             <div class="flex rounded-lg overflow-hidden border">
-              <button data-period="week" class="px-3 py-2 text-sm ${statsPeriod === "week" ? "bg-navy-900 text-white" : "bg-white"}">주간 검색</button>
-              <button data-period="month" class="px-3 py-2 text-sm ${statsPeriod === "month" ? "bg-navy-900 text-white" : "bg-white"}">월별 검색</button>
+              <button data-period="week" class="px-3 py-2 text-sm ${statsPeriod === "week" ? "bg-navy-900 text-white" : "bg-white hover:bg-slate-50"}">주간 검색</button>
+              <button data-period="month" class="px-3 py-2 text-sm ${statsPeriod === "month" ? "bg-navy-900 text-white" : "bg-white hover:bg-slate-50"}">월별 검색</button>
             </div>
             <div class="flex rounded-lg overflow-hidden border">
-              <button data-scope="one" class="px-3 py-2 text-sm ${statsScope === "one" ? "bg-indigo-600 text-white" : "bg-white"}">개별 통계</button>
-              <button data-scope="all" class="px-3 py-2 text-sm ${statsScope === "all" ? "bg-indigo-600 text-white" : "bg-white"}">전체 통계</button>
+              <button data-scope="one" class="px-3 py-2 text-sm ${statsScope === "one" ? "bg-gold text-navy-900 font-semibold" : "bg-white hover:bg-slate-50"}">개별 통계</button>
+              <button data-scope="all" class="px-3 py-2 text-sm ${statsScope === "all" ? "bg-gold text-navy-900 font-semibold" : "bg-white hover:bg-slate-50"}">전체 통계</button>
             </div>
             ${statsScope === "one" ? studentSelect("stt-student", sid, rosterStudents()) : ""}
             <span class="text-sm text-slate-500">${label}</span>
@@ -1856,44 +2034,48 @@
       }
 
       function renderStatsOne(body, row, isoList, label, weeks) {
+        if (!row) {
+          body.innerHTML = `<div class="bg-white rounded-2xl border p-8 text-center text-slate-400">등록된 학생이 없습니다. 학생 명단에서 먼저 학생을 추가하세요.</div>`;
+          return;
+        }
         const logs = row.logs;
         const ev = evalBySubject(logs);
         const insights = analyzeOne(row, isoList, label);
         const daily = dailyMinutes(logs, isoList);
         body.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-            ${kpi("순수공부", fmtMin(row.min), "fa-clock", "bg-indigo-50 text-indigo-700")}
+            ${kpi("순수공부", fmtMin(row.min), "fa-clock", "bg-slate-100 text-navy-900")}
             ${kpi("입실일", row.att.present + "일", "fa-door-open", "bg-emerald-50 text-emerald-700")}
             ${kpi("학습완료 비율", row.rate + "%", "fa-circle-check", "bg-amber-50 text-amber-700")}
             ${kpi("담임의견", row.comments + "건", "fa-comment", "bg-sky-50 text-sky-700")}
           </div>
           <div class="bg-white rounded-2xl border p-5 mb-4">
-            <h3 class="font-bold mb-2">기간 분석 · ${escapeHtml(studentName(row.sid))}</h3>
+            <h3 class="font-bold text-navy-900 mb-2">기간 분석 · ${escapeHtml(studentName(row.sid))}</h3>
             <ul class="text-sm space-y-1 list-disc pl-5">${insights.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">과목별 공부시간 (분)</p><div class="chart-box"><canvas id="s-sub"></canvas></div></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">학습유형별 (분)</p><div class="chart-box"><canvas id="s-type"></canvas></div></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">완료평가 횟수</p><div class="chart-box"><canvas id="s-eval"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">과목별 공부시간 (분)</p><div class="chart-box"><canvas id="s-sub"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">학습유형별 (분)</p><div class="chart-box donut"><canvas id="s-type"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">완료평가 횟수</p><div class="chart-box"><canvas id="s-eval"></canvas></div></div>
             <div class="bg-white rounded-2xl border p-4">
-              <p class="text-xs font-bold mb-2">출석 구성</p>
+              <p class="text-xs font-bold text-navy-900 mb-2">출석 구성</p>
               ${ATTEND.map((a) => `<div class="flex justify-between text-sm border-b py-1"><span>${a}</span><span>${row.att.tally[a]}일</span></div>`).join("")}
             </div>
           </div>
           <div class="bg-white rounded-2xl border p-4 mb-4">
-            <p class="text-xs font-bold mb-1">${weeks ? "주차별 순수공부시간 (분)" : "요일별 순수공부시간 (분)"}</p>
+            <p class="text-xs font-bold text-navy-900 mb-1">${weeks ? "주차별 순수공부시간 (분)" : "요일별 순수공부시간 (분)"}</p>
             <div class="chart-box sm"><canvas id="s-trend"></canvas></div>
           </div>
         `;
         makeChart("s-sub", {
           type: "bar",
-          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => logs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]) }] },
+          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => logs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]), borderRadius: 3 }] },
           options: { plugins: { legend: { display: false } }, scales: subjectAxis() }
         });
         makeChart("s-type", {
           type: "doughnut",
-          data: { labels: STUDY_TYPES, datasets: [{ data: STUDY_TYPES.map((s) => logs.filter((l) => l.type === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: STUDY_TYPES.map((s) => TYPE_COLOR[s]) }] },
-          options: { plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 9 } } } } }
+          data: { labels: STUDY_TYPES, datasets: [{ data: STUDY_TYPES.map((s) => logs.filter((l) => l.type === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: STUDY_TYPES.map((s) => TYPE_COLOR[s]), borderWidth: 1, borderColor: "#fff" }] },
+          options: { cutout: "52%", plugins: { legend: { position: "bottom", labels: { boxWidth: 9, padding: 6, font: { size: 9 } } } } }
         });
         makeChart("s-eval", {
           type: "bar",
@@ -1902,24 +2084,28 @@
             { label: "보완필요", data: ev.map((r) => r.mid), backgroundColor: EVAL_COLOR["보완필요"] },
             { label: "미완료", data: ev.map((r) => r.no), backgroundColor: EVAL_COLOR["미완료"] }
           ] },
-          options: { plugins: { legend: { position: "top", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { x: { stacked: true, ticks: { maxRotation: 0, minRotation: 0 } }, y: { stacked: true, ...yPlain() } } }
+          options: { plugins: { legend: { position: "top", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0 } }, y: { stacked: true, ...yPlain() } } }
         });
         if (weeks) {
           makeChart("s-trend", {
             type: "bar",
-            data: { labels: weeks.map((w) => w.label + " " + w.range), datasets: [{ data: weeks.map((w) => logs.filter((l) => w.dates.includes(l.date)).reduce((a, b) => a + b.minutes, 0)), backgroundColor: "#c9a227" }] },
-            options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { ticks: { maxRotation: 0, minRotation: 0, font: { size: 9 } } } } }
+            data: { labels: weeks.map((w) => w.label + " " + w.range), datasets: [{ data: weeks.map((w) => logs.filter((l) => w.dates.includes(l.date)).reduce((a, b) => a + b.minutes, 0)), backgroundColor: "#c9a227", borderRadius: 4 }] },
+            options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0, font: { size: 9 } } } } }
           });
         } else {
           makeChart("s-trend", {
             type: "bar",
-            data: { labels: DAYS.slice(0, 6), datasets: [{ data: daily, backgroundColor: "#1c2e54" }] },
-            options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { ticks: { maxRotation: 0, minRotation: 0 } } } }
+            data: { labels: DAYS.slice(0, 6), datasets: [{ data: daily, backgroundColor: "#1c2e54", borderRadius: 4 }] },
+            options: { plugins: { legend: { display: false } }, scales: { y: yPlain(), x: { grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0 } } } }
           });
         }
       }
 
       function renderStatsAll(body, rows, isoList, label) {
+        if (!rows.length) {
+          body.innerHTML = `<div class="bg-white rounded-2xl border p-8 text-center text-slate-400">배치된 학생이 없습니다. 학생 명단에서 자리를 배치하세요.</div>`;
+          return;
+        }
         const insights = analyzeAll(rows, isoList, label);
         const names = rows.map((r) => studentName(r.sid));
         const totMin = rows.reduce((a, b) => a + b.min, 0);
@@ -1929,23 +2115,23 @@
           return xs.length ? Math.round(xs.reduce((a, b) => a + b.rate, 0) / xs.length) : 0;
         })();
         const avgPresent = rows.length ? Math.round(rows.reduce((a, b) => a + b.att.present, 0) / rows.length * 10) / 10 : 0;
-        const allLogs = db.studyLogs.filter((l) => isoList.includes(l.date));
+        const allLogs = rows.flatMap((r) => r.logs);
         body.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-            ${kpi("1인 평균 공부", fmtMin(avgMin), "fa-clock", "bg-indigo-50 text-indigo-700")}
-            ${kpi("전체 합계", fmtMin(totMin), "fa-layer-group", "bg-slate-50 text-slate-700")}
+            ${kpi("1인 평균 공부", fmtMin(avgMin), "fa-clock", "bg-slate-100 text-navy-900")}
+            ${kpi("전체 합계", fmtMin(totMin), "fa-layer-group", "bg-slate-100 text-slate-700")}
             ${kpi("평균 학습완료", avgRate + "%", "fa-circle-check", "bg-emerald-50 text-emerald-700")}
             ${kpi("평균 입실일", avgPresent + "일", "fa-door-open", "bg-amber-50 text-amber-700")}
           </div>
           <div class="bg-white rounded-2xl border p-5 mb-4">
-            <h3 class="font-bold mb-2">기간 분석 · 등록 학생 전체</h3>
+            <h3 class="font-bold text-navy-900 mb-2">기간 분석 · 배치 학생 전체</h3>
             <ul class="text-sm space-y-1 list-disc pl-5">${insights.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">학생별 순수공부시간 (분)</p><div class="chart-box lg"><canvas id="a-min"></canvas></div></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">학생별 학습완료 비율 (%)</p><div class="chart-box lg"><canvas id="a-rate"></canvas></div></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">학생별 입실일</p><div class="chart-box lg"><canvas id="a-att"></canvas></div></div>
-            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold mb-1">전체 과목별 공부시간 (분)</p><div class="chart-box"><canvas id="a-sub"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">학생별 순수공부시간 (분)</p><div class="chart-box lg"><canvas id="a-min"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">학생별 학습완료 비율 (%)</p><div class="chart-box lg"><canvas id="a-rate"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">학생별 입실일</p><div class="chart-box lg"><canvas id="a-att"></canvas></div></div>
+            <div class="bg-white rounded-2xl border p-4"><p class="text-xs font-bold text-navy-900 mb-1">전체 과목별 공부시간 (분)</p><div class="chart-box"><canvas id="a-sub"></canvas></div></div>
           </div>
           <div class="bg-white rounded-2xl border overflow-auto">
             <table class="min-w-full text-sm">
@@ -1970,25 +2156,29 @@
         `;
         makeChart("a-min", {
           type: "bar",
-          data: { labels: names, datasets: [{ data: rows.map((r) => r.min), backgroundColor: "#1c2e54" }] },
+          data: { labels: names, datasets: [{ data: rows.map((r) => r.min), backgroundColor: "#1c2e54", borderRadius: 3 }] },
           options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: yPlain(), y: { ticks: { font: { size: 10 } } } } }
         });
         makeChart("a-rate", {
           type: "bar",
-          data: { labels: names, datasets: [{ data: rows.map((r) => r.rate), backgroundColor: "#059669" }] },
+          data: { labels: names, datasets: [{ data: rows.map((r) => r.rate), backgroundColor: "#059669", borderRadius: 3 }] },
           options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, title: { display: false } }, y: { ticks: { font: { size: 10 } } } } }
         });
         makeChart("a-att", {
           type: "bar",
-          data: { labels: names, datasets: [{ data: rows.map((r) => r.att.present), backgroundColor: "#c9a227" }] },
+          data: { labels: names, datasets: [{ data: rows.map((r) => r.att.present), backgroundColor: "#c9a227", borderRadius: 3 }] },
           options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: yPlain(), y: { ticks: { font: { size: 10 } } } } }
         });
         makeChart("a-sub", {
           type: "bar",
-          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => allLogs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]) }] },
+          data: { labels: SUBJECTS, datasets: [{ data: SUBJECTS.map((s) => allLogs.filter((l) => l.subject === s).reduce((a, b) => a + b.minutes, 0)), backgroundColor: SUBJECTS.map((s) => SUBJECT_COLOR[s]), borderRadius: 3 }] },
           options: { plugins: { legend: { display: false } }, scales: subjectAxis() }
         });
       }
+
+      $("#btn-toggle-sidebar").addEventListener("click", () => {
+        document.body.classList.toggle("sidebar-collapsed");
+      });
 
       $("#anchor-date").addEventListener("change", (e) => { anchor = parseISO(e.target.value); render(); });
       $("#btn-prev").addEventListener("click", () => {
@@ -2006,43 +2196,81 @@
       $("#btn-today").addEventListener("click", () => { anchor = new Date(); render(); });
 
       // ---------- GitHub 자동 동기화 (Contents API) ----------
-      // 대상: jeong-918.github.io/desktop 저장소의 json/studyroom-backup.json
-      // 주의: 같은 사이트의 다른 앱들과 상태가 섞이지 않도록 상태 키는 studyroom 전용 사용
-      // (토큰 키는 공용: 기기당 한 번만 입력하면 다른 앱에서도 재사용됨)
       const GITHUB_SYNC = { owner: "jeong-918", repo: "desktop", branch: "main", path: "json/studyroom-backup.json" };
-      // 절대 URL 사용: 이 HTML이 저장소의 어느 폴더에 있어도 동일하게 동작
       const SERVER_JSON_URL = "https://jeong-918.github.io/desktop/json/studyroom-backup.json";
-      const SYNC_KEY_TOKEN = "sync_github_token";        // 토큰 (공용, 기기별 브라우저에 저장)
-      const SYNC_KEY_AUTO = "sync_studyroom_auto";        // 자동 백업 사용 여부 (studyroom 전용)
-      const SYNC_KEY_LAST = "sync_studyroom_last_upload"; // 마지막 업로드 시각 (studyroom 전용)
-      const SYNC_KEY_LOCAL = "sync_studyroom_local_updated"; // 로컬 마지막 수정 시각 (studyroom 전용)
+      const SYNC_KEY_TOKEN = "sync_github_token";
+      const SYNC_KEY_AUTO = "sync_studyroom_auto";
+      const SYNC_KEY_LAST = "sync_studyroom_last_upload";
+      const SYNC_KEY_LOCAL = "sync_studyroom_local_updated";
 
       const getSyncToken = () => localStorage.getItem(SYNC_KEY_TOKEN) || "";
       const isAutoUpload = () => localStorage.getItem(SYNC_KEY_AUTO) === "true";
 
-      // UTF-8 안전 Base64 인코딩 (대용량 대비 청크 처리)
+      function setSyncBadge(state, text) {
+        const dot = document.getElementById("sync-badge-dot");
+        const label = document.getElementById("sync-badge-text");
+        if (!dot || !label) return;
+        const colors = { ok: "bg-emerald-400", busy: "bg-amber-400", err: "bg-rose-400", idle: "bg-slate-400" };
+        dot.className = "inline-block w-2 h-2 rounded-full shrink-0 " + (colors[state] || colors.idle);
+        label.textContent = text;
+        label.title = text;
+      }
+
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let binary = "";
         for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
         return btoa(binary);
       }
+      function base64ToUtf8(b64) {
+        const binary = atob(String(b64 || "").replace(/\s/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
 
-      // 백업 데이터 생성 (기존 '데이터 복원' 메뉴와도 호환되는 래핑 형식)
       function buildSyncData() {
         return { app: "studyroom", exportedAt: new Date().toISOString(), version: 3, data: db };
       }
 
-      // [업로드] 현재 데이터를 GitHub 저장소 json/studyroom-backup.json으로 커밋
+      async function fetchGitHubRemote() {
+        const token = getSyncToken();
+        if (token) {
+          try {
+            const apiUrl = `https://api.github.com/repos/${GITHUB_SYNC.owner}/${GITHUB_SYNC.repo}/contents/${GITHUB_SYNC.path}?ref=${GITHUB_SYNC.branch}`;
+            const res = await fetch(apiUrl, {
+              headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" },
+              cache: "no-store"
+            });
+            if (res.ok) {
+              const meta = await res.json();
+              if (meta && meta.content) {
+                const parsed = JSON.parse(base64ToUtf8(meta.content));
+                const data = parsed && parsed.data ? parsed.data : parsed;
+                if (data && data.students) {
+                  return { label: "GitHub 서버", time: parsed.exportedAt ? new Date(parsed.exportedAt).getTime() : 0, data, parsed };
+                }
+              }
+            }
+          } catch (e) { console.warn("GitHub API 읽기 폴백:", e); }
+        }
+        const res = await fetch(`${SERVER_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        const parsed = await res.json();
+        const data = parsed && parsed.data ? parsed.data : parsed;
+        if (!data || !data.students) return null;
+        return { label: "GitHub 서버", time: parsed.exportedAt ? new Date(parsed.exportedAt).getTime() : 0, data, parsed };
+      }
+
       async function pushToGitHub(silent) {
         const token = getSyncToken();
         if (!token) { if (!silent) alert("자동동기화 설정에서 토큰을 먼저 입력하세요."); return; }
         const apiUrl = `https://api.github.com/repos/${GITHUB_SYNC.owner}/${GITHUB_SYNC.repo}/contents/${GITHUB_SYNC.path}`;
         const headers = { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" };
+        setSyncBadge("busy", "GitHub 업로드 중...");
         try {
-          // 기존 파일의 sha 조회 (파일 수정 커밋에는 필수)
           let sha = null;
-          const getRes = await fetch(`${apiUrl}?ref=${GITHUB_SYNC.branch}`, { headers });
+          const getRes = await fetch(`${apiUrl}?ref=${GITHUB_SYNC.branch}`, { headers, cache: "no-store" });
           if (getRes.ok) sha = (await getRes.json()).sha;
 
           const putRes = await fetch(apiUrl, {
@@ -2059,16 +2287,21 @@
           if (putRes.ok) {
             localStorage.setItem(SYNC_KEY_LAST, String(Date.now()));
             updateSyncStatusText();
+            setSyncBadge("ok", "동기화됨 " + nowTime());
             if (!silent) alert("GitHub 업로드를 완료했습니다.");
           } else if (putRes.status === 409) {
+            setSyncBadge("err", "충돌(409) · 동기화 필요");
             if (!silent) alert("충돌: 서버 파일이 변경되었습니다. 서버 동기화 후 다시 시도하세요.");
           } else if (putRes.status === 401 || putRes.status === 403) {
+            setSyncBadge("err", "토큰 권한/만료 오류");
             if (!silent) alert("토큰 오류: 권한이 없거나 만료되었습니다.");
           } else {
+            setSyncBadge("err", "업로드 실패 (" + putRes.status + ")");
             if (!silent) alert("업로드 실패 (" + putRes.status + ")");
           }
         } catch (err) {
           console.error("업로드 오류:", err);
+          setSyncBadge("err", "오프라인 / 연결 실패");
           if (!silent) alert("업로드 실패: 인터넷 연결을 확인하세요.");
         }
       }
@@ -2081,6 +2314,7 @@
         const doGh = isAutoUpload() && !!getSyncToken();
         const doFb = isFbEnabled() && isFbAuto();
         if (!doGh && !doFb) return;
+        setSyncBadge("busy", "변경 감지 · 업로드 대기");
         if (autoPushTimer) clearTimeout(autoPushTimer);
         autoPushTimer = setTimeout(() => {
           if (isAutoUpload() && getSyncToken()) pushToGitHub(true);
@@ -2140,9 +2374,11 @@
           await rtdb.ref("studyroom/backup").set(buildSyncData());
           localStorage.setItem(FB_LAST, String(Date.now()));
           updateSyncStatusText();
+          if (!isAutoUpload() || !getSyncToken()) setSyncBadge("ok", "FB 동기화됨 " + nowTime());
           if (!silent) alert("Firebase 업로드를 완료했습니다.");
         } catch (err) {
           console.error(err);
+          setSyncBadge("err", "Firebase 업로드 실패");
           if (!silent) alert("Firebase 업로드 실패: " + (err && err.message ? err.message : err));
         }
       }
@@ -2162,8 +2398,10 @@
           const when = remote.time ? new Date(remote.time).toLocaleString("ko-KR") : "시점 미상";
           if (!confirm("Firebase 백업(" + when + ")으로 이 기기 데이터를 교체할까요?")) return;
           applyServerData(remote.data, remote.time);
+          setSyncBadge("ok", "FB 가져옴 " + nowTime());
           alert("Firebase 데이터를 가져왔습니다.");
         } catch (err) {
+          setSyncBadge("err", "Firebase 가져오기 실패");
           alert("Firebase 가져오기 실패: " + (err && err.message ? err.message : err));
         }
       }
@@ -2181,12 +2419,8 @@
         const remotes = [];
         if (getSyncToken()) {
           try {
-            const res = await fetch(`${SERVER_JSON_URL}?t=${Date.now()}`);
-            if (res.ok) {
-              const parsed = await res.json();
-              const data = parsed && parsed.data ? parsed.data : parsed;
-              if (data && data.students) remotes.push({ label: "GitHub 서버", time: parsed.exportedAt ? new Date(parsed.exportedAt).getTime() : 0, data });
-            }
+            const remote = await fetchGitHubRemote();
+            if (remote) remotes.push(remote);
           } catch (err) { console.error(err); }
         }
         if (isFbEnabled()) {
@@ -2197,6 +2431,7 @@
         if (newer) {
           if (confirm(newer.label + "에 더 최신 학습관리 데이터가 있습니다. 이 기기로 가져올까요?")) {
             applyServerData(newer.data, newer.time);
+            setSyncBadge("ok", "동기화됨 " + nowTime());
             alert(newer.label + "의 최신 데이터를 가져왔습니다.");
           }
           return;
@@ -2248,25 +2483,41 @@
       }
       function updateSyncStatusText() {
         const el = document.getElementById("sync-status-text");
-        if (!el) return;
         const gh = Number(localStorage.getItem(SYNC_KEY_LAST) || 0);
         const fb = Number(localStorage.getItem(FB_LAST) || 0);
-        el.textContent = "GitHub 마지막 업로드: " + (gh ? new Date(gh).toLocaleString("ko-KR") : "기록 없음") + " · Firebase 마지막 업로드: " + (fb ? new Date(fb).toLocaleString("ko-KR") : "기록 없음");
+        if (el) {
+          el.textContent = "GitHub 마지막 업로드: " + (gh ? new Date(gh).toLocaleString("ko-KR") : "기록 없음") + " · Firebase 마지막 업로드: " + (fb ? new Date(fb).toLocaleString("ko-KR") : "기록 없음");
+        }
+        const latest = Math.max(gh, fb);
+        if (latest) {
+          const d = new Date(latest);
+          setSyncBadge("ok", "최근 백업 " + pad(d.getHours()) + ":" + pad(d.getMinutes()));
+        } else if (getSyncToken() || isFbEnabled()) {
+          setSyncBadge("idle", "자동동기화 준비됨");
+        } else {
+          setSyncBadge("idle", "로컬 저장 모드");
+        }
       }
       async function loadFromServer() {
+        setSyncBadge("busy", "서버 데이터 확인 중...");
         try {
-          const res = await fetch(`${SERVER_JSON_URL}?t=${Date.now()}`);
-          if (!res.ok) { alert("백업 파일을 찾을 수 없습니다. json 폴더의 studyroom-backup.json을 확인하세요."); return; }
-          const parsed = await res.json();
-          const data = parsed && parsed.data ? parsed.data : parsed;
-          if (!data || !data.students) { alert("백업 파일 형식이 올바르지 않습니다."); return; }
-          const when = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString("ko-KR") : "시점 미상";
+          const remote = await fetchGitHubRemote();
+          if (!remote) {
+            setSyncBadge("err", "백업 파일 없음");
+            alert("백업 파일을 찾을 수 없습니다. json 폴더의 studyroom-backup.json을 확인하세요.");
+            return;
+          }
+          const when = remote.time ? new Date(remote.time).toLocaleString("ko-KR") : "시점 미상";
           if (confirm("서버 백업(" + when + ")으로 이 기기의 데이터를 교체할까요?")) {
-            applyServerData(data, parsed.exportedAt ? new Date(parsed.exportedAt).getTime() : 0);
+            applyServerData(remote.data, remote.time);
+            setSyncBadge("ok", "동기화됨 " + nowTime());
             alert("서버 데이터 동기화를 완료했습니다.");
+          } else {
+            updateSyncStatusText();
           }
         } catch (err) {
           console.error(err);
+          setSyncBadge("err", "동기화 연결 실패");
           alert("동기화 실패: 인터넷 연결을 확인하세요.");
         }
       }
@@ -2313,8 +2564,8 @@
 
       buildNav();
       render();
-      autoSyncOnStart(); // 페이지 열 때 서버/로컬 데이터 비교 후 자동 동기화
       updateSyncStatusText();
+      autoSyncOnStart();
     });
   </script>
 </body>
