@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-29T04:52:44.514Z",
-  "updatedAt": 1795927964514,
+  "exportedAt": "2026-11-29T04:55:46.831Z",
+  "updatedAt": 1795928146831,
   "daily": {
     "categories": [
       {
@@ -891,6 +891,36 @@
         "memo": "",
         "time": "",
         "createdAt": 1795927964514
+      },
+      {
+        "id": "todo_1795927979505_7xyl8",
+        "title": "미사고 휴식",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-11",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795927979505
+      },
+      {
+        "id": "todo_1795927985502_7u8rz",
+        "title": "미사고 휴식",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-12",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795927985502
+      },
+      {
+        "id": "todo_1795928146831_xa7b6",
+        "title": "12/7 휴일 고려가능한지 최종픽스걸기",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-05",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795928146831
       }
     ]
   },
