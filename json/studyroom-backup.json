@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-29T03:53:31.634Z",
+  "exportedAt": "2026-11-29T03:56:24.053Z",
   "version": 3,
   "data": {
     "students": [
@@ -11618,6 +11618,54 @@
         "eval": "학습완료",
         "start": "10:00",
         "end": "10:50",
+        "minutes": 50,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b13hx63p6",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-11-28",
+        "subject": "화학",
+        "type": "복습+문풀",
+        "eval": "학습완료",
+        "start": "15:00",
+        "end": "16:00",
+        "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b1dkr7cjh",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-11-28",
+        "subject": "화학",
+        "type": "복습",
+        "eval": "학습완료",
+        "start": "16:00",
+        "end": "17:00",
+        "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b1pylw8ak",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-11-28",
+        "subject": "수학",
+        "type": "복습",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "19:00",
+        "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mx1b4h4503dv",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-11-28",
+        "subject": "화학",
+        "type": "문제풀이",
+        "eval": "보완필요",
+        "start": "19:00",
+        "end": "19:50",
         "minutes": 50,
         "note": ""
       }
