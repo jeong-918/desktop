@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-29T04:41:42.835Z",
-  "updatedAt": 1795927302835,
+  "exportedAt": "2026-11-29T04:52:44.514Z",
+  "updatedAt": 1795927964514,
   "daily": {
     "categories": [
       {
@@ -637,7 +637,7 @@
         "title": "몰입의 방 구입 고민",
         "categoryId": "cat_1792046741546",
         "date": "2026-11-29",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795401312247
@@ -881,6 +881,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1795892095672
+      },
+      {
+        "id": "todo_1795927964514_cwkl0",
+        "title": "예비고3 통사통과 진단 희망자 공지",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-15",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1795927964514
       }
     ]
   },
