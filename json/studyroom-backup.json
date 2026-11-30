@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-30T07:29:24.679Z",
+  "exportedAt": "2026-11-30T07:29:53.793Z",
   "version": 3,
   "data": {
     "students": [
@@ -12512,20 +12512,6 @@
         "studentId": "stu_mvxa04ymfwd2",
         "date": "2026-11-27",
         "content": "오전 등원 지각 벌점 1점  (누적 3점)",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mx18toywxgud",
-        "studentId": "stu_mwuet65bj030",
-        "date": "2026-11-28",
-        "content": "첫주 진행사항에 대한 적응 및 그간 진행해본 경험과 비교해서 안착여부를 인터뷰를 통해 확인했습니다.",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mx18uilh6r4p",
-        "studentId": "stu_mwuet65bj030",
-        "date": "2026-11-28",
-        "content": "학생부 관리 간 탐구 활동에 대해 질의가 있어 탐구보고서 작성 요령과 주제 설계의 유의미성에 대해 1:1 인터뷰를 통해 전달했습니다.",
         "scope": "week"
       },
       {
