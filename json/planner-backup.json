@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-30T17:09:53.036Z",
-  "updatedAt": 1796058593036,
+  "exportedAt": "2026-11-30T17:19:20.609Z",
+  "updatedAt": 1796059160609,
   "daily": {
     "categories": [
       {
@@ -987,10 +987,50 @@
         "title": "대기자 다음 단계 승인 요청",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-01",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796058586817
+      },
+      {
+        "id": "todo_1796058616217_fi1az",
+        "title": "가천대 면접지 최종 픽스 후 전달하기",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-01",
+        "status": "IN_PROGRESS",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796058616217
+      },
+      {
+        "id": "todo_1796058627393_zvbs0",
+        "title": "원장 요청사항1 (양서고/하남고 비교 건) 체크 전달",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-01",
+        "status": "IN_PROGRESS",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796058627393
+      },
+      {
+        "id": "todo_1796058637233_6259a",
+        "title": "원장요청사항2 (자습관 리포트 구성안)",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-01",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796058637233
+      },
+      {
+        "id": "todo_1796059160609_wnnv1",
+        "title": "임예린, 장우정 시험지 전달",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-01",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796059160609
       }
     ]
   },
