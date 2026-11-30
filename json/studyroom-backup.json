@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-11-30T07:39:45.625Z",
+  "exportedAt": "2026-11-30T07:47:26.868Z",
   "version": 3,
   "data": {
     "students": [
@@ -17,13 +17,6 @@
         "school": "미사강변중학교",
         "grade": "3",
         "seat": 3
-      },
-      {
-        "id": "stu_muuvk470gwfd",
-        "name": "오재원",
-        "school": "미사강변중학교",
-        "grade": "3",
-        "seat": 12
       },
       {
         "id": "stu_mvx9zcrv16m5",
@@ -231,58 +224,6 @@
           "16": "영어",
           "17": "영어",
           "18": "식사",
-          "19": "o",
-          "20": "o",
-          "21": "o"
-        }
-      },
-      "stu_muuvk470gwfd": {
-        "0": {
-          "16": "O",
-          "17": "식사",
-          "18": "O",
-          "19": "O",
-          "20": "수학(유)",
-          "21": "수학(유)"
-        },
-        "1": {
-          "18": "o",
-          "19": "o",
-          "20": "영어",
-          "21": "영어"
-        },
-        "2": {
-          "16": "O",
-          "17": "식사",
-          "18": "O",
-          "19": "O",
-          "20": "수학(유)",
-          "21": "수학(유)"
-        },
-        "3": {
-          "18": "o",
-          "19": "o",
-          "20": "영어",
-          "21": "영어"
-        },
-        "4": {
-          "16": "O",
-          "17": "식사",
-          "18": "O",
-          "19": "O",
-          "20": "수학(유)",
-          "21": "수학(유)"
-        },
-        "5": {
-          "10": "O",
-          "11": "O",
-          "12": "식사",
-          "13": "O",
-          "14": "O",
-          "15": "O",
-          "16": "영어",
-          "17": "영어",
-          "18": "영어/o",
           "19": "o",
           "20": "o",
           "21": "o"
@@ -1416,204 +1357,6 @@
         },
         "2026-11-28": {
           "status": "입실",
-          "time": ""
-        },
-        "2026-11-27": {
-          "status": "입실",
-          "time": ""
-        }
-      },
-      "stu_muuvk470gwfd": {
-        "2026-10-05": {
-          "status": "미입실(기타)",
-          "time": ""
-        },
-        "2026-10-06": {
-          "status": "지각",
-          "time": ""
-        },
-        "2026-10-07": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-08": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-09": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-10": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-12": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-13": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-14": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-15": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-16": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-17": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-19": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-20": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-21": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-22": {
-          "status": "미입실(학원)",
-          "time": ""
-        },
-        "2026-10-23": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-24": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-26": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-28": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-27": {
-          "status": "미입실(학원)",
-          "time": ""
-        },
-        "2026-10-29": {
-          "status": "미입실(학원)",
-          "time": ""
-        },
-        "2026-10-30": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-10-31": {
-          "status": "지각",
-          "time": ""
-        },
-        "2026-11-02": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-03": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-04": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-05": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-06": {
-          "status": "미입실(기타)",
-          "time": ""
-        },
-        "2026-11-07": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-09": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-10": {
-          "status": "미입실(학원)",
-          "time": ""
-        },
-        "2026-11-11": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-12": {
-          "status": "미입실(학원)",
-          "time": ""
-        },
-        "2026-11-13": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-14": {
-          "status": "중도입실",
-          "time": ""
-        },
-        "2026-11-15": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-16": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-17": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-18": {
-          "status": "미입실(기타)",
-          "time": ""
-        },
-        "2026-11-19": {
-          "status": "미입실(기타)",
-          "time": ""
-        },
-        "2026-11-20": {
-          "status": "미입실(기타)",
-          "time": ""
-        },
-        "2026-11-21": {
-          "status": "중도입실",
-          "time": ""
-        },
-        "2026-11-24": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-23": {
-          "status": "중도입실",
-          "time": ""
-        },
-        "2026-11-25": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-26": {
-          "status": "입실",
-          "time": ""
-        },
-        "2026-11-28": {
-          "status": "지각",
           "time": ""
         },
         "2026-11-27": {
@@ -3066,30 +2809,6 @@
         "note": ""
       },
       {
-        "id": "log_muuw166bsxtp",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-03",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "20:20",
-        "end": "21:50",
-        "minutes": 90,
-        "note": ""
-      },
-      {
-        "id": "log_muuw1iyzpyqf",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-03",
-        "subject": "수학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "21:50",
-        "end": "22:00",
-        "minutes": 10,
-        "note": ""
-      },
-      {
         "id": "log_muuw5pmb9dnm",
         "studentId": "stu_18",
         "date": "2026-10-03",
@@ -3234,30 +2953,6 @@
         "note": ""
       },
       {
-        "id": "log_muwoiu05tt1m",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-06",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "16:35",
-        "end": "18:30",
-        "minutes": 115,
-        "note": ""
-      },
-      {
-        "id": "log_muwoj9hhz8oz",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-06",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:30",
-        "end": "20:00",
-        "minutes": 90,
-        "note": ""
-      },
-      {
         "id": "log_muz47lh2mrl7",
         "studentId": "stu_18",
         "date": "2026-10-07",
@@ -3279,162 +2974,6 @@
         "start": "17:00",
         "end": "17:50",
         "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_muz4bcmc605c",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-07",
-        "subject": "수학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_muz4byhwmgne",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-07",
-        "subject": "수학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "19:15",
-        "end": "20:15",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_muz4cfx0c86l",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-07",
-        "subject": "과학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "20:15",
-        "end": "20:55",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_muz4cpj8getc",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-07",
-        "subject": "과학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "20:55",
-        "end": "21:30",
-        "minutes": 35,
-        "note": ""
-      },
-      {
-        "id": "log_muz4cxngj8v7",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-07",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "21:30",
-        "end": "21:50",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mv0j4b26vu2q",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-08",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:20",
-        "minutes": 80,
-        "note": ""
-      },
-      {
-        "id": "log_mv0j4tfysnk2",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-08",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "19:20",
-        "end": "19:40",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mv0j51ry30g0",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-08",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "19:40",
-        "end": "20:00",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mv1xo8bi94oo",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-09",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mv1xoir9y5l5",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-09",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "20:00",
-        "end": "20:20",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mv1xov6mgwe7",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-09",
-        "subject": "수학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "20:20",
-        "end": "20:50",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv1xp8dajqs0",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-09",
-        "subject": "과학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "20:50",
-        "end": "21:20",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv1xpk4mwjzm",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-09",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "21:20",
-        "end": "21:55",
-        "minutes": 35,
         "note": ""
       },
       {
@@ -3495,90 +3034,6 @@
         "start": "20:00",
         "end": "22:00",
         "minutes": 120,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g2lcfnvst",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "영어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "10:00",
-        "end": "10:45",
-        "minutes": 45,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g2xe0e8ts",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "10:45",
-        "end": "12:00",
-        "minutes": 75,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g3alchrz5",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "14:00",
-        "end": "17:00",
-        "minutes": 180,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g3th4yu8s",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "수학",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:20",
-        "minutes": 80,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g48s866o1",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "과학",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "19:20",
-        "end": "20:00",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g4gl46fx7",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "20:00",
-        "end": "20:30",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv3g4tunwkcl",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-10",
-        "subject": "과학",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "20:30",
-        "end": "22:00",
-        "minutes": 90,
         "note": ""
       },
       {
@@ -3678,54 +3133,6 @@
         "note": ""
       },
       {
-        "id": "log_mv6csypxgaqb",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-12",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:00",
-        "end": "16:30",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv6ctcbg4f6h",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-12",
-        "subject": "사회",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "16:30",
-        "end": "17:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv6ctklpllxi",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-12",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "20:00",
-        "end": "21:15",
-        "minutes": 75,
-        "note": ""
-      },
-      {
-        "id": "log_mv6cu2xi0300",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-12",
-        "subject": "수학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "21:15",
-        "end": "22:00",
-        "minutes": 45,
-        "note": ""
-      },
-      {
         "id": "log_mv94wsyh1hf7",
         "studentId": "stu_18",
         "date": "2026-10-13",
@@ -3783,90 +3190,6 @@
         "start": "21:00",
         "end": "22:00",
         "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mv952t8g6m9r",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-13",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "18:30",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv953460yt2o",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-13",
-        "subject": "수학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "18:30",
-        "end": "19:30",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mv953fm0gf4z",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-13",
-        "subject": "영어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:30",
-        "end": "20:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv95bfhzjkhn",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-14",
-        "subject": "수학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "16:00",
-        "end": "17:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mv95br9z0wr3",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-14",
-        "subject": "수학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "17:00",
-        "end": "19:00",
-        "minutes": 120,
-        "note": ""
-      },
-      {
-        "id": "log_mv95c0cnvwrv",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-14",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "19:00",
-        "end": "19:30",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mv95caxj3xh9",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-14",
-        "subject": "영어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:30",
-        "end": "20:00",
-        "minutes": 30,
         "note": ""
       },
       {
@@ -3966,42 +3289,6 @@
         "note": ""
       },
       {
-        "id": "log_mvakktn58ro2",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-15",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "18:20",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mvakl4y93nbp",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-15",
-        "subject": "수학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "18:20",
-        "end": "19:10",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mvaklei9abb0",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-15",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "19:30",
-        "end": "20:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
         "id": "log_mvbzo9cpwww7",
         "studentId": "stu_16",
         "date": "2026-10-16",
@@ -4050,54 +3337,6 @@
         "note": ""
       },
       {
-        "id": "log_mvbzqaaw1e3m",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-16",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:00",
-        "end": "17:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvbzqg3srbig",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-16",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvbzqqco5x1b",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-16",
-        "subject": "수학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:00",
-        "end": "19:40",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mvbzqyhc6s0a",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-16",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "19:40",
-        "end": "20:00",
-        "minutes": 20,
-        "note": ""
-      },
-      {
         "id": "log_mvdg3zjnatkx",
         "studentId": "stu_16",
         "date": "2026-10-17",
@@ -4122,54 +3361,6 @@
         "note": ""
       },
       {
-        "id": "log_mvdg7r2c9jaz",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-17",
-        "subject": "수학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "10:00",
-        "end": "11:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvdg7y2y6uvc",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-17",
-        "subject": "수학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "11:00",
-        "end": "12:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvdg84zmkkbb",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-17",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "14:00",
-        "end": "15:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvdg8f3qerhl",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-17",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "15:00",
-        "end": "16:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
         "id": "log_mvg8ydmxyu2o",
         "studentId": "stu_16",
         "date": "2026-10-19",
@@ -4179,30 +3370,6 @@
         "start": "17:20",
         "end": "18:00",
         "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mvg8ywigrz80",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-19",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:40",
-        "end": "18:30",
-        "minutes": 110,
-        "note": ""
-      },
-      {
-        "id": "log_mvg8z3ax42ve",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-19",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:30",
-        "end": "20:00",
-        "minutes": 90,
         "note": ""
       },
       {
@@ -4278,30 +3445,6 @@
         "note": ""
       },
       {
-        "id": "log_mvhtusdedr8g",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-20",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvhtuz54v4hj",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-20",
-        "subject": "영어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:00",
-        "end": "20:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
         "id": "log_mvj4er66b7kc",
         "studentId": "stu_16",
         "date": "2026-10-21",
@@ -4371,90 +3514,6 @@
         "start": "21:00",
         "end": "22:00",
         "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvj4jn653es1",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-21",
-        "subject": "수학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "16:20",
-        "end": "17:00",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mvj4juwlepmx",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-21",
-        "subject": "수학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "18:40",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mvj4k3txwvfb",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-21",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:40",
-        "end": "19:10",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mvj4kh5ymznh",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-21",
-        "subject": "사회",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:10",
-        "end": "19:50",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mvlxue6ktidn",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-23",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:40",
-        "end": "17:00",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mvlxuom4jsu5",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-23",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "18:20",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mvlxv1308ap1",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-23",
-        "subject": "한국사",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:20",
-        "end": "20:00",
-        "minutes": 100,
         "note": ""
       },
       {
@@ -4539,150 +3598,6 @@
         "start": "10:35",
         "end": "11:00",
         "minutes": 25,
-        "note": ""
-      },
-      {
-        "id": "log_mvnap48fyi0s",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-24",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "10:00",
-        "end": "10:30",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mvnape1tomic",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-24",
-        "subject": "한국사",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "10:30",
-        "end": "11:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mvnapu4gl85o",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-24",
-        "subject": "영어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "11:00",
-        "end": "12:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvnaq0q9trdn",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-24",
-        "subject": "영어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "13:00",
-        "end": "16:00",
-        "minutes": 180,
-        "note": ""
-      },
-      {
-        "id": "log_mvnaqcebhjzg",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-24",
-        "subject": "국어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:30",
-        "end": "21:30",
-        "minutes": 120,
-        "note": ""
-      },
-      {
-        "id": "log_mvnar8olgd84",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-24",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "21:30",
-        "end": "22:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mvq8fded1064",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-26",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "16:30",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mvq8g0pw4f3a",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-26",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "16:30",
-        "end": "17:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mvq8gcr0t0id",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-26",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "18:20",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mvq8gmd8rd8t",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-26",
-        "subject": "국어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:20",
-        "end": "19:20",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvq8gy5wc1s2",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-26",
-        "subject": "한국사",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:20",
-        "end": "19:40",
-        "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mvq8h8kch7l2",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-26",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:40",
-        "end": "20:00",
-        "minutes": 20,
         "note": ""
       },
       {
@@ -4794,66 +3709,6 @@
         "note": ""
       },
       {
-        "id": "log_mvt5helwc6jx",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-28",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:00",
-        "end": "17:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvul1apei684",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-29",
-        "subject": "국어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "20:00",
-        "end": "20:40",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mvul1htt90p3",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-29",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "20:40",
-        "end": "21:30",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mvul1obd5crw",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-29",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "21:30",
-        "end": "22:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mvvy4k1k98ot",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-30",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
         "id": "log_mvvy5eagixjh",
         "studentId": "stu_16",
         "date": "2026-10-30",
@@ -4938,54 +3793,6 @@
         "note": ""
       },
       {
-        "id": "log_mvxa6qymjy7d",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-31",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "10:10",
-        "end": "12:00",
-        "minutes": 110,
-        "note": ""
-      },
-      {
-        "id": "log_mvxa6z98vr04",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-31",
-        "subject": "국어",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "13:00",
-        "end": "15:00",
-        "minutes": 120,
-        "note": ""
-      },
-      {
-        "id": "log_mvxa7c0aibm9",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-31",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "15:00",
-        "end": "16:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mvxa7r64zhez",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-31",
-        "subject": "과학",
-        "type": "인강",
-        "eval": "학습완료",
-        "start": "20:40",
-        "end": "22:00",
-        "minutes": 80,
-        "note": ""
-      },
-      {
         "id": "log_mvxa89vq6wmg",
         "studentId": "stu_18",
         "date": "2026-10-31",
@@ -5019,42 +3826,6 @@
         "start": "20:50",
         "end": "22:00",
         "minutes": 70,
-        "note": ""
-      },
-      {
-        "id": "log_mw0a3wqsupa3",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-02",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "16:00",
-        "end": "17:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mw0a45uufbkx",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-02",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mw0a4g8crph2",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-02",
-        "subject": "사회",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "19:00",
-        "end": "19:30",
-        "minutes": 30,
         "note": ""
       },
       {
@@ -5259,18 +4030,6 @@
         "start": "18:10",
         "end": "19:00",
         "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mw0mvy0iersh",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-03",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:40",
-        "end": "19:00",
-        "minutes": 20,
         "note": ""
       },
       {
@@ -5487,42 +4246,6 @@
         "start": "21:00",
         "end": "22:00",
         "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mw34d3j9pei5",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-04",
-        "subject": "수학",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mw34de9x0o2h",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-04",
-        "subject": "과학",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:30",
-        "minutes": 90,
-        "note": ""
-      },
-      {
-        "id": "log_mw34drbpvm18",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-04",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "19:30",
-        "end": "20:00",
-        "minutes": 30,
         "note": ""
       },
       {
@@ -5838,18 +4561,6 @@
         "note": ""
       },
       {
-        "id": "log_mw4k10nq4uzz",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-05",
-        "subject": "사회",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "20:00",
-        "minutes": 120,
-        "note": ""
-      },
-      {
         "id": "log_mw5yf2w7jf0p",
         "studentId": "stu_mvxa0h8n6ert",
         "date": "2026-11-06",
@@ -5955,30 +4666,6 @@
         "start": "15:00",
         "end": "17:00",
         "minutes": 120,
-        "note": ""
-      },
-      {
-        "id": "log_mw77xrzunb3r",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-07",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "10:00",
-        "end": "12:00",
-        "minutes": 120,
-        "note": ""
-      },
-      {
-        "id": "log_mw77y7k0skmq",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-07",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "20:40",
-        "end": "21:55",
-        "minutes": 75,
         "note": ""
       },
       {
@@ -6774,30 +5461,6 @@
         "note": ""
       },
       {
-        "id": "log_mw95sgz5j4xj",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-09",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mw95sqjljsma",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-09",
-        "subject": "수학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:50",
-        "minutes": 110,
-        "note": ""
-      },
-      {
         "id": "log_mw96xjeh0mg4",
         "studentId": "stu_mvxa0h8n6ert",
         "date": "2026-11-09",
@@ -7194,30 +5857,6 @@
         "note": ""
       },
       {
-        "id": "log_mwd5busw2mbg",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-11",
-        "subject": "한국사",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mwd5c248tfp0",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-11",
-        "subject": "한국사",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "20:00",
-        "minutes": 120,
-        "note": ""
-      },
-      {
         "id": "log_mwemkc2ng97q",
         "studentId": "stu_mvxa0h8n6ert",
         "date": "2026-11-12",
@@ -7530,30 +6169,6 @@
         "note": ""
       },
       {
-        "id": "log_mwfxsny7h0qq",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-13",
-        "subject": "사회",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "16:05",
-        "end": "17:00",
-        "minutes": 55,
-        "note": ""
-      },
-      {
-        "id": "log_mwfxt4lboggx",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-13",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "20:00",
-        "minutes": 120,
-        "note": ""
-      },
-      {
         "id": "log_mwh9btt3nz1m",
         "studentId": "stu_mvxa0qh4w0xv",
         "date": "2026-11-14",
@@ -7671,30 +6286,6 @@
         "start": "18:00",
         "end": "18:30",
         "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mwh9qmc7gp5j",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-14",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "14:00",
-        "end": "17:00",
-        "minutes": 180,
-        "note": ""
-      },
-      {
-        "id": "log_mwh9qtbl4cd2",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-14",
-        "subject": "과학",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "20:00",
-        "end": "22:00",
-        "minutes": 120,
         "note": ""
       },
       {
@@ -9414,18 +8005,6 @@
         "note": ""
       },
       {
-        "id": "log_mwsvolmge8xi",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-21",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "19:10",
-        "end": "21:50",
-        "minutes": 160,
-        "note": ""
-      },
-      {
         "id": "log_mwsvp7y1xt25",
         "studentId": "stu_mvxa0h8n6ert",
         "date": "2026-11-21",
@@ -10182,30 +8761,6 @@
         "note": ""
       },
       {
-        "id": "log_mwucef2sd18p",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-23",
-        "subject": "사회",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "18:10",
-        "end": "18:50",
-        "minutes": 40,
-        "note": ""
-      },
-      {
-        "id": "log_mwucepr9fgao",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-23",
-        "subject": "국어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "18:50",
-        "end": "20:00",
-        "minutes": 70,
-        "note": ""
-      },
-      {
         "id": "log_mwx3nsmdnege",
         "studentId": "stu_mvxa04ymfwd2",
         "date": "2026-11-24",
@@ -10263,18 +8818,6 @@
         "start": "21:40",
         "end": "22:00",
         "minutes": 20,
-        "note": ""
-      },
-      {
-        "id": "log_mwx3rw70y8jg",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-24",
-        "subject": "국어",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "20:00",
-        "minutes": 120,
         "note": ""
       },
       {
@@ -10530,18 +9073,6 @@
         "note": ""
       },
       {
-        "id": "log_mwx5irasjq0j",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-25",
-        "subject": "수학",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "18:10",
-        "end": "20:00",
-        "minutes": 110,
-        "note": ""
-      },
-      {
         "id": "log_mwx5jgascpcm",
         "studentId": "stu_18",
         "date": "2026-11-25",
@@ -10574,30 +9105,6 @@
         "eval": "보완필요",
         "start": "17:30",
         "end": "18:00",
-        "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mwyl47npyuh4",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-26",
-        "subject": "수학",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:30",
-        "minutes": 90,
-        "note": ""
-      },
-      {
-        "id": "log_mwyl4g9ohe0o",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-26",
-        "subject": "한국사",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "19:30",
-        "end": "20:00",
         "minutes": 30,
         "note": ""
       },
@@ -11082,42 +9589,6 @@
         "note": ""
       },
       {
-        "id": "log_mx016nr6dkmi",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-27",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "16:10",
-        "end": "17:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mx016w2imv89",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-27",
-        "subject": "국어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "19:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mx0178m9pc08",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-27",
-        "subject": "영어",
-        "type": "문제풀이",
-        "eval": "학습완료",
-        "start": "19:10",
-        "end": "19:50",
-        "minutes": 40,
-        "note": ""
-      },
-      {
         "id": "log_mx18pt2fz2n1",
         "studentId": "stu_mvxa1ckuj8o0",
         "date": "2026-11-28",
@@ -11475,54 +9946,6 @@
         "start": "21:30",
         "end": "22:00",
         "minutes": 30,
-        "note": ""
-      },
-      {
-        "id": "log_mx19om4rp9u5",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-28",
-        "subject": "사회",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "10:10",
-        "end": "11:00",
-        "minutes": 50,
-        "note": ""
-      },
-      {
-        "id": "log_mx19p0cfybh6",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-28",
-        "subject": "과학",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "11:00",
-        "end": "12:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mx19zds9zp1o",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-28",
-        "subject": "영어",
-        "type": "과제",
-        "eval": "학습완료",
-        "start": "13:00",
-        "end": "14:00",
-        "minutes": 60,
-        "note": ""
-      },
-      {
-        "id": "log_mx19zo0zsvpq",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-28",
-        "subject": "영어",
-        "type": "기타학습",
-        "eval": "학습완료",
-        "start": "14:00",
-        "end": "15:00",
-        "minutes": 60,
         "note": ""
       },
       {
@@ -11948,13 +10371,6 @@
     ],
     "counseling": [
       {
-        "id": "cn_muv7h4f5e9zq",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-05",
-        "content": "가족행사로 인한 미입실",
-        "scope": "week"
-      },
-      {
         "id": "cn_muwjqcf3y5bl",
         "studentId": "stu_18",
         "date": "2026-10-06",
@@ -11966,13 +10382,6 @@
         "studentId": "stu_16",
         "date": "2026-10-06",
         "content": "개인행사 결시(롯데월드)",
-        "scope": "week"
-      },
-      {
-        "id": "cn_muz4ouer4wxn",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-06",
-        "content": "등원 지각 → 처음이라 경고 및 관련 안내가 이뤄졌습니다.",
         "scope": "week"
       },
       {
@@ -12008,20 +10417,6 @@
         "studentId": "stu_18",
         "date": "2026-10-23",
         "content": "미강중 체육대회 건 : 8시부터 입실",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mvq8b3mdaiis",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-10-27",
-        "content": "고입설명회 참여로 미입실 (27,28,30)",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mw5y9li8ww4g",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-07",
-        "content": "12시 30분 - 4시 외출 (전날 학부모님 요청에 따른 외출 허가)",
         "scope": "week"
       },
       {
@@ -12144,13 +10539,6 @@
         "scope": "week"
       },
       {
-        "id": "cn_mw8v048y1n8i",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-06",
-        "content": "미입실 / 학부모님 요청 (개인사유 확인. 학습 참여 일정 변경시 학부모님 학원 전달 외에도 학생 본인이 담임선생님에게 사전 전달해줄 것을 학생편으로 규칙 재안내)",
-        "scope": "week"
-      },
-      {
         "id": "cn_mwfzg42mmfl9",
         "studentId": "stu_16",
         "date": "2026-11-14",
@@ -12218,20 +10606,6 @@
         "studentId": "stu_mvx9zcrv16m5",
         "date": "2026-11-11",
         "content": "안과 건으로 중도 입실",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mwh9roshp2kd",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-14",
-        "content": "오전 설명회 참여 -> 오후 입실 (2시)",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mwha2ygqm1ba",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-15",
-        "content": "일요일 등원 (시험 대비 간 과목별 복습 목적 / 주간 리포트(월-토)기재된 학습량 외 일요일 학습 진행)",
         "scope": "week"
       },
       {
@@ -12319,24 +10693,10 @@
         "scope": "week"
       },
       {
-        "id": "cn_mwj0ldwo3xai",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-16",
-        "content": "시험기간 직전보강으로 학습플래너 미작성",
-        "scope": "week"
-      },
-      {
         "id": "cn_mwj0liegjfgy",
         "studentId": "stu_18",
         "date": "2026-11-16",
         "content": "시험기간 직전보강으로 학습플래너 미작성",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mwls5njvwhmm",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-18",
-        "content": "시험종료로 인한 휴식 (수/목/금)",
         "scope": "week"
       },
       {
@@ -12491,20 +10851,6 @@
         "studentId": "stu_mwn4ll3s1xvk",
         "date": "2026-11-21",
         "content": "일요일 시험기간 대비 등원 및 참여 (시간/과목 활용은 리포트 반영하지 않음)",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mwsyeqe0oczm",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-21",
-        "content": "기말고사 후 진학/학습방향에 있어 많은 고민이 있을 시기인만큼 다른것보다 먼저 자신의 학습 경험에 대해 좋은점과 아쉬운 점을 꼭 정리한 후 보완해나가는 방향으로 예비고1 준비를 시작했으면 합니다. 필요시 담당선생님을 찾아와 상의하며 학습 계획 및 방향성을 논의해보길 바랍니다.",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mx0a7m5tktom",
-        "studentId": "stu_muuvk470gwfd",
-        "date": "2026-11-27",
-        "content": "오전 등원 지각 벌점 1점",
         "scope": "week"
       },
       {
