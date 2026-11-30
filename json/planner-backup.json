@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-30T07:52:45.955Z",
-  "updatedAt": 1796025165955,
+  "exportedAt": "2026-11-30T17:09:53.036Z",
+  "updatedAt": 1796058593036,
   "daily": {
     "categories": [
       {
@@ -246,7 +246,7 @@
         "id": "todo_1793193577157_y72wk",
         "title": "우진 인문학 동아리 대응 (12월 기말직후 가동)",
         "categoryId": "cat_1792046758202",
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -636,7 +636,7 @@
         "id": "todo_1795401312247_hlqo8",
         "title": "몰입의 방 구입 고민",
         "categoryId": "cat_1792046741546",
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
@@ -981,6 +981,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796025165955
+      },
+      {
+        "id": "todo_1796058586817_gp7tx",
+        "title": "대기자 다음 단계 승인 요청",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-01",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796058586817
       }
     ]
   },
