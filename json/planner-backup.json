@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-30T07:49:02.075Z",
-  "updatedAt": 1796024942075,
+  "exportedAt": "2026-11-30T07:51:32.002Z",
+  "updatedAt": 1796025092002,
   "daily": {
     "categories": [
       {
@@ -931,6 +931,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1795967704091
+      },
+      {
+        "id": "todo_1796025092002_ra67g",
+        "title": "한영외고 기말고사 시작",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796025092002
       }
     ]
   },
