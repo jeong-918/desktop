@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T18:27:09.848Z",
+  "updatedAt": "2026-11-30T08:37:48.338Z",
   "apps": [
     {
       "id": "m_daol",
@@ -275,6 +275,18 @@
       "badge": "통합ver",
       "openMode": "newtab",
       "xPct": 64,
+      "yPct": 59
+    },
+    {
+      "id": "m_1796025051074",
+      "name": "모교 앱",
+      "url": "https://mogyo.kr/",
+      "icon": "🚀",
+      "desc": "학교별 학사일정, 반 시간표 등",
+      "catId": "cat_ext2",
+      "badge": "링크",
+      "openMode": "newtab",
+      "xPct": 79,
       "yPct": 59
     }
   ],
@@ -564,6 +576,15 @@
         "badge": "통합ver",
         "url": "https://jeong-918.github.io/stdocu-full/",
         "desc": "학생부 기록-관리-서사"
+      },
+      {
+        "id": "m_1796025051074",
+        "catId": "cat_ext2",
+        "name": "모교 앱",
+        "icon": "🚀",
+        "badge": "링크",
+        "url": "https://mogyo.kr/",
+        "desc": "학교별 학사일정, 반 시간표 등"
       }
     ]
   }
