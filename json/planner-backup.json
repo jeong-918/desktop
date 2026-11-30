@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-30T07:51:32.002Z",
-  "updatedAt": 1796025092002,
+  "exportedAt": "2026-11-30T07:52:45.955Z",
+  "updatedAt": 1796025165955,
   "daily": {
     "categories": [
       {
@@ -941,6 +941,46 @@
         "memo": "",
         "time": "",
         "createdAt": 1796025092002
+      },
+      {
+        "id": "todo_1796025100835_drgzw",
+        "title": "한영외고 기말고사 종료",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-08",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796025100835
+      },
+      {
+        "id": "todo_1796025133186_y3boy",
+        "title": "풍문고 기말고사 시작",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-10",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796025133186
+      },
+      {
+        "id": "todo_1796025139953_dq9a1",
+        "title": "풍문고 기말고사 종료",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-16",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796025139954
+      },
+      {
+        "id": "todo_1796025165955_6s529",
+        "title": "현대고 기말고사 시작",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-09",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796025165955
       }
     ]
   },
