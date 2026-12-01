@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-01T06:01:10.220Z",
-  "updatedAt": 1796104870220,
+  "exportedAt": "2026-12-01T06:58:52.012Z",
+  "updatedAt": 1796108332012,
   "daily": {
     "categories": [
       {
@@ -987,7 +987,7 @@
         "title": "대기자 다음 단계 승인 요청",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-01",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796058586817
