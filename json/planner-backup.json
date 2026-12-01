@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-01T06:58:52.012Z",
-  "updatedAt": 1796108332012,
+  "exportedAt": "2026-12-01T08:15:42.852Z",
+  "updatedAt": 1796112942852,
   "daily": {
     "categories": [
       {
@@ -997,7 +997,7 @@
         "title": "가천대 면접지 최종 픽스 후 전달하기",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-01",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796058616217
