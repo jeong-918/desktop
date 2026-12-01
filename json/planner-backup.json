@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-01T05:31:15.275Z",
-  "updatedAt": 1796103075275,
+  "exportedAt": "2026-12-01T06:01:10.220Z",
+  "updatedAt": 1796104870220,
   "daily": {
     "categories": [
       {
@@ -1007,7 +1007,7 @@
         "title": "원장 요청사항1 (양서고/하남고 비교 건) 체크 전달",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-01",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796058627393
