@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-01T17:45:20.693Z",
+  "exportedAt": "2026-12-01T17:46:03.727Z",
   "version": 3,
   "data": {
     "students": [
@@ -136,6 +136,13 @@
         "school": "은가람중학교",
         "grade": "3",
         "seat": 4
+      },
+      {
+        "id": "stu_mx4zn53d8hy7",
+        "name": "이수민",
+        "school": "미사강변중학교",
+        "grade": "3",
+        "seat": 12
       }
     ],
     "schedules": {
@@ -919,7 +926,11 @@
           "20": "O",
           "21": "O"
         }
-      }
+      },
+      "stu_mx3a9he4tuq1": {},
+      "stu_mx34qo4fkfyg": {},
+      "stu_mx4zn53d8hy7": {},
+      "stu_mwxe4w4ofagj": {}
     },
     "attendance": {
       "stu_15": {
