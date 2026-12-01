@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-01T08:38:52.004Z",
+  "exportedAt": "2026-12-01T08:40:20.666Z",
   "version": 3,
   "data": {
     "students": [
@@ -10496,6 +10496,18 @@
         "start": "20:00",
         "end": "22:00",
         "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx4g5c7ce6lr",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-11-30",
+        "subject": "지학",
+        "type": "문제풀이",
+        "eval": "보완필요",
+        "start": "18:05",
+        "end": "20:00",
+        "minutes": 115,
         "note": ""
       }
     ],
