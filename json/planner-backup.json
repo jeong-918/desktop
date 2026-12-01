@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-01T08:15:42.852Z",
-  "updatedAt": 1796112942852,
+  "exportedAt": "2026-12-01T09:45:06.635Z",
+  "updatedAt": 1796118306635,
   "daily": {
     "categories": [
       {
@@ -1017,7 +1017,7 @@
         "title": "원장요청사항2 (자습관 리포트 구성안)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-01",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796058637233
