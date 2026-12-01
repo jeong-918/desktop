@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-11-30T17:19:20.609Z",
-  "updatedAt": 1796059160609,
+  "exportedAt": "2026-12-01T05:28:38.083Z",
+  "updatedAt": 1796102918083,
   "daily": {
     "categories": [
       {
@@ -1027,7 +1027,7 @@
         "title": "임예린, 장우정 시험지 전달",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-01",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796059160609
