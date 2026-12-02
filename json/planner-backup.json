@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-01T17:42:55.669Z",
-  "updatedAt": 1796146975669,
+  "exportedAt": "2026-12-01T17:43:04.285Z",
+  "updatedAt": 1796146984285,
   "daily": {
     "categories": [
       {
@@ -867,7 +867,7 @@
         "title": "가천대 면접 1",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-02",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795892090608
@@ -937,7 +937,7 @@
         "title": "한영외고 기말고사 시작",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-02",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796025092002
