@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:33:52.040Z",
-  "updatedAt": 1796301232040,
+  "exportedAt": "2026-12-03T12:45:40.521Z",
+  "updatedAt": 1796301940521,
   "daily": {
     "categories": [
       {
@@ -856,7 +856,7 @@
         "id": "todo_1795891887688_38r7l",
         "title": "휴일고려 (기말휴일 1차)",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "status": "TODO",
         "memo": "",
         "time": "",
