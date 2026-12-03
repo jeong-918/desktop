@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:31:27.475Z",
-  "updatedAt": 1796301087475,
+  "exportedAt": "2026-12-03T12:32:31.690Z",
+  "updatedAt": 1796301151690,
   "daily": {
     "categories": [
       {
@@ -794,7 +794,7 @@
       },
       {
         "id": "todo_1795891764633_a2haj",
-        "title": "휴일고려",
+        "title": "휴일고려 (기말휴일 2차)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-28",
         "status": "TODO",
@@ -824,7 +824,7 @@
       },
       {
         "id": "todo_1795891818488_c3bed",
-        "title": "미강고 종료 / 휴일고려",
+        "title": "미강고 종료 / 나도 휴일고려",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-14",
         "status": "TODO",
@@ -854,7 +854,7 @@
       },
       {
         "id": "todo_1795891887688_38r7l",
-        "title": "휴일고려",
+        "title": "휴일고려 (기말휴일 1차)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-21",
         "status": "TODO",
