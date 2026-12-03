@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T05:42:58.827Z",
-  "updatedAt": 1796276578827,
+  "exportedAt": "2026-12-03T06:18:58.010Z",
+  "updatedAt": 1796278738010,
   "daily": {
     "categories": [
       {
@@ -636,7 +636,7 @@
         "id": "todo_1795401312247_hlqo8",
         "title": "몰입의 방 구입 고민",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-03",
+        "date": "2026-12-08",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
