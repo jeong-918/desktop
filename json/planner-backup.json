@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:32:31.690Z",
-  "updatedAt": 1796301151690,
+  "exportedAt": "2026-12-03T12:33:52.040Z",
+  "updatedAt": 1796301232040,
   "daily": {
     "categories": [
       {
@@ -1041,6 +1041,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796299293770
+      },
+      {
+        "id": "todo_1796301232040_nlqbq",
+        "title": "만약 21 휴가가 불가능할 경우 이날 휴가를 진행 (어차피 애들 안나올거)",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-25",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796301232040
       }
     ]
   },
