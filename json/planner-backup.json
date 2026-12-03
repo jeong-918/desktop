@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:01:25.387Z",
-  "updatedAt": 1796299285387,
+  "exportedAt": "2026-12-03T12:02:36.385Z",
+  "updatedAt": 1796299356385,
   "daily": {
     "categories": [
       {
@@ -796,7 +796,7 @@
         "id": "todo_1795891764633_a2haj",
         "title": "휴일고려",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-18",
+        "date": "2026-12-28",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -911,16 +911,6 @@
         "memo": "",
         "time": "",
         "createdAt": 1795927985502
-      },
-      {
-        "id": "todo_1795928146831_xa7b6",
-        "title": "12/7 휴일 고려가능한지 최종픽스걸기",
-        "categoryId": "cat_1792046741546",
-        "date": "2026-12-05",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1795928146831
       },
       {
         "id": "todo_1795967704091_21wob",
@@ -1041,6 +1031,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796299285387
+      },
+      {
+        "id": "todo_1796299293770_4be25",
+        "title": "백서현 면접 2차",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-07",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796299293770
       }
     ]
   },
