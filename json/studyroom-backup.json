@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-03T06:42:43.839Z",
+  "exportedAt": "2026-12-03T06:56:22.260Z",
   "version": 3,
   "data": {
     "students": [
@@ -11151,6 +11151,18 @@
         "start": "17:00",
         "end": "19:30",
         "minutes": 150,
+        "note": ""
+      },
+      {
+        "id": "log_mx77bc2j309p",
+        "studentId": "stu_mvxa16hosf8g",
+        "date": "2026-12-02",
+        "subject": "영어",
+        "type": "영단어",
+        "eval": "학습완료",
+        "start": "19:30",
+        "end": "19:45",
+        "minutes": 15,
         "note": ""
       }
     ],
