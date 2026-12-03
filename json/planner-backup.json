@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:02:36.385Z",
-  "updatedAt": 1796299356385,
+  "exportedAt": "2026-12-03T12:31:27.475Z",
+  "updatedAt": 1796301087475,
   "daily": {
     "categories": [
       {
@@ -834,7 +834,7 @@
       },
       {
         "id": "todo_1795891861329_g0fy8",
-        "title": "미사고 종료",
+        "title": "미사고 종료 (휴일은 목금토일)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-10",
         "status": "TODO",
