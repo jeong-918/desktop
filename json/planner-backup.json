@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:45:40.521Z",
-  "updatedAt": 1796301940521,
+  "exportedAt": "2026-12-03T12:47:02.384Z",
+  "updatedAt": 1796302022384,
   "daily": {
     "categories": [
       {
@@ -853,16 +853,6 @@
         "createdAt": 1795891866241
       },
       {
-        "id": "todo_1795891887688_38r7l",
-        "title": "휴일고려 (기말휴일 1차)",
-        "categoryId": "cat_1792046741546",
-        "date": "2026-12-22",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1795891887689
-      },
-      {
         "id": "todo_1795892090608_r8dj5",
         "title": "가천대 면접 1",
         "categoryId": "cat_1792046741546",
@@ -1043,14 +1033,24 @@
         "createdAt": 1796299293770
       },
       {
-        "id": "todo_1796301232040_nlqbq",
-        "title": "만약 21 휴가가 불가능할 경우 이날 휴가를 진행 (어차피 애들 안나올거)",
-        "categoryId": "cat_1792046767402",
-        "date": "2026-12-25",
+        "id": "todo_1796301976728_hnmhu",
+        "title": "휴일고려 기말1차",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-19",
         "status": "TODO",
         "memo": "",
         "time": "",
-        "createdAt": 1796301232040
+        "createdAt": 1796301976728
+      },
+      {
+        "id": "todo_1796302022384_zns3c",
+        "title": "나도 휴일 고려 (수능 때 근무한거 휴일)",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-14",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796302022384
       }
     ]
   },
