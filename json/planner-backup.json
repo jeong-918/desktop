@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T06:19:24.161Z",
-  "updatedAt": 1796278764161,
+  "exportedAt": "2026-12-03T12:01:25.387Z",
+  "updatedAt": 1796299285387,
   "daily": {
     "categories": [
       {
@@ -1031,6 +1031,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796059160609
+      },
+      {
+        "id": "todo_1796299285387_th9ba",
+        "title": "백서현 면접 1차",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-04",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796299285387
       }
     ]
   },
