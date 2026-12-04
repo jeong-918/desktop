@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-04T05:59:27.498Z",
+  "exportedAt": "2026-12-04T05:59:46.661Z",
   "version": 3,
   "data": {
     "students": [
@@ -11497,6 +11497,18 @@
         "start": "18:00",
         "end": "19:00",
         "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mx8kqebbxvi5",
+        "studentId": "stu_mx34qo4fkfyg",
+        "date": "2026-12-03",
+        "subject": "한국사",
+        "type": "복습",
+        "eval": "학습완료",
+        "start": "19:00",
+        "end": "20:30",
+        "minutes": 90,
         "note": ""
       }
     ],
