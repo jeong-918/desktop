@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-04T05:49:20.868Z",
+  "exportedAt": "2026-12-04T05:49:27.242Z",
   "version": 3,
   "data": {
     "students": [
@@ -11983,6 +11983,20 @@
       {
         "id": "cn_mx8kczwghc90",
         "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-12-03",
+        "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않습니다.",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mx8kd4gw5dii",
+        "studentId": "stu_mvxa16hosf8g",
+        "date": "2026-12-03",
+        "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않습니다.",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mx8kd8g0ro3x",
+        "studentId": "stu_mwxe4w4ofagj",
         "date": "2026-12-03",
         "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않습니다.",
         "scope": "week"
