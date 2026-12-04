@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-04T05:51:30.111Z",
+  "exportedAt": "2026-12-04T05:51:36.018Z",
   "version": 3,
   "data": {
     "students": [
@@ -12039,6 +12039,13 @@
       {
         "id": "cn_mx8kfrlz7hto",
         "studentId": "stu_mwxe4w4ofagj",
+        "date": "2026-12-03",
+        "content": "기말고사 종료 후 12/11~12/12(금토) 희망학생에 한해 휴일을 허용합니다. 자습관은 상시 운영중인만큼, 학습 희망시 자습관 참여가 가능합니다.",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mx8kfw6v0qok",
+        "studentId": "stu_mvxa0h8n6ert",
         "date": "2026-12-03",
         "content": "기말고사 종료 후 12/11~12/12(금토) 희망학생에 한해 휴일을 허용합니다. 자습관은 상시 운영중인만큼, 학습 희망시 자습관 참여가 가능합니다.",
         "scope": "week"
