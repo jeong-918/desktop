@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-04T05:55:57.760Z",
+  "exportedAt": "2026-12-04T05:56:15.741Z",
   "version": 3,
   "data": {
     "students": [
@@ -11383,8 +11383,8 @@
         "id": "log_mx8kjwuvjra9",
         "studentId": "stu_mvx9zro0kvqx",
         "date": "2026-12-03",
-        "subject": "화학",
-        "type": "문제풀이",
+        "subject": "물리",
+        "type": "복습+문풀",
         "eval": "학습완료",
         "start": "20:00",
         "end": "21:00",
@@ -11395,7 +11395,7 @@
         "id": "log_mx8kkcv3tdiy",
         "studentId": "stu_mvx9zro0kvqx",
         "date": "2026-12-03",
-        "subject": "생명",
+        "subject": "영어",
         "type": "문제풀이",
         "eval": "학습완료",
         "start": "21:00",
