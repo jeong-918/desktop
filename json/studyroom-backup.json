@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-04T05:52:22.023Z",
+  "exportedAt": "2026-12-04T05:52:39.241Z",
   "version": 3,
   "data": {
     "students": [
@@ -11365,6 +11365,18 @@
         "start": "18:00",
         "end": "22:00",
         "minutes": 240,
+        "note": ""
+      },
+      {
+        "id": "log_mx8kh8vzk8b5",
+        "studentId": "stu_mvx9zro0kvqx",
+        "date": "2026-12-03",
+        "subject": "화학",
+        "type": "복습+문풀",
+        "eval": "보완필요",
+        "start": "16:50",
+        "end": "20:00",
+        "minutes": 190,
         "note": ""
       }
     ],
