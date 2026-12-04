@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-03T12:53:18.616Z",
-  "updatedAt": 1796302398616,
+  "exportedAt": "2026-12-04T05:47:08.048Z",
+  "updatedAt": 1796363228048,
   "daily": {
     "categories": [
       {
@@ -246,7 +246,7 @@
         "id": "todo_1793193577157_y72wk",
         "title": "우진 인문학 동아리 대응 (12월 기말직후 가동)",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -996,7 +996,7 @@
         "id": "todo_1796058637233_6259a",
         "title": "원장요청사항2 (자습관 리포트 구성안)",
         "categoryId": "cat_1792046767402",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
