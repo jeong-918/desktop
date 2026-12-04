@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-04T05:57:29.295Z",
+  "exportedAt": "2026-12-04T05:57:40.177Z",
   "version": 3,
   "data": {
     "students": [
@@ -11436,6 +11436,18 @@
         "eval": "학습완료",
         "start": "18:00",
         "end": "20:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mx8knp6vw9xv",
+        "studentId": "stu_mvxa1ckuj8o0",
+        "date": "2026-12-03",
+        "subject": "사회",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "20:00",
+        "end": "22:00",
         "minutes": 120,
         "note": ""
       }
