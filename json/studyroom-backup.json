@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-05T06:55:17.004Z",
+  "exportedAt": "2026-12-05T06:56:12.048Z",
   "version": 3,
   "data": {
     "students": [
@@ -12736,6 +12736,13 @@
         "studentId": "stu_mvxa0h8n6ert",
         "date": "2026-12-05",
         "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않으며, 해당기간 참여는 기타학습(회색)에 반영합니다.",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxa26tmtaxff",
+        "studentId": "stu_mvxa0h8n6ert",
+        "date": "2026-12-05",
+        "content": "기말고사 종료 후 12/11~12/12(금토) 희망학생에 한해 휴일을 허용합니다. 자습관은 상시 운영중이며, 학습 희망시 자습관 참여 가능합니다.",
         "scope": "week"
       }
     ],
