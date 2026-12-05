@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-04T05:47:08.048Z",
-  "updatedAt": 1796363228048,
+  "exportedAt": "2026-12-04T05:47:15.632Z",
+  "updatedAt": 1796363235632,
   "daily": {
     "categories": [
       {
@@ -807,7 +807,7 @@
         "title": "미사고 시험 시작",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-04",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795891795560
@@ -867,7 +867,7 @@
         "title": "가천대 면접2",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-04",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795892095672
@@ -1017,7 +1017,7 @@
         "title": "백서현 면접 1차",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-04",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796299285387
