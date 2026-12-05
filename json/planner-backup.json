@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:45:40.636Z",
-  "updatedAt": 1796496340636,
+  "exportedAt": "2026-12-05T19:07:12.626Z",
+  "updatedAt": 1796497632626,
   "daily": {
     "categories": [
       {
@@ -1241,6 +1241,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796496340636
+      },
+      {
+        "id": "todo_1796497632626_ff4f6",
+        "title": "현숙 둘째 학습 관리 시스템 설계 준비",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-06",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796497632626
       }
     ]
   },
