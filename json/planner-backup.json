@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T14:46:27.749Z",
-  "updatedAt": 1796481987749,
+  "exportedAt": "2026-12-05T14:47:33.229Z",
+  "updatedAt": 1796482053229,
   "daily": {
     "categories": [
       {
@@ -904,7 +904,7 @@
       },
       {
         "id": "todo_1795967704091_21wob",
-        "title": "일본어 필사책 2권 사기",
+        "title": "yes24 (필사책 + 앤 캘린더)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-08",
         "status": "TODO",
@@ -1091,6 +1091,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796481925981
+      },
+      {
+        "id": "todo_1796482053229_vbf4n",
+        "title": "박우진 소통 결과 일정 반영 (교육기획실 전달)",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-10",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796482053229
       }
     ]
   },
