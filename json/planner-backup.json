@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:37:40.116Z",
-  "updatedAt": 1796495860116,
+  "exportedAt": "2026-12-05T18:39:03.196Z",
+  "updatedAt": 1796495943196,
   "daily": {
     "categories": [
       {
@@ -795,7 +795,7 @@
       {
         "id": "todo_1795891764633_a2haj",
         "title": "휴일고려 (기말휴일 2차)",
-        "categoryId": "cat_1792046741546",
+        "categoryId": "cat_1792046767402",
         "date": "2026-12-28",
         "status": "TODO",
         "memo": "",
@@ -1034,8 +1034,8 @@
       },
       {
         "id": "todo_1796301976728_hnmhu",
-        "title": "휴일고려 기말1차",
-        "categoryId": "cat_1792046741546",
+        "title": "휴일고려 (수능 근무 대차 휴일)",
+        "categoryId": "cat_1792046767402",
         "date": "2026-12-19",
         "status": "TODO",
         "memo": "",
@@ -1181,6 +1181,26 @@
         "memo": "",
         "time": "",
         "createdAt": 1796495860116
+      },
+      {
+        "id": "todo_1796495875716_458om",
+        "title": "윤지원 독서부 활동 관련 추천도서 양식에 따라 작성 진행",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-06",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495875716
+      },
+      {
+        "id": "todo_1796495889477_lcxvh",
+        "title": "휴일고려 (기말휴일1차)",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-25",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495889477
       }
     ]
   },
