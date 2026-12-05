@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:40:07.292Z",
-  "updatedAt": 1796496007292,
+  "exportedAt": "2026-12-05T18:44:26.549Z",
+  "updatedAt": 1796496266549,
   "daily": {
     "categories": [
       {
@@ -1211,6 +1211,26 @@
         "memo": "",
         "time": "",
         "createdAt": 1796496007292
+      },
+      {
+        "id": "todo_1796496063068_s01gr",
+        "title": "우리은행 정기예금 만기",
+        "categoryId": "cat_1792046741546",
+        "date": "2027-01-01",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796496063068
+      },
+      {
+        "id": "todo_1796496266549_dpzfd",
+        "title": "국민은행 정기예금 만기120",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-29",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796496266549
       }
     ]
   },
