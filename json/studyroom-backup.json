@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-05T06:51:48.072Z",
+  "exportedAt": "2026-12-05T06:52:13.045Z",
   "version": 3,
   "data": {
     "students": [
@@ -11986,7 +11986,7 @@
       {
         "id": "log_mxa215x1jpnr",
         "studentId": "stu_mvxa0h8n6ert",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "subject": "지학",
         "type": "기타학습",
         "eval": "학습완료",
