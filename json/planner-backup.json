@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:44:26.549Z",
-  "updatedAt": 1796496266549,
+  "exportedAt": "2026-12-05T18:45:40.636Z",
+  "updatedAt": 1796496340636,
   "daily": {
     "categories": [
       {
@@ -1214,7 +1214,7 @@
       },
       {
         "id": "todo_1796496063068_s01gr",
-        "title": "우리은행 정기예금 만기",
+        "title": "우리은행 정기예금 만기60",
         "categoryId": "cat_1792046741546",
         "date": "2027-01-01",
         "status": "TODO",
@@ -1231,6 +1231,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796496266549
+      },
+      {
+        "id": "todo_1796496340636_5z10j",
+        "title": "카카오 정기예금 만기120+120",
+        "categoryId": "cat_1792046741546",
+        "date": "2027-01-03",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796496340636
       }
     ]
   },
