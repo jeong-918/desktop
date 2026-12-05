@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:35:26.381Z",
-  "updatedAt": 1796495726381,
+  "exportedAt": "2026-12-05T18:36:39.580Z",
+  "updatedAt": 1796495799580,
   "daily": {
     "categories": [
       {
@@ -637,7 +637,7 @@
         "title": "몰입의 방 구입 고민",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-08",
-        "status": "IN_PROGRESS",
+        "status": "TODO",
         "memo": "",
         "time": "",
         "createdAt": 1795401312247
@@ -1024,7 +1024,7 @@
       },
       {
         "id": "todo_1796299293770_4be25",
-        "title": "백서현 면접 2차",
+        "title": "백서현 면접 2차 (오후 6시)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-07",
         "status": "TODO",
@@ -1121,6 +1121,26 @@
         "memo": "",
         "time": "",
         "createdAt": 1796483639692
+      },
+      {
+        "id": "todo_1796495742405_tc2hu",
+        "title": "백서현 한림대 2차 면접지 설계",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-06",
+        "status": "IN_PROGRESS",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495742405
+      },
+      {
+        "id": "todo_1796495799579_ljy2a",
+        "title": "현대고 시험 종료",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-15",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495799579
       }
     ]
   },
