@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T14:37:23.265Z",
-  "updatedAt": 1796481443265,
+  "exportedAt": "2026-12-05T14:45:07.901Z",
+  "updatedAt": 1796481907901,
   "daily": {
     "categories": [
       {
@@ -997,7 +997,7 @@
         "title": "원장요청사항2 (자습관 리포트 구성안)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-05",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796058637233
@@ -1017,7 +1017,7 @@
         "title": "백서현 면접 1차",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-05",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796299285387
@@ -1051,6 +1051,36 @@
         "memo": "",
         "time": "",
         "createdAt": 1796302022384
+      },
+      {
+        "id": "todo_1796481467486_ei24e",
+        "title": "현숙,윤희 일정 전달 (12/19 픽스)",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-06",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796481467486
+      },
+      {
+        "id": "todo_1796481481054_jw8ik",
+        "title": "애들 시험일정 문자 메시지 작성",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-06",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796481481054
+      },
+      {
+        "id": "todo_1796481907901_hbmpt",
+        "title": "대전 입금 30",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-15",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796481907901
       }
     ]
   },
