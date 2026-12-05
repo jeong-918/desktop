@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:36:39.580Z",
-  "updatedAt": 1796495799580,
+  "exportedAt": "2026-12-05T18:37:40.116Z",
+  "updatedAt": 1796495860116,
   "daily": {
     "categories": [
       {
@@ -1141,6 +1141,46 @@
         "memo": "",
         "time": "",
         "createdAt": 1796495799579
+      },
+      {
+        "id": "todo_1796495821444_xy5c5",
+        "title": "윤지원 12/20일 일정에 대한 의견 확인",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-16",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495821444
+      },
+      {
+        "id": "todo_1796495830660_12qxl",
+        "title": "정인아 12/20일 일정에 대한 의견 확인",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-17",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495830660
+      },
+      {
+        "id": "todo_1796495849596_kdvgt",
+        "title": "박우진 시험종료 후 인터뷰 수업 진행",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-13",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495849596
+      },
+      {
+        "id": "todo_1796495860116_9knat",
+        "title": "윤지원, 정인아 시험종료 후 인터뷰 수업 진행",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-20",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796495860116
       }
     ]
   },
