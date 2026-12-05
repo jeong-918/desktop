@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T14:48:30.270Z",
-  "updatedAt": 1796482110270,
+  "exportedAt": "2026-12-05T15:13:42.867Z",
+  "updatedAt": 1796483622867,
   "daily": {
     "categories": [
       {
@@ -246,7 +246,7 @@
         "id": "todo_1793193577157_y72wk",
         "title": "우진 인문학 동아리 대응 (12월 기말직후 가동)",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-05",
+        "date": "2026-12-06",
         "status": "TODO",
         "memo": "",
         "time": "",
