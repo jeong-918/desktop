@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-05T06:54:22.618Z",
+  "exportedAt": "2026-12-05T06:54:32.952Z",
   "version": 3,
   "data": {
     "students": [
@@ -12662,20 +12662,6 @@
         "scope": "week"
       },
       {
-        "id": "cn_mx8kcvg7449e",
-        "studentId": "stu_mvxa1ckuj8o0",
-        "date": "2026-12-03",
-        "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않습니다.",
-        "scope": "week"
-      },
-      {
-        "id": "cn_mx8kczwghc90",
-        "studentId": "stu_mwn4ll3s1xvk",
-        "date": "2026-12-03",
-        "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않습니다.",
-        "scope": "week"
-      },
-      {
         "id": "cn_mx8kd4gw5dii",
         "studentId": "stu_mvxa16hosf8g",
         "date": "2026-12-03",
@@ -12741,6 +12727,13 @@
       {
         "id": "cn_mxa24gzho3ix",
         "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-12-05",
+        "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않으며, 해당기간 참여는 기타학습(회색)에 반영합니다.",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxa24lxp2slg",
+        "studentId": "stu_mvxa1ckuj8o0",
         "date": "2026-12-05",
         "content": "기말고사 진행중입니다. 12/4~시험종료시까지 플래너 작성을 진행하지않으며, 해당기간 참여는 기타학습(회색)에 반영합니다.",
         "scope": "week"
