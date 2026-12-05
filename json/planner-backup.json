@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T18:13:37.318Z",
-  "updatedAt": 1796494417318,
+  "exportedAt": "2026-12-05T18:35:26.381Z",
+  "updatedAt": 1796495726381,
   "daily": {
     "categories": [
       {
@@ -1117,7 +1117,7 @@
         "title": "대치퍼스트 쪽으로 커리큘럼 전달",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-06",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796483639692
