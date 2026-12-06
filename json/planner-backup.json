@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-06T04:47:48.529Z",
-  "updatedAt": 1796532468529,
+  "exportedAt": "2026-12-06T05:08:19.600Z",
+  "updatedAt": 1796533699600,
   "daily": {
     "categories": [
       {
@@ -1132,7 +1132,7 @@
         "title": "백서현 한림대 2차 면접지 설계",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-06",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796495742405
@@ -1342,7 +1342,7 @@
         "title": "중학교 2학년 역사① 수업 교재 설계 및 편집",
         "categoryId": "cat_1796526622628_u4taw",
         "date": "2026-12-06",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796532465931
