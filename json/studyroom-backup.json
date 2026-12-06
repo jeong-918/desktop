@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-05T12:42:44.548Z",
+  "exportedAt": "2026-12-06T05:23:27.316Z",
   "version": 3,
   "data": {
     "students": [
@@ -12042,6 +12042,18 @@
         "end": "17:00",
         "minutes": 150,
         "note": "시험기간 : 자율학습"
+      },
+      {
+        "id": "log_mxbebec0f2cb",
+        "studentId": "stu_mwuet65bj030",
+        "date": "2026-12-05",
+        "subject": "국어",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "14:00",
+        "end": "14:30",
+        "minutes": 30,
+        "note": ""
       }
     ],
     "counseling": [
