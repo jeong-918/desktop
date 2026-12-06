@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-06T05:37:08.606Z",
+  "exportedAt": "2026-12-06T05:37:24.861Z",
   "version": 3,
   "data": {
     "students": [
@@ -12329,6 +12329,18 @@
         "start": "13:00",
         "end": "13:20",
         "minutes": 20,
+        "note": ""
+      },
+      {
+        "id": "log_mxbetcq2l5ql",
+        "studentId": "stu_mvxa0b80pl0k",
+        "date": "2026-12-05",
+        "subject": "생명",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "13:20",
+        "end": "14:20",
+        "minutes": 60,
         "note": ""
       }
     ],
