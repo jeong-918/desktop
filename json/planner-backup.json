@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-05T19:07:12.626Z",
-  "updatedAt": 1796497632626,
+  "exportedAt": "2026-12-06T03:10:22.629Z",
+  "updatedAt": 1796526622629,
   "daily": {
     "categories": [
       {
@@ -19,6 +19,11 @@
         "id": "cat_1792046767402",
         "name": "다올105",
         "color": "#f0be0a"
+      },
+      {
+        "id": "cat_1796526622628_u4taw",
+        "name": "대치퍼스트",
+        "color": "#2ef2f5"
       }
     ],
     "todos": [
