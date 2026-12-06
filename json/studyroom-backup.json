@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-06T05:55:43.394Z",
+  "exportedAt": "2026-12-06T05:56:05.846Z",
   "version": 3,
   "data": {
     "students": [
@@ -12629,6 +12629,18 @@
         "start": "11:40",
         "end": "12:00",
         "minutes": 20,
+        "note": ""
+      },
+      {
+        "id": "log_mxbfhdarcbpk",
+        "studentId": "stu_mvx9zro0kvqx",
+        "date": "2026-12-05",
+        "subject": "물리",
+        "type": "문제풀이",
+        "eval": "보완필요",
+        "start": "13:00",
+        "end": "15:00",
+        "minutes": 120,
         "note": ""
       }
     ],
