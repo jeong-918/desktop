@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-06T05:44:24.327Z",
+  "exportedAt": "2026-12-06T05:44:42.225Z",
   "version": 3,
   "data": {
     "students": [
@@ -12473,6 +12473,18 @@
         "start": "15:00",
         "end": "17:00",
         "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mxbf2q55rvvh",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-12-05",
+        "subject": "물리",
+        "type": "복습",
+        "eval": "학습완료",
+        "start": "18:50",
+        "end": "20:00",
+        "minutes": 70,
         "note": ""
       }
     ],
