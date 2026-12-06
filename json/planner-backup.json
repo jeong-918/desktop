@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-06T05:26:57.878Z",
-  "updatedAt": 1796534817878,
+  "exportedAt": "2026-12-06T05:35:45.500Z",
+  "updatedAt": 1796535345500,
   "daily": {
     "categories": [
       {
@@ -1349,7 +1349,7 @@
       },
       {
         "id": "todo_1796534817878_2xm6q",
-        "title": "이수민 플래너 관련 재교육",
+        "title": "최정원,이수민 플래너 관련 재교육",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-07",
         "status": "TODO",
