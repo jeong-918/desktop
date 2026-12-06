@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-06T05:40:01.806Z",
+  "exportedAt": "2026-12-06T05:40:34.735Z",
   "version": 3,
   "data": {
     "students": [
@@ -12425,6 +12425,18 @@
         "start": "15:00",
         "end": "16:00",
         "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mxbexf6od5yt",
+        "studentId": "stu_16",
+        "date": "2026-12-05",
+        "subject": "한국사",
+        "type": "문제풀이",
+        "eval": "학습완료",
+        "start": "20:30",
+        "end": "21:50",
+        "minutes": 80,
         "note": ""
       }
     ],
