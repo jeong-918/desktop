@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-06T05:46:08.898Z",
+  "exportedAt": "2026-12-06T05:46:29.387Z",
   "version": 3,
   "data": {
     "students": [
@@ -12545,6 +12545,18 @@
         "start": "14:30",
         "end": "15:30",
         "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mxbf50ub2adl",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-12-05",
+        "subject": "물리",
+        "type": "복습+문풀",
+        "eval": "학습완료",
+        "start": "15:30",
+        "end": "17:00",
+        "minutes": 90,
         "note": ""
       }
     ],
