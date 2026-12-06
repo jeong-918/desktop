@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-06T05:23:27.316Z",
+  "exportedAt": "2026-12-06T05:23:48.683Z",
   "version": 3,
   "data": {
     "students": [
@@ -12053,6 +12053,18 @@
         "start": "14:00",
         "end": "14:30",
         "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_mxbebunrgsg1",
+        "studentId": "stu_mwuet65bj030",
+        "date": "2026-12-05",
+        "subject": "사회",
+        "type": "복습",
+        "eval": "보완필요",
+        "start": "19:00",
+        "end": "21:50",
+        "minutes": 170,
         "note": ""
       }
     ],
