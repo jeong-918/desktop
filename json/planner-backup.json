@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-06T03:10:22.629Z",
-  "updatedAt": 1796526622629,
+  "exportedAt": "2026-12-06T03:11:31.545Z",
+  "updatedAt": 1796526691545,
   "daily": {
     "categories": [
       {
@@ -1256,6 +1256,76 @@
         "memo": "",
         "time": "",
         "createdAt": 1796497632626
+      },
+      {
+        "id": "todo_1796526632383_nwvmq",
+        "title": "단대부중 역사 1회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-05",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526632383
+      },
+      {
+        "id": "todo_1796526640780_r42zg",
+        "title": "단대부중 역사 2회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-08",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526640780
+      },
+      {
+        "id": "todo_1796526646519_7odqx",
+        "title": "단대부중 역사 3회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-12",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526646519
+      },
+      {
+        "id": "todo_1796526657306_0pakt",
+        "title": "단대부중 역사 4회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-15",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526657306
+      },
+      {
+        "id": "todo_1796526671912_19v53",
+        "title": "단대부중 역사 5회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-19",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526671912
+      },
+      {
+        "id": "todo_1796526680883_yje74",
+        "title": "단대부중 역사 6회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-22",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526680883
+      },
+      {
+        "id": "todo_1796526691545_499d4",
+        "title": "단대부중 역사 7회차",
+        "categoryId": "cat_1796526622628_u4taw",
+        "date": "2027-01-26",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796526691545
       }
     ]
   },
