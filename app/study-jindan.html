@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>학습관리센터 전용 학습 역량 진단 & 과목별 학습 방향성 진단 시스템</title>
+  <title>학습관리센터 전용 데이터 기반 학습 역량 진단 & 과목별 맞춤 코칭 시스템</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -110,32 +110,179 @@
       border-color: #e11d48 !important;
       background-color: #fff1f2 !important;
     }
+    /* =========================================================================
+       A4 인쇄 전용 출판급 리포트 레이아웃 (에디토리얼 기본형 & 컬러 브로슈어형)
+       ========================================================================= */
+    #print-report-sheet {
+      display: none;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* 미리보기 모달 내부 A4 용지 시뮬레이션 */
+    .a4-preview-frame .a4-page {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 282mm;
+      margin: 0 auto 24px auto;
+      padding: 13mm 14mm;
+      border-radius: 6px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .a4-page-body {
+      flex: 1;
+    }
+
+    .a4-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: #64748b;
+    }
+
+    /* 에디토리얼 모드 (잉크 절약 · 화이트 배경 + 정교한 포인트 라인) */
+    .a4-theme-editorial .a4-doc-header {
+      border-top: 4px solid #1e293b;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 10px 0 10px 0;
+      margin-bottom: 12px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .a4-theme-editorial .a4-section-bar {
+      border-left: 3.5px solid #334155;
+      padding-left: 8px;
+      margin-bottom: 8px;
+    }
+    .a4-theme-editorial .a4-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .a4-theme-editorial .a4-box-subtle {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .a4-theme-editorial .a4-zone-pill {
+      background: #f8fafc;
+      border: 1.5px solid #1e293b;
+      color: #0f172a;
+    }
+
+    /* 컬러 브로슈어 모드 (네이비·인디고 포인트 헤더 & 틴트 카드) */
+    .a4-theme-brochure .a4-doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .a4-theme-brochure .a4-doc-header .a4-muted {
+      color: #cbd5e1 !important;
+    }
+    .a4-theme-brochure .a4-section-bar {
+      border-left: 4px solid #4f46e5;
+      padding-left: 8px;
+      margin-bottom: 8px;
+    }
+    .a4-theme-brochure .a4-box {
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+    }
+    .a4-theme-brochure .a4-box-subtle {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .a4-theme-brochure .a4-zone-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .a4-table th, .a4-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .a4-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 11mm 12mm;
+    }
+
     @media print {
       body, body.dark-theme {
         background-color: #ffffff !important;
-        color: #000000 !important;
-      }
-      body.dark-theme .bg-white {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-full {
-        width: 100% !important;
-        max-width: 100% !important;
+        color: #0f172a !important;
         margin: 0 !important;
         padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header, main, #toast-container, #print-preview-modal, .no-print {
+        display: none !important;
+      }
+      #print-report-sheet {
+        display: block !important;
+        width: 100% !important;
+      }
+      .a4-page {
+        width: 100% !important;
+        min-height: 266mm !important;
+        padding: 0 !important;
+        margin: 0 !important;
         box-shadow: none !important;
         border: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-after: always;
+        break-after: page;
       }
-      .print-break-inside-avoid {
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .a4-avoid-break {
         break-inside: avoid;
         page-break-inside: avoid;
-      }
-      .print-border {
-        border: 1px solid #cbd5e1 !important;
       }
     }
   </style>
@@ -154,7 +301,7 @@
             <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">MLST-II · U&I · SLT 하이브리드</span>
             <span class="text-[11px] font-semibold text-emerald-400">2022 개정 교육과정 · 코어 엔진 QA 검증</span>
           </div>
-          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">학습관리센터 학습 역량 진단 & 과목별 학습 방향성 설계 시스템</h1>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">학습관리센터 학습 역량 진단 & 과목별 코칭 시스템</h1>
         </div>
       </div>
 
@@ -194,7 +341,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 print-full">
 
     <!-- ==========================================
-         VIEW 1: 분석 리포트 & 과목별 학습 방향성 설계 가이드
+         VIEW 1: 분석 리포트 & 과목별 코칭 가이드
          ========================================== -->
     <section id="view-report" class="space-y-6">
 
@@ -233,6 +380,16 @@
               <i class="fa-solid fa-trash-can"></i>
               <span>현재 기록 삭제</span>
             </button>
+            <div class="flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200" title="A4 종이/PDF 출력 스타일 선택">
+              <select id="print-style-select" class="bg-transparent text-xs font-bold text-slate-700 pl-2.5 pr-2 py-1.5 focus:outline-none cursor-pointer">
+                <option value="editorial" selected>인쇄: 에디토리얼 (잉크절약)</option>
+                <option value="brochure">인쇄: 컬러 브로슈어형</option>
+              </select>
+            </div>
+            <button id="btn-preview-print" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-regular fa-file-pdf"></i>
+              <span>A4 인쇄 미리보기</span>
+            </button>
             <button id="btn-print-report" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition flex items-center gap-1.5">
               <i class="fa-solid fa-print"></i>
               <span>A4 상담 리포트 인쇄 / PDF</span>
@@ -253,7 +410,7 @@
           <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/30 border border-indigo-400/40 text-indigo-200">학습 성향 & 전략 종합 진단표</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/30 border border-indigo-400/40 text-indigo-200">학습 체질 & 전략 종합 진단표</span>
                 <span id="rep-date" class="text-xs text-slate-300">진단일: 2026-11-18</span>
                 <span id="rep-secondary-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 border border-amber-300/40 text-amber-200"></span>
               </div>
@@ -270,7 +427,7 @@
               <div id="rep-zone-icon" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-black shrink-0">
               </div>
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider opacity-85">센터 설계 트랙 판정 (Triage)</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider opacity-85">센터 코칭 트랙 판정 (Triage)</div>
                 <div id="rep-zone-title" class="text-base font-extrabold leading-snug">Yellow Zone (고군분투형)</div>
                 <div id="rep-zone-sub" class="text-xs opacity-90 mt-0.5">의지는 높으나 메타인지·조직화 전략 부재</div>
               </div>
@@ -376,7 +533,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">STEP 1 & STEP 2 Consultation Guide</span>
-              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">진단 결과 정밀 해석 및 현장 학습 방향성 설계 스크립트</h3>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">진단 결과 정밀 해석 및 현장 코칭 스크립트</h3>
             </div>
             <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">학생 1:1 팩트 체크 및 학부모 상담 브리핑용</span>
           </div>
@@ -531,8 +688,8 @@
                   <strong id="rep-next-date" class="text-indigo-700 font-bold">2027-02-18 (12주 후)</strong>
                 </div>
                 <div>
-                  <span class="text-[11px] text-slate-500 block">진단 설계</span>
-                  <input id="counselor-name-input" type="text" value="정영주 입시컨설턴트" class="font-bold text-slate-900 bg-transparent border-b border-slate-300 focus:outline-none focus:border-indigo-600 w-full" />
+                  <span class="text-[11px] text-slate-500 block">담당 코칭 매니저</span>
+                  <input id="counselor-name-input" type="text" value="정영주 원장" class="font-bold text-slate-900 bg-transparent border-b border-slate-300 focus:outline-none focus:border-indigo-600 w-full" />
                 </div>
               </div>
             </div>
@@ -553,7 +710,7 @@
               <div class="flex items-center gap-2">
                 <span id="survey-mode-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/15 text-indigo-200">센터 자체 진단평가지 (소요 시간 5~7분)</span>
               </div>
-              <h2 id="survey-header-title" class="text-xl sm:text-2xl font-extrabold mt-1">학생 학습 역량 및 성향 진단 검사</h2>
+              <h2 id="survey-header-title" class="text-xl sm:text-2xl font-extrabold mt-1">학생 학습 역량 및 공부 체질 진단 검사</h2>
               <p class="text-xs sm:text-sm text-indigo-100 mt-1">좋은 점수를 받기 위한 시험이 아닙니다. 나에게 가장 잘 맞는 공부 방법과 전략을 찾기 위해 솔직하게 답변해 주세요.</p>
             </div>
             <div class="bg-white/10 backdrop-blur px-4 py-3 rounded-xl border border-white/15 text-right">
@@ -717,42 +874,6 @@
               <input id="input-import-json" type="file" accept=".json" class="hidden" />
             </label>
           </div>
-        </div>
-      </div>
-
-      <!-- GitHub 자동 동기화 (기기 간 데이터 이동) -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <i class="fa-brands fa-github"></i>
-            <span>GitHub 자동 동기화 (기기 간 데이터 이동)</span>
-          </h3>
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">자동 백업 · 기기 동기화</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed mt-2">
-          저장 위치: jeong-918/desktop 저장소의 <strong>json/studyjindan-backup.json</strong>. 기존에 발급받은 토큰을 그대로 사용하세요. 자동 백업을 켜면 진단 데이터 수정 후 5초 뒤 자동 업로드되고, 다른 기기에서 페이지를 열 때 최신 데이터를 자동으로 가져옵니다.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Fine-grained PAT (기존 desktop 저장소용 토큰)</label>
-            <input id="gh-token" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm" />
-          </div>
-          <div class="flex flex-col justify-center gap-2">
-            <label class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
-              <input id="gh-auto-sync" type="checkbox" class="w-4 h-4 accent-indigo-600" />
-              <span class="text-xs font-semibold text-slate-700">자동 백업 켜기 (수정 후 5초 뒤 자동 업로드)</span>
-            </label>
-            <p id="gh-last-sync-text" class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">마지막 업로드: 기록 없음</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button id="btn-gh-save-cfg" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">설정 저장</button>
-          <button id="btn-gh-pull" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
-            <i class="fa-solid fa-cloud-arrow-down mr-1"></i>서버 동기화 (불러오기)
-          </button>
-          <button id="btn-gh-push" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>서버 업로드 (저장)
-          </button>
         </div>
       </div>
 
@@ -1026,6 +1147,34 @@ function doGet(e) {
     </section>
 
   </main>
+
+  <!-- A4 인쇄 전용 컨테이너 (화면에서는 숨김, @media print 시 4페이지 분할 출력) -->
+  <div id="print-report-sheet" aria-hidden="true"></div>
+
+  <!-- A4 인쇄 미리보기 모달 (웹 화면에서 4페이지 분할 결과 및 스타일 즉시 검수) -->
+  <div id="print-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex flex-col no-print">
+    <div class="bg-slate-950 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 shadow-lg shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">A4 4페이지 파트별 분할 양식</span>
+        <h3 class="text-sm sm:text-base font-extrabold">학부모·학생 배부용 A4 상담 리포트 미리보기</h3>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-bold">
+          <button id="modal-style-editorial" type="button" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 transition">에디토리얼 (잉크절약 · 기본)</button>
+          <button id="modal-style-brochure" type="button" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">컬러 브로슈어형</button>
+        </div>
+        <button id="btn-modal-execute-print" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-500 text-white hover:bg-indigo-400 shadow transition flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>이 양식으로 바로 인쇄 / PDF 저장</span>
+        </button>
+        <button id="btn-close-preview-modal" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+          <i class="fa-solid fa-xmark mr-1"></i>닫기
+        </button>
+      </div>
+    </div>
+    <div id="print-preview-content" class="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-800/90 a4-preview-frame custom-scrollbar">
+    </div>
+  </div>
 
   <script>
     // =========================================================================
@@ -1360,7 +1509,7 @@ function doGet(e) {
         targetGrades: ['고2', '고3'],
         subjTab: 'social',
         subjName: '사회·역사',
-        courseTitle: '세계시민과 지리 · 세계사 · 경제 · 정치 · 사회문화',
+        courseTitle: '세계시민과 지리 · 세계사 · 사회와 문화 · 현대사회와 윤리 (경제·정치 연계)',
         coreScales: ['org', 'mem', 'meta'],
         coreKeywords: '[분석적사고] 통계·도표 수리 분석 · [조직화] 시대×국가 매트릭스',
         symptom: '경제·정치·사문의 도표/통계 문제에서 시간 부족을 겪거나, 세계사·지리에서 지역별·시대별 특징을 혼동함.',
@@ -1436,6 +1585,8 @@ function doGet(e) {
       { tag: '시간관리·플래너', scale: 'time', text: "[시간관리] 매일 첫 자습 시작 전 '과목별 분량·완료 시각' 플래너 작성 후 퇴원 전 매니저 대면 검사" },
       { tag: '과제집착력·문제풀이', scale: 'persist', text: "[과제집착력] 모르는 문제 발생 시 즉시 해설지 열람 금지, 최소 15분간 주어진 조건 번호 매기며 스스로 고민하기" },
       { tag: '기억전략·영어', scale: 'mem', text: "[영어] 에빙하우스 망각곡선 주기(1일·3일·7일) 누적 단어 테스트 및 장문 S/V/수식어구 끊어 읽기(Chunking)" },
+      { tag: '집중력·45분몰입', scale: 'focus', text: "[집중력] 40~50분 타이머 단위 무중단 자습 블록 운영 및 문제 조건·핵심어 연필 표시로 시선 이탈 방지" },
+      { tag: '자원활용·질문루틴', scale: 'res', text: "[자원활용] 15분 고민 후 막힌 문항은 '시도한 방법+막힌 지점' 포스트잇을 붙여 당일 매니저/교사 질문 후 귀가" },
       { tag: '심리케어·성취감', scale: 'risk', text: "[멘탈케어] 무리한 계획표 지양, 매일 100% 달성 가능한 작은 목표(스몰 스텝) 완료 체크로 자기효능감 회복" }
     ];
 
@@ -1476,7 +1627,7 @@ function doGet(e) {
         school: '다올고등학교',
         goal: '공통수학1·통합과학 내신 1등급 도약 및 국어 비문학 시간 단축',
         date: '2026-11-18',
-        counselor: '정영주 입시컨설턴트',
+        counselor: '정영주 원장',
         uiType: '탐구형',
         ebsi_thought: 4,
         ebsi_motive: 2,
@@ -1499,7 +1650,7 @@ function doGet(e) {
         school: '안성여자고등학교',
         goal: '수능 국어·수학(대수/미적분I) 불안감 극복 및 실전 멘탈 관리',
         date: '2026-11-18',
-        counselor: '정영주 입시컨설턴트',
+        counselor: '정영주 원장',
         uiType: '규범형',
         ebsi_thought: 2,
         ebsi_motive: 4,
@@ -1521,7 +1672,7 @@ function doGet(e) {
         school: '명륜중학교',
         goal: '고등 진학 전 스마트폰 통제 및 자기주도 학습 루틴 확립',
         date: '2026-11-18',
-        counselor: '정영주 입시컨설턴트',
+        counselor: '정영주 원장',
         uiType: '행동형',
         ebsi_thought: 3,
         ebsi_motive: 4,
@@ -1544,7 +1695,7 @@ function doGet(e) {
         school: '창조고등학교',
         goal: '메디컬/최상위권 진학을 위한 미적분II·생명과학·화학 킬러 문항 정복',
         date: '2026-11-18',
-        counselor: '정영주 입시컨설턴트',
+        counselor: '정영주 원장',
         uiType: '탐구형',
         ebsi_thought: 4,
         ebsi_motive: 1,
@@ -1572,6 +1723,7 @@ function doGet(e) {
       editingStudentId: null,   // null이면 신규 설문, 값이 있으면 기존 학생 응답 수정/재진단 모드
       searchQuery: '',
       darkMode: false,
+      printStyle: 'editorial',  // 'editorial' (잉크절약 기본) | 'brochure' (컬러 브로슈어형)
       activeMainView: 'report', // 'report' | 'survey' | 'sync' | 'engine'
       activeGradeTab: 'all',    // 'all' | 'm3' | 'h1' | 'h23_gen' | 'h23_car'
       activeSubjTab: 'all',     // 'all' | 'math' | 'korean' | 'english' | 'science' | 'social' | 'history'
@@ -1610,152 +1762,9 @@ function doGet(e) {
       saveStateToStorage();
     }
 
-    // ================= GitHub 자동 동기화 (표준 패턴) =================
-    // 대상: jeong-918.github.io/desktop 저장소의 json/studyjindan-backup.json
-    // 기존 기능(JSON 파일 백업·복원, 구글폼·구글시트 연동)은 그대로 유지되며, 자동 백업 동기화가 추가됨
-    const GITHUB_SYNC = { owner: 'jeong-918', repo: 'desktop', branch: 'main', path: 'json/studyjindan-backup.json' };
-    const SERVER_JSON_URL = 'https://jeong-918.github.io/desktop/json/studyjindan-backup.json';
-    const SYNC_KEY_TOKEN = 'sync_github_token';                // 토큰 (공용, 기기별 브라우저에 저장)
-    const SYNC_KEY_AUTO = 'sync_jindan_auto';                  // 자동 백업 사용 여부 (이 앱 전용)
-    const SYNC_KEY_LAST = 'sync_jindan_last_upload';           // 마지막 업로드 시각 (이 앱 전용)
-    const SYNC_KEY_LOCAL = 'sync_jindan_local_updated';        // 로컬 마지막 수정 시각 (이 앱 전용)
-
-    function getSyncToken() { return localStorage.getItem(SYNC_KEY_TOKEN) || ''; }
-    function isAutoUpload() { return localStorage.getItem(SYNC_KEY_AUTO) === 'true'; }
-
-    // UTF-8 안전 Base64 인코딩 (대용량 대비 청크 처리)
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      return btoa(binary);
-    }
-
-    // [GitHub 업로드] 현재 학생 DB를 json/studyjindan-backup.json으로 커밋
-    async function pushToGitHub(silent) {
-      const token = getSyncToken();
-      if (!token) { if (!silent) showToast('먼저 GitHub 토큰을 입력하고 설정을 저장해 주세요.', 'error'); return; }
-      const apiUrl = `https://api.github.com/repos/${GITHUB_SYNC.owner}/${GITHUB_SYNC.repo}/contents/${GITHUB_SYNC.path}`;
-      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-      try {
-        if (!silent) showToast('GitHub에 업로드 중...', 'info');
-        let sha = undefined;
-        try {
-          const checkRes = await fetch(`${apiUrl}?ref=${GITHUB_SYNC.branch}`, { headers });
-          if (checkRes.ok) sha = (await checkRes.json()).sha;
-        } catch (_) {}
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers,
-          body: JSON.stringify({
-            message: `학습역량 진단 자동 동기화 - ${new Date().toLocaleString('ko-KR')}`,
-            content: utf8ToBase64(JSON.stringify({ app: 'jindan', exportedAt: new Date().toISOString(), students: appState.students }, null, 2)),
-            branch: GITHUB_SYNC.branch,
-            ...(sha ? { sha } : {})
-          })
-        });
-
-        if (putRes.ok) {
-          localStorage.setItem(SYNC_KEY_LAST, String(Date.now()));
-          updateSyncStatusText();
-          if (!silent) showToast('GitHub 저장소에 백업을 완료했습니다.', 'success');
-        } else if (putRes.status === 401 || putRes.status === 403) {
-          if (!silent) showToast('토큰 오류: 권한이 없거나 만료되었습니다.', 'error');
-        } else if (putRes.status === 409) {
-          if (!silent) showToast('충돌: 서버 파일이 변경되었습니다. 서버 동기화 후 다시 시도하세요.', 'error');
-        } else {
-          if (!silent) showToast(`GitHub 저장 오류 (${putRes.status})`, 'error');
-        }
-      } catch (e) {
-        console.error('업로드 오류:', e);
-        if (!silent) showToast('업로드 실패: 인터넷 연결을 확인하세요.', 'error');
-      }
-    }
-
-    // [자동 업로드 예약] 데이터가 바뀐 뒤 5초간 추가 변경이 없을 때 업로드 실행
-    let autoPushTimer = null;
-    let suppressAutoPush = false; // 서버 데이터 적용 시 재업로드 방지
-    function scheduleAutoPush() {
-      if (suppressAutoPush) return;
-      if (!isAutoUpload()) return;
-      if (autoPushTimer) clearTimeout(autoPushTimer);
-      autoPushTimer = setTimeout(() => pushToGitHub(true), 5000);
-    }
-
-    // [서버에서 가져오기] 퍼블릭 백업 URL로 이 기기 데이터 교체 (토큰 불필요)
-    async function pullFromServer(silent) {
-      try {
-        const res = await fetch(`${SERVER_JSON_URL}?t=${Date.now()}`); // 캐시 우회
-        if (!res.ok) { if (!silent) showToast('백업 파일을 찾을 수 없습니다. json 폴더의 studyjindan-backup.json을 확인하세요.', 'error'); return; }
-        const parsed = await res.json();
-        if (!parsed || !Array.isArray(parsed.students)) {
-          if (!silent) showToast('백업 파일 형식이 올바르지 않습니다.', 'error'); return;
-        }
-        const when = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString('ko-KR') : '시점 미상';
-        if (silent || confirm(`서버 백업(${when})으로 이 기기의 데이터를 교체할까요?`)) {
-          suppressAutoPush = true;
-          try {
-            appState.students = parsed.students;
-            appState.selectedStudentId = parsed.students.length > 0 ? parsed.students[0].id : null;
-            saveStateToStorage();
-            localStorage.setItem(SYNC_KEY_LOCAL, String(parsed.exportedAt ? new Date(parsed.exportedAt).getTime() : Date.now()));
-            renderAllReportViews();
-          } finally {
-            suppressAutoPush = false;
-          }
-          if (!silent) showToast('서버 데이터 동기화를 완료했습니다.', 'success');
-        }
-      } catch (e) {
-        console.error('서버 동기화 오류:', e);
-        if (!silent) showToast('동기화 실패: 인터넷 연결을 확인하세요.', 'error');
-      }
-    }
-
-    // [시작 시 자동 동기화] 페이지를 열 때 서버/로컬 중 더 최신 데이터를 자동 반영
-    async function autoSyncOnStart() {
-      if (!getSyncToken()) return; // 토큰이 없으면 수동 모드 유지
-      try {
-        const res = await fetch(`${SERVER_JSON_URL}?t=${Date.now()}`);
-        if (!res.ok) return;
-        const parsed = await res.json();
-        if (!parsed || !Array.isArray(parsed.students)) return;
-        const serverTime = parsed.exportedAt ? new Date(parsed.exportedAt).getTime() : 0;
-        const localTime = Number(localStorage.getItem(SYNC_KEY_LOCAL) || 0);
-        if (serverTime > localTime) {
-          if (confirm('서버에 더 최신 진단 데이터가 있습니다. 이 기기로 가져올까요?')) {
-            await pullFromServer(true);
-          }
-        } else if (localTime > serverTime && isAutoUpload()) {
-          pushToGitHub(true);
-        }
-      } catch (err) {
-        console.error('시작 동기화 오류:', err);
-      }
-    }
-
-    // ---------- 동기화 설정 저장 및 상태 갱신 ----------
-    function saveSyncSettings() {
-      localStorage.setItem(SYNC_KEY_TOKEN, document.getElementById('gh-token').value.trim());
-      localStorage.setItem(SYNC_KEY_AUTO, String(document.getElementById('gh-auto-sync').checked));
-      updateSyncStatusText();
-      showToast('GitHub 동기화 설정을 저장했습니다.', 'success');
-      if (getSyncToken() && isAutoUpload()) pushToGitHub(false);
-    }
-
-    function updateSyncStatusText() {
-      const el = document.getElementById('gh-last-sync-text');
-      if (el) {
-        const last = Number(localStorage.getItem(SYNC_KEY_LAST) || 0);
-        el.textContent = last ? `마지막 업로드: ${new Date(last).toLocaleString('ko-KR')}` : '마지막 업로드: 기록 없음';
-      }
-    }
-
     function saveStateToStorage() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.students));
-        localStorage.setItem(SYNC_KEY_LOCAL, String(Date.now()));
-        scheduleAutoPush();
       } catch (e) {
         console.warn('Storage write skipped:', e);
       }
@@ -2232,6 +2241,30 @@ function doGet(e) {
       }).join('');
     }
 
+    // 한국어 자연 호칭 변환기: 성(단성 및 복성)을 제거하고 이름 끝 글자 받침 유무에 따라 '아/야'를 자연스럽게 부착
+    function formatVocativeName(fullName) {
+      const clean = String(fullName || '').trim().replace(/\s+/g, '');
+      if (!clean) return '학생';
+      const compoundSurnames = ['남궁', '선우', '제갈', '사공', '황보', '독고', '서문', '소봉', '어금', '장곡'];
+      let given = clean;
+      if (clean.length >= 3) {
+        const matchedCompound = compoundSurnames.find(cs => clean.startsWith(cs));
+        if (matchedCompound && clean.length > matchedCompound.length) {
+          given = clean.slice(matchedCompound.length);
+        } else {
+          given = clean.slice(1);
+        }
+      } else if (clean.length === 2) {
+        given = clean.slice(1);
+      }
+      const lastCharCode = given.charCodeAt(given.length - 1);
+      if (lastCharCode >= 0xAC00 && lastCharCode <= 0xD7A3) {
+        const hasBatchim = (lastCharCode - 0xAC00) % 28 !== 0;
+        return given + (hasBatchim ? '아' : '야');
+      }
+      return given;
+    }
+
     function renderConsultationScripts(stu, diag) {
       const statusEl = document.getElementById('script-status-analysis');
       const talkEl = document.getElementById('script-student-talk');
@@ -2239,28 +2272,429 @@ function doGet(e) {
 
       const w1 = diag.sortedWeakSkills[0];
       const w2 = diag.sortedWeakSkills[1];
+      const callName = formatVocativeName(stu.name);
+      const w1Pct = Math.round(w1.score * 20);
       const rebelNote = diag.isRebelAlert
         ? `<br/><span class="text-rose-600 font-bold">※ 주의: 5번(외적 통제 거부)이 높으므로 일방적 지시 대신 학생에게 목표 선택권을 부여하는 대화법이 필수입니다.</span>`
         : '';
 
       if (diag.zoneType === 'RED') {
-        const highNames = diag.highRiskItems.map(i => i.domain).join(', ');
+        const highNames = diag.highRiskItems.map(i => i.domain).join(', ') || '전반적 심리 부담';
+        const ans = stu.answers || {};
+        // 실제 설문에서 높게 나온 심리 요인에 정확히 맞춘 1:1 대화 멘트 분기
+        let redReasonText = '공부에 대한 심리적 부담감이 많이 쌓여 있어서 시작하기가 버거운 상태거든.';
+        if ((ans.r2 || 1) >= 4) {
+          redReasonText = '잘하고 싶은 마음(완벽주의/시험 불안)이 너무 커서 오히려 틀릴까 봐 긴장하고 위축된 상태거든.';
+        } else if ((ans.r3 || 1) >= 4 || (ans.r4 || 1) >= 4) {
+          redReasonText = '계획을 다 못 지킬 것 같은 무기력감과 자책감이 쌓여서 의욕이 떨어진 상태거든.';
+        } else if ((ans.r1 || 1) >= 4 || (ans.r5 || 1) >= 4) {
+          redReasonText = '공부해야 할 나만의 이유를 아직 못 찾았거나 주변 간섭 때문에 지쳐 있는 상태거든.';
+        }
+
         statusEl.innerHTML = `<strong>[심리 리스크 그룹 - Red Zone]</strong><br/>현재 ${stu.name} 학생은 Part 1 심리 진단에서 <strong>${highNames}</strong> 문항이 고위험군으로 나타났으며, 기저 학습 패턴은 <strong>${diag.underlyingSkillTrack}</strong>에 해당합니다. 학습 전략(Part 2) 코칭에 앞서 심리적 브레이크 해제가 선행되어야 합니다.${rebelNote}`;
-        talkEl.innerHTML = `"${stu.name}아, 지금 성적이 생각만큼 안 나오는 건 네 능력이 부족해서가 아니야. 검사 결과를 보면 잘하고 싶은 마음(완벽주의/불안)이 너무 커서 오히려 시작하기가 두려운 상태거든. 이번 달엔 무리한 계획표 대신 네가 100% 해낼 수 있는 가벼운 목표부터 하나씩 같이 성공해 보자."`;
+        talkEl.innerHTML = `"${callName}, 지금 성적이 생각만큼 안 나오는 건 네 능력이 부족해서가 아니야. 검사 결과를 보면 ${redReasonText} 이번 달엔 무리한 계획표 대신 네가 100% 해낼 수 있는 가벼운 목표부터 하나씩 같이 성공해 보자."`;
         parentEl.innerHTML = `현재 강압적인 학습량 부과나 성적 압박은 역효과를 낼 수 있습니다. 센터에서는 초기 4주간 <strong>달성률 100%를 채울 수 있는 스몰 스텝(Small-Step) 과제</strong>부터 부여하여 자기효능감을 회복시킨 뒤, <strong>[${w1.short} · ${w2.short}]</strong> 전략 코칭으로 단계적 전환합니다.`;
       } else if (diag.zoneType === 'YELLOW_B') {
         statusEl.innerHTML = `<strong>[전략 부재 그룹 - 행동·환경 통제 시급형]</strong><br/>현재 ${stu.name} 학생은 Part 2의 <strong>시간관리(${diag.dimScores.time}점), 환경통제(${diag.dimScores.env}점), 집중력(${diag.dimScores.focus}점)</strong> 평균이 ${diag.coreUnstrategicAvg}점으로 유독 낮게 측정되었습니다. 구체적인 학습 계획을 세우는 법을 모르고 스마트폰 등 방해 요소에 쉽게 흔들리는 상태입니다.${rebelNote}`;
-        talkEl.innerHTML = `"${stu.name}아, 너는 머리가 나쁜 게 아니라 책상 앞에서 버티는 '환경 통제 시스템'이 없었던 거야. 혼자 집에서 공부하면 스마트폰 때문에 20분도 집중하기 힘들지? 센터에 오면 스마트폰 반납하고 딱 45분씩만 끊어서 오늘 할 분량 끝내는 훈련부터 시작할 거야."`;
+        talkEl.innerHTML = `"${callName}, 너는 머리가 나쁜 게 아니라 책상 앞에서 버티는 '환경 통제 시스템'이 없었던 거야. 혼자 집에서 공부하면 스마트폰 때문에 20분도 집중하기 힘들지? 센터에 오면 스마트폰 반납하고 딱 45분씩만 끊어서 오늘 할 분량 끝내는 훈련부터 시작할 거야."`;
         parentEl.innerHTML = `고차원적인 노트필기나 메타인지 코칭 이전에 <strong>센터의 강력한 물리적 행동 통제 시스템</strong>이 가장 큰 효과를 발휘하는 타겟입니다. 등원 시 스마트폰 수거, 일일 학습 플래너 작성 및 퇴원 전 매니저 대면 검사를 통해 공부 그릇(생활 루틴)부터 바로잡겠습니다.`;
       } else if (diag.zoneType === 'YELLOW_A') {
         statusEl.innerHTML = `<strong>[고군분투형 그룹 - 인지·구조화 기술 시급형]</strong><br/>현재 ${stu.name} 학생은 심리 상태(Part 1)와 착석 태도는 양호하나, 고군분투 핵심 지수(6·8·11·12번 평균 ${diag.coreStrugglingAvg}점) 및 <strong>${w1.short}(${w1.score}점)·${w2.short}(${w2.score}점)</strong> 능력이 부족하여 '눈으로만 열심히 읽으며 공부하는' 케이스입니다. 코칭 투입 시 성적 상승폭이 가장 큽니다.${rebelNote}`;
-        talkEl.innerHTML = `"${stu.name}아, 너는 책상에 앉아 있는 시간도 길고 성실한데 왜 점수가 안 나올까? 머리에 집어넣기만 하고 정리를 안 해서 그래. 데이터에서 보듯 '${w1.short}' 기술이 ${w1.score * 20}점대라서 그런 거니까, 이번 달부터 수학은 오답 원인 1줄 코멘트 달기, 국어·탐구는 단원 목차 백지에 써보기 훈련만 제대로 따라오면 성적 무조건 오른다!"`;
+        talkEl.innerHTML = `"${callName}, 너는 책상에 앉아 있는 시간도 길고 성실한데 왜 점수가 안 나올까? 머리에 집어넣기만 하고 정리를 안 해서 그래. 데이터에서 보듯 '${w1.short}' 기술이 100점 환산 ${w1Pct}점 수준이라서 그런 거니까, 이번 달부터 수학은 오답 원인 1줄 코멘트 달기, 국어·탐구는 단원 목차 백지에 써보기 훈련만 제대로 따라오면 성적 무조건 오른다!"`;
         parentEl.innerHTML = `성실함과 의지는 충분하지만 '인강/해설지를 보고 이해한 것'을 '내가 풀 수 있는 것'으로 착각하는 전형적인 고군분투형입니다. 센터에서는 눈으로만 푸는 습관을 교정하기 위해 <strong>백지 인출 테스트와 오답 원인 한 줄 분석 노트</strong>를 매주 점검하여 실전 점수로 연결시키겠습니다.`;
       } else {
         statusEl.innerHTML = `<strong>[자기주도형 그룹 - Green Zone]</strong><br/>현재 ${stu.name} 학생은 심리적 안정감과 기본 학습 전략(평균 ${diag.skillAvg}점)이 모두 탄탄하게 잡혀 있습니다. 다만 최상위권(1등급) 안착을 위해 상대적으로 낮은 <strong>${w1.short}(${w1.score}점) · ${w2.short}(${w2.score}점)</strong> 영역의 고도화가 필요한 시점입니다.${rebelNote}`;
-        talkEl.innerHTML = `"${stu.name}아, 너는 시간 관리나 기본 공부 습관은 이미 상위권 궤도에 올라와 있어. 여기서 최상위권으로 치고 올라가려면 킬러 문제를 만났을 때 해설지 없이 최소 15~20분 이상 조건들을 다각도로 조합해 보는 '${w1.short}' 훈련과 고난도 추론 정교화만 더해주면 돼."`;
+        talkEl.innerHTML = `"${callName}, 너는 시간 관리나 기본 공부 습관은 이미 상위권 궤도에 올라와 있어. 여기서 최상위권으로 치고 올라가려면 킬러 문제를 만났을 때 해설지 없이 최소 15~20분 이상 조건들을 다각도로 조합해 보는 '${w1.short}' 훈련과 고난도 추론 정교화만 더해주면 돼."`;
         parentEl.innerHTML = `기본적인 자습 관리와 루틴은 매우 안정적입니다. 센터에서는 단순 출결·진도 관리를 넘어 <strong>메타인지 중심의 고난도 킬러 문항 사고 과정 피드백</strong> 및 2022 개정 교육과정 진로선택 과목 심화 탐구 코칭을 집중 지원합니다.`;
       }
+    }
+
+    // =========================================================================
+    // 4-1. 개인 맞춤형 교과 약점 진단 & 처방 엔진 (9대 역량 × 6대 교과 × 심리 × 성향 교차 매트릭스)
+    // =========================================================================
+
+    const SUBJECT_SKILL_MATRIX = {
+      math: {
+        time: {
+          weak: '수학은 매일 꾸준한 문제 풀이 리듬이 생명인데, 구체적인 분량·시간 계획 없이 즉흥적으로 공부해 진도가 밀리고 시험 직전 벼락치기로 무너지는 패턴입니다.',
+          coach: '매일 자습 시작 전 [개념 복습 15분 + 유형 10문항 35분 + 오답 정리 10분]처럼 수학 고정 타임블록을 플래너에 먼저 박아두고 실행하세요.',
+          action: '매일 수학 고정 타임블록(개념15분·풀이35분·오답10분) 플래너 작성 및 완료 체크'
+        },
+        env: {
+          weak: '긴 호흡의 논리 전개가 필요한 수학 풀이 도중 스마트폰·딴짓으로 사고 흐름이 자주 끊겨, 풀 수 있는 문제도 계산 실수로 틀리는 패턴입니다.',
+          coach: '수학 공부 시작 전 스마트폰을 완전히 분리(센터 반납)하고, 책상 위에는 수학 교재·연습장·필기구 외 모든 물건을 치운 상태에서 45분 무중단 풀이 훈련을 진행합니다.',
+          action: '수학 자습 시 스마트폰 반납 및 45분 무중단 문제 풀이 환경 통제'
+        },
+        meta: {
+          weak: '인강이나 해설지를 보고 "아, 이해했다"고 넘어가지만, 막상 시험지에서 혼자 식을 세우려고 하면 첫 줄에서 막히는 전형적인 [이해 착각형] 수학 약점입니다.',
+          coach: '해설지를 덮고 방금 이해한 문제를 백지에 처음부터 끝까지 다시 풀어보는 인출 검증을 필수화하고, 오답노트에는 풀이 베끼기 대신 "어느 조건·개념에서 막혔는지" 원인 1줄을 반드시 적습니다.',
+          action: '수학 오답노트 해설 베끼기 금지 & 막힌 개념/계산 원인 1줄 진단 + 백지 재풀이'
+        },
+        focus: {
+          weak: '문항 길이가 길거나 계산 단계가 3줄 이상 넘어가면 집중력이 급격히 떨어져 조건을 누락하거나 부호 실수를 반복하는 패턴입니다.',
+          coach: '타이머를 25분→40분으로 점진적으로 늘리며 한 세트(5~8문항)를 쉬지 않고 끝내는 지구력 훈련을 하고, 문제 속 핵심 조건에 동그라미·번호를 매기며 시선을 고정합니다.',
+          action: '수학 문제 핵심 조건 ①②③ 번호 표시 & 40분 연속 풀이 집중 타이머 훈련'
+        },
+        org: {
+          weak: '풀이 과정을 머릿속 암산에 의존하거나 여백에 중구난방으로 적어, 검산 시 자신이 어디서 틀렸는지조차 찾지 못하는 [비구조화 풀이] 약점입니다.',
+          coach: '수학 전용 노트를 세로 2단으로 접어 좌측에는 주어진 조건 정리, 우측에는 등호(=)를 줄 맞춰 전개하는 시각적 구조화 풀이를 강제합니다.',
+          action: '수학 노트 세로 2단 분할 및 등호(=) 줄 맞춤 전개 풀이 습관화'
+        },
+        whole: {
+          weak: '단원별 공식만 파편적으로 외워 대수·함수·기하가 결합된 통합형 문항에서 어떤 단원의 개념을 꺼내 써야 할지 감을 잡지 못합니다.',
+          coach: '새 단원 진입 시 세부 문제보다 단원 목차와 개념 간 연결 지도(예: 방정식↔함수 그래프↔부등식)를 먼저 백지에 그려 큰 그림을 잡습니다.',
+          action: '수학 단원 시작 전 개념 연결도(공식·그래프 관계도) 백지 정리'
+        },
+        mem: {
+          weak: '핵심 공식과 기본 유형의 접근법이 장기기억으로 넘어가지 않아, 시험장에서 공식을 헷갈리거나 유도하느라 시간을 허비합니다.',
+          coach: '공식을 눈으로만 외우지 말고 1일·3일·7일 주기로 핵심 공식과 대표 기출 유형의 첫 번째 접근 아이디어를 백지 테스트로 인출합니다.',
+          action: '수학 핵심 공식 및 대표 유형 접근 아이디어 1·3·7일 주기 백지 인출 테스트'
+        },
+        persist: {
+          weak: '조금만 낯선 조건이나 4점 준킬러 문항이 나오면 3~5분 만에 해설지를 펼쳐버려, 스스로 사고력을 확장할 기회를 놓치는 [조기 포기형] 약점입니다.',
+          coach: '모르는 문제가 나오면 해설지를 원천 차단하고 최소 15분간 주어진 조건을 그림·표·그래프로 바꿔보는 버티기 훈련을 진행합니다.',
+          action: '수학 낯선 문항 해설지 열람 금지 & 최소 15분 조건 분해·그래프 스케치 버티기'
+        },
+        res: {
+          weak: '혼자 끙끙대다 해결하지 못한 개념 구멍을 질문하지 않고 넘어가, 다음 단원(상위 계통)에서 연쇄적으로 무너지는 패턴입니다.',
+          coach: '15분 이상 고민해도 막힌 문제는 포스트잇에 "내가 시도한 방법 + 막힌 지점"을 적어 당일 매니저/선생님께 질문하고 완벽히 해결한 뒤 귀가합니다.',
+          action: '막힌 수학 문항 [시도 내용+막힌 지점] 포스트잇 질문 후 당일 완전 해결'
+        }
+      },
+      korean: {
+        time: {
+          weak: '지문당 시간 배분 기준 없이 읽다가 앞부분 문학이나 비문학 한 지문에 시간을 과다 투입해 뒷부분을 찍고 마치는 패턴입니다.',
+          coach: '비문학 1지문 7~8분, 문학 1작품 4~5분 등 영역별 제한 시간 타이머를 설정해 실전 시간 감각을 몸에 익힙니다.',
+          action: '국어 비문학(8분)·문학(5분) 지문별 제한 시간 타이머 실전 독해 훈련'
+        },
+        env: {
+          weak: '긴 비문학 지문을 읽는 도중 사소한 소음이나 스마트폰 생각에 집중이 깨져, 같은 문장을 3~4번씩 되돌아 읽는 패턴입니다.',
+          coach: '국어 독해 30분 블록 동안 외부 방해 요소를 완벽히 차단하고, 손가락이나 연필로 문장 핵심어를 짚으며 눈의 이탈을 물리적으로 막습니다.',
+          action: '국어 독해 30분 무방해 블록 운영 및 연필로 핵심어 추적 읽기(눈 이탈 방지)'
+        },
+        meta: {
+          weak: '지문을 다 읽고도 "대충 이런 느낌"이라며 감으로 선지를 고르다가, 교묘하게 말바꾸기 된 매력적 오답에 반복적으로 속는 패턴입니다.',
+          coach: '정답을 고른 뒤 반드시 지문 속 어느 문장이 근거인지 화살표로 연결하고, 오답 선지는 지문과 정확히 어느 단어가 불일치하는지 1:1 대조 검증합니다.',
+          action: '국어 모든 선지 정·오답 근거를 지문 문장에 직접 밑줄·번호로 1:1 연결하기'
+        },
+        focus: {
+          weak: '정보 밀도가 높은 경제·과학·철학 비문학 지문 3문단 이후부터 머리가 하얘지며 글자만 눈으로 스캔하는 현상이 나타납니다.',
+          coach: '한 문단을 읽을 때마다 3초간 멈춰 "이 문단의 핵심 키워드 1개"를 여백에 적는 강제 호흡 끊기 훈련으로 집중력을 유지합니다.',
+          action: '비문학 문단 끝마다 3초 멈춤 & 여백에 문단 핵심 키워드 1~2단어 메모'
+        },
+        org: {
+          weak: '지문의 세부 정보를 머릿속에 나열하기만 하고 문단 간 논리 관계(인과·대조·비례)를 구조화하지 못해, <보기> 적용 문제에서 무너집니다.',
+          coach: '지문을 읽으며 좌측 여백에 [화제 → A입장 vs B입장 / 원인 → 결과] 형태의 미니 구조도(Tree)를 그리는 조직화 독해를 훈련합니다.',
+          action: '비문학 지문 읽으며 여백에 미니 구조도(대조·인과·비례 화살표) 그리기'
+        },
+        whole: {
+          weak: '문장 하나하나의 해석에만 매달려 글 전체가 말하고자 하는 중심 논지나 문학 작품의 전체 갈등 구조를 놓치는 패턴입니다.',
+          coach: '1문단에서 글의 전개 방향(화제와 질문)을 먼저 예측하고, 문학은 <보기>를 먼저 읽어 작품 전체의 감상 틀을 잡은 뒤 본문에 진입합니다.',
+          action: '1문단 화제 예측 및 문학 <보기> 선독해로 전체 감상 프레임 먼저 잡기'
+        },
+        mem: {
+          weak: '한자어 기반의 추상적 개념어와 문학 갈래별 필수 개념어·고전 어휘가 누적되지 않아 지문 이해 속도 자체가 느려집니다.',
+          coach: '지문에서 막힌 한자어·문학 개념어를 별도 어휘 노트에 유의어/반의어와 함께 모아 매일 10분씩 누적 복습합니다.',
+          action: '국어 비문학 한자어·문학 개념어 오답 어휘장 작성 및 주 3회 누적 복습'
+        },
+        persist: {
+          weak: '어려운 과학·법·철학 지문을 만나면 끝까지 독해하지 않고 대충 넘겨짚거나 해설지 요약본에 바로 의존하는 경향이 있습니다.',
+          coach: '고난도 기출 지문 1개를 정해 해설지를 보지 않고 문장 간 논리 연결이 완전히 납득될 때까지 최소 15분간 정독 분석하는 훈련을 주 3회 실시합니다.',
+          action: '고난도 비문학 주 3지문 해설지 없이 15분 정독 및 논리 관계 자체 분석'
+        },
+        res: {
+          weak: '문학 작품의 자의적 해석 오류나 비문학 논리 비약을 혼자 교정하지 못한 채 잘못된 독해 습관이 고착화되고 있습니다.',
+          coach: '자신의 지문 구조도와 선지 판단 근거를 매니저/교사에게 보여주고, 출제자의 객관적 사고 경로와 어디가 달랐는지 주 1회 첨삭 피드백을 받습니다.',
+          action: '주 1회 비문학 지문 분석본·선지 근거표 매니저 대면 첨삭 피드백'
+        }
+      },
+      english: {
+        time: {
+          weak: '단어 암기와 구문·독해 학습 시간이 불규칙해 어휘력이 제자리걸음이고, 모의고사 후반부 장문 독해에서 시간이 부족합니다.',
+          coach: '매일 등원 직후 20분은 무조건 영어 단어·구문 워밍업 시간으로 고정하여 끊기지 않는 어휘 노출 루틴을 만듭니다.',
+          action: '매일 등원 직후 20분 영어 단어·구문 고정 워밍업 루틴 실천'
+        },
+        env: {
+          weak: '영어 단어장이나 지문을 볼 때 스마트폰 사전·알림에 시선이 뺏겨 암기 효율과 독해 몰입도가 크게 떨어집니다.',
+          coach: '영어 학습 시간에는 스마트폰 대신 종이 단어장·교재를 사용하고, 모르는 단어는 지문 독해를 끝낸 뒤 한꺼번에 찾아 정리합니다.',
+          action: '영어 독해 중 스마트폰 사전 검색 금지 & 지문 완료 후 일괄 어휘 정리'
+        },
+        meta: {
+          weak: '아는 단어 몇 개만 조합해 머릿속으로 소설을 쓰듯 감으로 해석하고, 실제로 문장 구조를 정확히 이해했는지 스스로 구분하지 못합니다.',
+          coach: '긴 문장(3줄 이상)을 한국어로 직접 직독직해해 써보고, 해설지와 비교해 자신이 놓친 수식어구·구문을 백지 테스트로 점검합니다.',
+          action: '장문 1일 5문장 S/V 표시 후 직접 해석 쓰기 & 해설지와 구문 오차 점검'
+        },
+        focus: {
+          weak: '추상적 소재의 긴 영어 지문을 읽다 중간에 집중력이 끊겨 앞 문장과 뒷 문장의 논리적 연결(지시어·연결어)을 놓칩니다.',
+          coach: '지문당 2분 타이머를 걸고 접속사(However, Therefore)와 지시어(this, such)에 세모·화살표를 치며 능동적으로 독해합니다.',
+          action: '영어 지문 2분 집중 독해 & 연결어·지시어 기호 표시로 논리 흐름 추적'
+        },
+        org: {
+          weak: '산발적인 문법 지식과 복잡한 수식어구(관계사·분사구문)를 끊어 읽지 못해 문장이 길어지면 해석이 완전히 꼬입니다.',
+          coach: '모든 장문에서 주어(S)·동사(V)를 찾고 전치사구·관계사절을 괄호로 묶는 Chunking(끊어 읽기) 구조화 훈련을 매일 5문장씩 진행합니다.',
+          action: '영어 장문 S/V 표시 및 수식어구 괄호 묶기(Chunking) 일일 5문장 훈련'
+        },
+        whole: {
+          weak: '개별 문장 번역에만 급급해 글 전체의 주제문(Topic Sentence)과 패러프레이징(같은 말 반복) 구조를 보지 못합니다.',
+          coach: '지문을 다 읽은 뒤 반드시 하단에 "이 글의 핵심 주제는 ~이다"를 한국어 한 문장으로 요약하는 거시적 독해 훈련을 합니다.',
+          action: '영어 독해 지문마다 하단에 한국어 1문장 핵심 주제(Main Idea) 요약 쓰기'
+        },
+        mem: {
+          weak: '단어를 눈으로만 훑어 외워 2~3일만 지나면 대부분 휘발되고, 빈출 어휘가 독해 속도로 이어지지 않는 [암기 휘발형] 약점입니다.',
+          coach: '에빙하우스 망각곡선에 따라 1일·3일·7일 누적 복습 플래너를 적용하고, 눈으로만 보지 않고 입으로 읽고 손으로 쓰는 다중 감각 암기를 진행합니다.',
+          action: '에빙하우스 주기(1·3·7일) 누적 영단어 테스트 & 예문 소리 내어 쓰기 암기'
+        },
+        persist: {
+          weak: '빈칸 추론·순서·문장삽입 같은 3점 고난도 문항을 만나면 해석이 조금만 막혀도 바로 찍고 넘어가는 경향이 있습니다.',
+          coach: '고난도 빈칸·순서 문항은 해설지를 보지 않고 지문 내 재진술(Paraphrasing) 단서 2가지를 찾을 때까지 10분간 끝까지 추적합니다.',
+          action: '빈칸·순서 킬러 문항 해설지 없이 지문 속 재진술 단서 2개 찾기 훈련'
+        },
+        res: {
+          weak: '해석이 안 되는 핵심 구문이나 오답 선지의 미묘한 뉘앙스 차이를 질문하지 않고 넘어가 같은 유형을 반복해서 틀립니다.',
+          coach: '해석이 꼬인 3줄 이상 문장을 형광펜으로 표시해 매니저에게 구문 분해 피드백을 받고, 나만의 핵심 구문 노트에 누적합니다.',
+          action: '해석 불가 장문 형광펜 마킹 후 매니저 구문 첨삭 및 구문 노트 축적'
+        }
+      },
+      science: {
+        time: {
+          weak: '과학 개념 이해와 자료 해석 문제 풀이 시간을 균형 있게 배분하지 못해 시험 직전 단순 암기로 급하게 때우는 패턴입니다.',
+          coach: '주간 계획표에 [개념 원리 정리 40% + 그래프/자료 해석 기출 풀이 60%] 비율로 과학 전용 학습 블록을 고정 배정합니다.',
+          action: '과학 주간 학습 [원리 정리 40% : 자료해석 기출 60%] 고정 블록 배정'
+        },
+        env: {
+          weak: '복잡한 실험 조건과 그래프 변인을 차분히 분석해야 하는 과학 문제 풀이 중 주의가 산만해져 단위·조건을 놓칩니다.',
+          coach: '과학 문제 풀이 시 방해 요소를 차단하고, 실험 자료의 가로축·세로축 단위와 변인 조건에 밑줄을 그으며 집중력을 유지합니다.',
+          action: '과학 문제 풀이 시 스마트폰 차단 및 그래프 축·단위·변인 밑줄 체크 루틴'
+        },
+        meta: {
+          weak: '과학 원리를 이해하지 못한 채 공식과 결과만 암기해 두어, 조건이 조금만 바뀐 응용·자료해석 문항에서 속수무책으로 틀립니다.',
+          coach: '오늘 배운 과학 현상과 원리를 교과서를 덮고 백지에 그림과 화살표로 직접 그려 말로 설명하는 백지 인출(시연) 테스트를 진행합니다.',
+          action: '과학 핵심 원리·실험 과정 백지 그림 인출 및 말로 설명하기 테스트'
+        },
+        focus: {
+          weak: '다단계 계산(물리·화학)이나 복잡한 유전·천체 자료(생명·지구)를 분석하는 도중 사고가 흐트러져 조건을 누락합니다.',
+          coach: '실험 자료 문항을 풀 때 [조작변인 → 종속변인 → 통제변인] 3단 체크리스트를 먼저 적고 풀이하는 집중 루틴을 적용합니다.',
+          action: '과학 실험·자료 문항 풀이 전 [조작·종속·통제변인] 3단 메모 습관화'
+        },
+        org: {
+          weak: '물리·화학·생명·지구의 방대한 개념과 공식을 단편적으로만 필기해, 실전 문제의 어떤 조건에 어떤 원리를 대입할지 연결하지 못합니다.',
+          coach: '개념 노트 우측에 "이 원리가 실전 문제에서는 어떤 조건/그래프로 출제되는가"를 1:1 매칭 표로 구조화하여 정리합니다.',
+          action: '과학 개념-실전 문제 조건(그래프/실험) 1:1 매칭 구조화 노트 작성'
+        },
+        whole: {
+          weak: '세부 계산이나 지엽적 용어 암기에 매몰되어 단원 간 융합 원리(예: 에너지 보존, 물질 순환)와 전체 시스템 흐름을 놓칩니다.',
+          coach: '대단원 학습 전후로 핵심 개념들이 어떻게 연결되는지 거시적 마인드맵(시스템 구조도)을 그려 숲을 먼저 파악합니다.',
+          action: '과학 대단원별 원리 융합 마인드맵 작성으로 전체 시스템 흐름 파악'
+        },
+        mem: {
+          weak: '주기율표, 세포 소기관, 지질 시대 등 필수 기초 암기 항목이 흔들려 상위 응용 추론 문제에서 기초 실수를 범합니다.',
+          coach: '기초 암기 파트는 헷갈리는 개념끼리 비교표로 묶고, 1·3·7일 간격으로 백지 채우기 테스트를 진행해 자동화합니다.',
+          action: '과학 필수 기초 암기 항목 비교표 정리 및 주 2회 백지 채우기 점검'
+        },
+        persist: {
+          weak: '킬러 문항(양적관계, 역학, 유전 가계도 등)을 마주하면 계산이 복잡해 보인다는 이유로 중간에 풀이를 포기합니다.',
+          coach: '킬러 유형은 매일 2문항씩 해설지 없이 최소 15분간 조건을 표로 재구성하며 끝까지 추론해 보는 심화 집착 훈련을 진행합니다.',
+          action: '과학 킬러 유형 매일 2문항 해설지 없이 15분 조건 표 재구성 추론 훈련'
+        },
+        res: {
+          weak: '오개념(잘못 이해한 과학 원리)을 스스로 발견하지 못한 채 문제만 계속 풀어 오답이 반복되는 상태입니다.',
+          coach: '같은 단원에서 2회 이상 틀린 문항은 내가 생각한 원리 설명을 적어 선생님/매니저에게 오개념 교정 피드백을 받습니다.',
+          action: '과학 2회 이상 오답 문항 [내 원리 해석] 기록 후 매니저 오개념 교정'
+        }
+      },
+      social: {
+        time: {
+          weak: '사회·사탐 과목을 암기 과목으로 치부해 평소 미루다가 시험 직전 방대한 범위에 압도되어 포기하는 패턴입니다.',
+          coach: '주 2회 40분씩 고정 복습 시간을 배정해 수업 직후 그날 배운 개념을 당일 구조화하는 분산 학습을 적용합니다.',
+          action: '사회·사탐 주 2회 40분 고정 복습 블록 설정 및 당일 개념 정리'
+        },
+        env: {
+          weak: '개념 읽기 도중 스마트폰이나 딴생각으로 흐름이 끊겨, 읽고 나서도 방금 본 사회 개념이 머리에 남지 않습니다.',
+          coach: '사회 개념 학습 시 눈으로만 읽지 말고 손으로 표·키워드를 직접 그리며 스마트폰을 분리한 30분 몰입 세션을 운영합니다.',
+          action: '사회 학습 30분 스마트폰 분리 & 손으로 키워드 구조도 그리며 능동 읽기'
+        },
+        meta: {
+          weak: '개념서를 읽으면 다 아는 것 같지만, 실제 문제에서 비슷한 개념(예: 제도·사상·경제지표)을 구분하는 선지에 번번이 낚입니다.',
+          coach: '헷갈리는 A개념과 B개념의 공통점·차이점을 스스로 설명해보고, 오답 선지가 어떤 개념을 교묘하게 섞어놓았는지 역분석합니다.',
+          action: '사회 헷갈리는 개념 A vs B 차이점 백지 비교 및 오답 함정 역분석'
+        },
+        focus: {
+          weak: '긴 제시문이나 경제·사문 통계 도표를 분석할 때 집중력이 떨어져 단서(단위, 증가율 vs 절대량)를 놓칩니다.',
+          coach: '도표·제시문 문항은 제목·단위·각주에 먼저 동그라미를 치고, 한 문장씩 핵심 개념어를 추출하며 끝까지 집중해 읽습니다.',
+          action: '사회 도표·제시문 [제목·단위·각주] 우선 마킹 및 핵심 개념어 추출 훈련'
+        },
+        org: {
+          weak: '개념을 줄글로만 필기하거나 밑줄만 쳐두어 암기량이 늘어나면 머릿속에서 개념들이 뒤섞여 포기하게 됩니다.',
+          coach: '마인드맵이나 가로(시대/관점)×세로(국가/사상가) 비교·대조 매트릭스 표를 직접 만들어 정보를 압축 구조화합니다.',
+          action: '사회 핵심 개념 비교/대조 매트릭스 표 및 마인드맵 직접 제작'
+        },
+        whole: {
+          weak: '세부 용어 암기에만 매달려 하나의 사회 현상을 윤리·지리·역사·경제적 관점으로 통합해 바라보는 시야가 부족합니다.',
+          coach: '세부 내용에 들어가기 전 교과서 대단원·중단원 목차 트리를 먼저 그려 전체 주제 흐름을 잡고, 실생활 사례와 연결합니다.',
+          action: '사회 단원 목차 트리 선행 정리 및 실생활 시사 사례 1:1 연결(정교화)'
+        },
+        mem: {
+          weak: '단순 반복 암기로 접근해 개념량이 많아지면 앞단원 내용이 금방 휘발되고 지명·사상가·제도가 뒤섞입니다.',
+          coach: '대단원 뼈대부터 세부 살을 붙이는 하향식(Top-down) 암기를 적용하고, 지리·역사는 백지도·비교표 시각화 암기를 병행합니다.',
+          action: '사회 [대단원→중단원→키워드] 하향식 암기 및 백지도·비교표 백지 인출'
+        },
+        persist: {
+          weak: '경제 그래프 계산이나 사문 도표 통계 분석처럼 수리적 추론이 필요한 문항에서 계산을 끝까지 해내지 못하고 포기합니다.',
+          coach: '도표·통계 킬러 문항은 해설지를 바로 보지 않고 비율·증감 식을 직접 세워 10분 이상 끝까지 수치를 도출하는 훈련을 합니다.',
+          action: '일반사회 도표·통계 문항 해설지 없이 10분 직접 수식 전개 훈련'
+        },
+        res: {
+          weak: '실생활 사례나 낯선 제시문이 어떤 교과 개념에 해당하는지 스스로 연결하지 못한 채 오답을 방치하는 패턴입니다.',
+          coach: '낯선 제시문 오답은 매니저와 함께 핵심 키워드(시그널 단어)를 찾는 피드백을 받고, 개념별 시그널 단어장을 구축합니다.',
+          action: '사회 낯선 제시문 시그널 키워드 매니저 피드백 및 개념별 키워드장 정리'
+        }
+      },
+      history: {
+        time: {
+          weak: '한국사를 평소 완전히 방치했다가 시험 직전 벼락치기로 몰아 외우느라 주요 과목 시간까지 잠식되는 패턴입니다.',
+          coach: '주 1회 30분만 고정 할당해 시대별 핵심 타임라인과 기출 사료 키워드만 압축 복습하는 최소 투입·고효율 전략을 씁니다.',
+          action: '한국사 주 1회 30분 고정 타임라인·사료 키워드 압축 복습 루틴'
+        },
+        env: {
+          weak: '역사 흐름을 읽는 도중 스마트폰 등 외부 자극에 집중이 끊겨 사건의 앞뒤 인과관계가 머릿속에서 단절됩니다.',
+          coach: '30분 무방해 블록 동안 시대별 사건을 한 편의 스토리로 이어서 읽고 바로 백지 타임라인을 그려 마무리합니다.',
+          action: '한국사 30분 무방해 스토리텔링 독서 후 즉시 백지 타임라인 그리기'
+        },
+        meta: {
+          weak: '익숙한 왕 이름과 사건 용어만 보고 안다고 착각하지만, 막상 시대 순서 배열이나 사료 제시 문항에서 시대를 혼동합니다.',
+          coach: '특정 사건의 이름만 외우지 말고 "왜 일어났고(원인) → 어떤 결과를 낳았는지(결과)"를 백지에 스토리로 설명해보는 메타인지 점검을 합니다.',
+          action: '한국사 핵심 사건 [원인→전개→결과] 백지 스토리텔링 자가 점검'
+        },
+        focus: {
+          weak: '긴 역사 사료(원문)를 끝까지 읽지 않고 첫 줄만 보고 성급히 시대를 단정 지어 함정 선지에 빠집니다.',
+          coach: '사료 제시문에서 시대·왕·단체를 특정할 수 있는 결정적 키워드 2개에 밑줄을 긋고 선지를 판단하는 집중 습관을 들입니다.',
+          action: '한국사 사료 내 시대 특정 핵심 키워드 2개 밑줄 긋기 루틴'
+        },
+        org: {
+          weak: '정치·경제·사회·문화 사건이 시계열로 정리되지 않아 전근대사와 근현대사의 주요 단체·제도가 뒤섞입니다.',
+          coach: '왕조·세기별 뼈대 선(타임라인)을 먼저 긋고, 그 위에 정치·경제·문화 사건을 색깔별로 배치하는 구조화 노트를 작성합니다.',
+          action: '한국사 시대별 뼈대 타임라인 위 정치·경제·문화 색깔별 구조화 정리'
+        },
+        whole: {
+          weak: '지엽적인 연도와 사건 암기에 매몰되어 거시적인 시대 흐름(전근대→개항기→일제강점기→현대사)의 큰 줄기를 놓칩니다.',
+          coach: '무작정 암기를 금지하고, 반드시 시대별 거시적 뼈대 타임라인을 먼저 백지에 그린 뒤 세부 사건을 살로 붙이는 하향식 학습을 진행합니다.',
+          action: '세부 암기 전 전근대·근현대 거시 타임라인 뼈대 백지 그리기'
+        },
+        mem: {
+          weak: '사건 연도와 단체명이 단편적으로 암기되어 시험 때 비슷한 개항기·독립운동 단체들을 서로 헷갈립니다.',
+          coach: '비슷한 시기 단체·조약은 비교표로 묶고, 1·3·7일 주기로 핵심 사료 키워드와 사건을 1:1 매칭하는 인출 테스트를 합니다.',
+          action: '개항기·근현대 유사 단체/조약 비교표 제작 및 1·3·7일 키워드 인출'
+        },
+        persist: {
+          weak: '복잡한 근현대사(임시정부·독립운동·현대 정치사) 인과관계를 끝까지 파고들지 않고 대충 넘겨 고난도 문항을 놓칩니다.',
+          coach: '비중이 커진 근현대사 핵심 전환점 5개 시기를 선정해 사건의 연쇄 인과관계를 끝까지 연결해 보는 심화 타임라인을 완성합니다.',
+          action: '근현대사 핵심 전환점 5개 시기 연쇄 인과 타임라인 직접 완성'
+        },
+        res: {
+          weak: '헷갈리는 사료 해석이나 시대 구분 오류를 혼자 넘어가 같은 근현대사 오답 패턴이 반복됩니다.',
+          coach: '자주 헷갈리는 사료 10선을 모아 매니저에게 시대 판별 핵심 단서(키워드) 체크를 받고 암기 카드로 정리합니다.',
+          action: '헷갈리는 한국사 기출 사료 10선 매니저 키워드 판별 피드백'
+        }
+      }
+    };
+
+    // 타고난 학습 성향(Part 0: U&I 4유형 + EBSi 숲/나무) × 교과별 맞춤 스타일 팁 생성
+    function buildStyleSubjectTip(subjTab, diag) {
+      const thoughtHint = diag.thoughtLabel.includes('숲')
+        ? '전체 목차와 큰 흐름(숲)을 먼저 훑은 뒤 세부 개념으로 들어가면'
+        : (diag.thoughtLabel.includes('나무')
+            ? '핵심 공식·대표 유형(나무) 하나를 완벽히 정복한 뒤 확장하면'
+            : '전체 흐름 파악과 핵심 유형 연습을 균형 있게 번갈아 진행하면');
+
+      const uiStyleMap = {
+        '탐구형': `${diag.uiType} 성향상 단순 암기보다 "왜 이런 원리/논리가 성립하는가"를 납득할 때 몰입이 폭발하므로, ${thoughtHint} 시너지가 가장 큽니다.`,
+        '규범형': `${diag.uiType} 성향상 명확한 기준과 정해진 진도표가 있을 때 안정감이 높아지므로, ${thoughtHint} 주간 체크리스트로 루틴화하는 것이 최적입니다.`,
+        '행동형': `${diag.uiType} 성향상 지루한 장시간 개념 읽기보다 25~30분 단위 짧은 미션·타임어택으로 승부욕을 자극하며 ${thoughtHint} 성취도가 급상승합니다.`,
+        '이상형': `${diag.uiType} 성향상 공부의 의미와 선생님과의 피드백 유대감이 핵심이므로, ${thoughtHint} 주 1회 매니저와 구술 점검을 병행할 때 효과가 극대화됩니다.`
+      };
+      return uiStyleMap[diag.uiType] || uiStyleMap['탐구형'];
+    }
+
+    // 심리 리스크(Part 1) 기반 교과별 멘탈·부하 조절 처방 생성
+    function buildPsychSubjectNote(card, stu, diag) {
+      const ans = stu.answers || {};
+      const notes = [];
+      if ((ans.r2 || 1) >= 4) {
+        notes.push(`시험 불안/완벽주의(${ans.r2}점)가 높으므로 ${card.subjName} 실전 풀이 시 '1회독 때 막히는 고난도 문항은 별표 후 스킵'하는 시간·멘탈 보호 룰을 먼저 훈련하세요.`);
+      }
+      if ((ans.r3 || 1) >= 4 || (ans.r4 || 1) >= 4) {
+        notes.push(`무기력/낮은 효능감(3번 ${ans.r3 || 1}점·4번 ${ans.r4 || 1}점) 해소를 위해 ${card.subjName} 목표량을 절반으로 낮춘 '100% 달성 스몰 스텝 과제'로 작은 성공 경험부터 쌓아야 합니다.`);
+      }
+      if ((ans.r5 || 1) >= 4) {
+        notes.push(`외적 통제 거부(${ans.r5}점)가 높으므로 일방적 숙제 지시 대신, 학생이 오늘 풀 ${card.subjName} 단원·순서를 직접 고르는 자율 선택권을 부여하세요.`);
+      }
+      if ((ans.r1 || 1) >= 4 && notes.length === 0) {
+        notes.push(`동기 부족(${ans.r1}점) 상태이므로 ${card.subjName} 장기 목표 대신 '이번 주 소단원 1개 완벽 정복' 같은 단기 성취 보상을 연결해 주세요.`);
+      }
+      return notes.join(' ');
+    }
+
+    // 학생 개별 설문 결과(Part 0 + Part 1 + Part 2)를 결합한 과목별 동적 맞춤 진단·처방 생성기
+    function buildPersonalizedSubjectGuide(card, stu, diag) {
+      const subjMap = SUBJECT_SKILL_MATRIX[card.subjTab] || SUBJECT_SKILL_MATRIX.math;
+
+      // 1) 이 과목의 핵심 척도(coreScales) 기준 학생 적합도 평균 계산
+      const coreScores = card.coreScales.map(k => ({
+        key: k,
+        short: (SKILL_DIMENSIONS.find(d => d.key === k) || {}).short || k,
+        score: diag.dimScores[k] || 3
+      })).sort((a, b) => a.score - b.score);
+
+      const coreAvg = Number((coreScores.reduce((acc, c) => acc + c.score, 0) / coreScores.length).toFixed(1));
+
+      // 2) 이 학생에게 가장 치명적인 약점 척도 1~2개 선정 (과목 핵심 척도 중 취약한 것 우선, 없으면 전체 최하위 척도 연동)
+      const primaryWeakInSubj = coreScores[0];
+      const overallWeak1 = diag.sortedWeakSkills[0];
+      const overallWeak2 = diag.sortedWeakSkills[1];
+
+      const targetDim1 = primaryWeakInSubj.score <= 3.0 ? primaryWeakInSubj : overallWeak1;
+      const targetDim2 = (coreScores[1] && coreScores[1].score <= 3.0 && coreScores[1].key !== targetDim1.key)
+        ? coreScores[1]
+        : (overallWeak2 && overallWeak2.key !== targetDim1.key ? overallWeak2 : coreScores[1]);
+
+      const d1Data = subjMap[targetDim1.key] || subjMap.meta;
+      const d2Data = targetDim2 ? (subjMap[targetDim2.key] || null) : null;
+
+      // 3) 학생 수준별 맞춤 진단 문장 & 처방 문장 동적 조합
+      let statusBadge = '';
+      let personalDiagnosis = '';
+      let personalCoaching = '';
+      let personalAction = d1Data.action;
+
+      if (coreAvg >= 3.8 && targetDim1.score >= 3.5) {
+        statusBadge = `강점·최상위 심화 (${coreAvg}/5.0)`;
+        personalDiagnosis = `${stu.name} 학생은 ${card.subjName} 핵심 역량 평균이 ${coreAvg}점으로 매우 탄탄합니다. 다만 최상위권(1등급) 안착을 위해 상대적으로 보완 여지가 있는 [${targetDim1.short}(${targetDim1.score}점)] 영역을 고난도 문항에 맞춰 한 단계 끌어올릴 시점입니다.`;
+        personalCoaching = `기초 루틴은 충분하므로 심화 추론에 집중합니다. ${d1Data.coach} 더불어 ${buildStyleSubjectTip(card.subjTab, diag)}`;
+        personalAction = `[심화] ${card.actionTip}`;
+      } else {
+        statusBadge = coreAvg <= 2.5 ? `집중 교정 시급 (${coreAvg}/5.0)` : `맞춤 보완 필요 (${coreAvg}/5.0)`;
+        personalDiagnosis = `[${targetDim1.short} ${targetDim1.score}점${targetDim2 && targetDim2.score <= 3.0 ? ` · ${targetDim2.short} ${targetDim2.score}점` : ''} 취약 반영] ${d1Data.weak}`;
+        if (d2Data && targetDim2 && targetDim2.score <= 2.5) {
+          personalDiagnosis += ` 또한 ${targetDim2.short}(${targetDim2.score}점) 부족이 겹쳐 ${d2Data.weak}`;
+        }
+        personalCoaching = `${d1Data.coach}`;
+        if (d2Data && targetDim2 && targetDim2.score <= 2.5) {
+          personalCoaching += ` 병행 처방으로 ${d2Data.coach}`;
+        }
+        personalCoaching += ` (${buildStyleSubjectTip(card.subjTab, diag)})`;
+      }
+
+      const psychNote = buildPsychSubjectNote(card, stu, diag);
+
+      return {
+        coreAvg,
+        statusBadge,
+        targetDims: [targetDim1, ...(targetDim2 && targetDim2.score <= 3.0 ? [targetDim2] : [])],
+        personalDiagnosis,
+        personalCoaching,
+        psychNote,
+        personalAction
+      };
     }
 
     function renderSubjectGuideGrid(stu, diag) {
@@ -2309,6 +2743,12 @@ function doGet(e) {
           });
         const isUrgentTarget = isStudentGrade && matchedWeakDims.length > 0;
 
+        // 학생 개인화 과목 진단·처방 생성
+        const pGuide = buildPersonalizedSubjectGuide(card, stu, diag);
+        const fitPillColor = pGuide.coreAvg <= 2.5
+          ? 'bg-rose-100 text-rose-800 border-rose-200'
+          : (pGuide.coreAvg >= 3.8 ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-200');
+
         return `
           <div class="rounded-2xl p-5 border transition print-break-inside-avoid flex flex-col justify-between ${
             isUrgentTarget
@@ -2317,15 +2757,16 @@ function doGet(e) {
           }">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold ${theme.badge}">${card.subjName}</span>
                   <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">${card.gradeLabel}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border ${fitPillColor}">${pGuide.statusBadge}</span>
                 </div>
                 ${
                   isUrgentTarget
                     ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white shadow-sm flex items-center gap-1">
                          <i class="fa-solid fa-fire"></i>
-                         <span>${stu.name} 집중 처방 (${matchedWeakDims.join('·')} 취약)</span>
+                         <span>${stu.name} 집중 처방 (${matchedWeakDims.join('·')})</span>
                        </span>`
                     : (isStudentGrade
                         ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">현재 학년(${stu.grade}) 해당 과목</span>`
@@ -2340,22 +2781,48 @@ function doGet(e) {
               </div>
 
               <div class="space-y-2.5 text-xs">
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
-                  <strong class="text-rose-700 font-extrabold block mb-0.5">[주요 취약 증상]</strong>
-                  ${card.symptom}
+                <!-- 1. 개인화 교과 약점 진단 (설문 점수 실시간 반영) -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/90 text-slate-800 leading-relaxed">
+                  <strong class="text-rose-700 font-extrabold block mb-1">
+                    <i class="fa-solid fa-user-doctor mr-1"></i>[${stu.name} 학생 설문 기반 ${card.subjName} 약점 분석]
+                  </strong>
+                  ${pGuide.personalDiagnosis}
                 </div>
+
+                <!-- 2. 개인화 교과 맞춤 처방 & 성향 반영 지침 -->
                 <div class="p-3 rounded-xl ${theme.bg} border ${theme.border} ${theme.text} leading-relaxed">
-                  <strong class="font-extrabold block mb-0.5">[과목 특성 기반 학습 방향성 & 코칭 지침]</strong>
-                  ${card.coaching}
+                  <strong class="font-extrabold block mb-1">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>[${stu.name} 맞춤 ${card.subjName} 학습 전략 & ${diag.uiType} 스타일 코칭]
+                  </strong>
+                  ${pGuide.personalCoaching}
                 </div>
+
+                <!-- 3. 심리 리스크 연동 주의사항 (해당 시에만 동적 표시) -->
+                ${
+                  pGuide.psychNote
+                    ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 leading-relaxed">
+                         <strong class="font-extrabold block mb-0.5"><i class="fa-solid fa-heart-pulse mr-1"></i>[심리 리스크 연동 부하 조절 가이드]</strong>
+                         ${pGuide.psychNote}
+                       </div>`
+                    : ''
+                }
+
+                <!-- 4. 2022 개정 교육과정 교과 공통 기준 (접이식 참고 매뉴얼) -->
+                <details class="rounded-xl bg-slate-50/70 border border-slate-200/70 px-3 py-2 text-[11px] text-slate-600">
+                  <summary class="cursor-pointer font-bold text-slate-700 select-none">2022 개정 교육과정 ${card.courseTitle} 기본 교과 특성 보기</summary>
+                  <div class="mt-2 pt-2 border-t border-slate-200/70 space-y-1.5 leading-relaxed">
+                    <div><strong class="text-slate-800">• 공통 취약 증상:</strong> ${card.symptom}</div>
+                    <div><strong class="text-slate-800">• 교육과정 코칭 기준:</strong> ${card.coaching}</div>
+                  </div>
+                </details>
               </div>
             </div>
 
             <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[11px] font-bold text-slate-600">
-                <i class="fa-solid fa-check-double text-emerald-600 mr-1"></i>실전 액션: <span class="text-slate-900">${card.actionTip}</span>
+              <div class="text-[11px] font-bold text-slate-600 flex-1">
+                <i class="fa-solid fa-check-double text-emerald-600 mr-1"></i>${stu.name} 맞춤 액션: <span class="text-slate-900">${pGuide.personalAction}</span>
               </div>
-              <button type="button" data-add-card-action="[${card.subjName}] ${card.actionTip}" class="no-print px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white hover:bg-indigo-600 transition shrink-0">
+              <button type="button" data-add-card-action="[${card.subjName}] ${pGuide.personalAction}" class="no-print px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white hover:bg-indigo-600 transition shrink-0">
                 + 행동목표에 담기
               </button>
             </div>
@@ -2420,7 +2887,7 @@ function doGet(e) {
       });
 
       commentArea.value = stu.comment || '';
-      counselorInput.value = stu.counselor || '정영주 입시컨설턴트';
+      counselorInput.value = stu.counselor || '정영주 원장';
       footerDate.textContent = stu.date || '2026-11-18';
 
       try {
@@ -2452,14 +2919,15 @@ function doGet(e) {
       showToast('이번 달 집중 행동 목표에 추가되었습니다.', 'success');
     }
 
-    function autoGeneratePrescriptionForStudent(stu) {
+    function autoGeneratePrescriptionForStudent(stu, silent = false) {
       const diag = analyzeStudent(stu);
       const w1 = diag.sortedWeakSkills[0];
       const w2 = diag.sortedWeakSkills[1];
 
       const newPlans = [];
       if (diag.zoneType === 'RED') {
-        newPlans.push(RECOMMENDED_ACTIONS_POOL.find(p => p.scale === 'risk').text);
+        const riskPreset = RECOMMENDED_ACTIONS_POOL.find(p => p.scale === 'risk');
+        if (riskPreset) newPlans.push(riskPreset.text);
       }
       const match1 = RECOMMENDED_ACTIONS_POOL.find(p => p.scale === w1.key);
       const match2 = RECOMMENDED_ACTIONS_POOL.find(p => p.scale === w2.key);
@@ -2470,11 +2938,13 @@ function doGet(e) {
       }
       stu.actionPlans = newPlans.slice(0, 3);
 
-      stu.comment = `${stu.name} (${stu.grade}) 학생은 타고난 학습 성향이 '${diag.uiType}(${diag.thoughtLabel})'이며, 현재 진단 결과 '${diag.zoneTitle}'으로 분류되었습니다. 학습 전략 수행력은 100점 만점 기준 ${diag.skillConverted100}점으로, 특히 [${w1.short}(${w1.score}점) · ${w2.short}(${w2.score}점)] 역량에 대한 핀셋 코칭이 가장 시급합니다. 센터에서는 이번 달 위 3가지 핵심 행동 목표를 매일 자습 시간에 밀착 점검하고 12주 후 2차 재진단을 통해 전략 점수 상승 추이를 확인하겠습니다.`;
+      stu.comment = `${stu.name} (${stu.grade}) 학생은 타고난 학습 성향이 '${diag.uiType}(${diag.thoughtLabel})'이며, 현재 진단 결과 '${diag.zoneTitle}'으로 분류되었습니다. 학습 전략 수행력은 100점 만점 기준 ${diag.skillConverted100}점으로, 특히 [${w1.short}(${w1.score}점) · ${w2.short}(${w2.score}점)] 역량에 대한 핀셋 코칭이 가장 시급합니다. 센터에서는 이번 달 위 ${stu.actionPlans.length}가지 핵심 행동 목표를 매일 자습 시간에 밀착 점검하고 12주 후 2차 재진단을 통해 전략 점수 상승 추이를 확인하겠습니다.`;
 
-      saveStateToStorage();
-      renderActionPlansAndComments(stu, diag);
-      showToast('학생 데이터 기반 맞춤 처방과 상담 총평이 자동 생성되었습니다.', 'success');
+      if (!silent) {
+        saveStateToStorage();
+        renderActionPlansAndComments(stu, diag);
+        showToast('학생 데이터 기반 맞춤 처방과 상담 총평이 자동 생성되었습니다.', 'success');
+      }
     }
 
     function renderAllReportViews() {
@@ -2840,7 +3310,7 @@ function doGet(e) {
           school,
           goal,
           date: (cleanCols[0] || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
-          counselor: '정영주 입시컨설턴트',
+          counselor: '정영주 원장',
           uiType,
           ebsi_thought,
           ebsi_motive,
@@ -2849,7 +3319,7 @@ function doGet(e) {
           actionPlans: [],
           comment: ''
         };
-        autoGeneratePrescriptionForStudent(newStu);
+        autoGeneratePrescriptionForStudent(newStu, true);
         appState.students.unshift(newStu);
         appState.selectedStudentId = newStu.id;
         addedCount++;
@@ -2877,7 +3347,7 @@ function doGet(e) {
 
       return `[학습관리센터 학습 역량 정밀 진단 리포트]
 ■ 학생명: ${stu.name} (${stu.grade} · ${stu.school || '재학'})
-■ 진단일: ${stu.date || '2026-11-18'} (담당: ${stu.counselor || '정영주 입시컨설턴트'})
+■ 진단일: ${stu.date || '2026-11-18'} (담당: ${stu.counselor || '정영주 원장'})
 
 1. 종합 코칭 트랙 판정
 • 판정 결과: ${diag.zoneTitle}
@@ -2888,8 +3358,476 @@ function doGet(e) {
 2. 이번 달 센터 집중 행동 교정 목표 (Action Plan)
 ${plans}
 
-3. 컨설턴트 종합 상담 소견
+3. 담당 원장 종합 상담 소견
 ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 향상으로 연결하겠습니다.'}`;
+    }
+
+    // =========================================================================
+    // 7-2. A4 4페이지 파트별 분할 전용 인쇄 리포트 빌더 (학부모·학생 배부용 정제 버전)
+    // =========================================================================
+
+    const WEAK_SKILL_SOLUTIONS = {
+      time: { title: '시간관리 (계획 수립)', why: '구체적 분량·제한시간 없이 기분 따라 공부하면 편식과 벼락치기가 반복됩니다.', how: '30~40분 미니 타임블록 플래너 작성, 하루 분량의 20%는 여유 버퍼로 비워 달성률 100% 루틴을 만듭니다.' },
+      env: { title: '환경통제 (방해 차단)', why: '스마트폰 알림과 산만한 책상은 10분마다 몰입을 끊어 공부 시간 대비 효율을 반감시킵니다.', how: '자습 시작 전 스마트폰을 거실/보관함에 파킹하고, 책상 위에는 지금 풀 교재 1세트만 올려둡니다.' },
+      meta: { title: '메타인지 (구분·오답)', why: '인강·해설지를 보고 이해한 것을 내 실력으로 착각하면 시험장에서 손이 멈추게 됩니다.', how: '공부 직후 5분 백지 인출 테스트를 실시하고, 오답노트에는 막힌 개념·계산 원인 한 줄을 반드시 적습니다.' },
+      focus: { title: '집중력 (몰입 유지)', why: '15~20분 만에 집중이 풀리면 긴 지문 독해와 다단계 계산에서 잔실수가 급증합니다.', how: '30분 집중+5분 휴식에서 45분으로 점진 확대하고, 연필로 조건·핵심어에 표시하는 손공부를 생활화합니다.' },
+      org: { title: '조직화·필기 (구조화)', why: '무작정 다 적거나 필기 없이 눈으로만 읽으면 복습 시 핵심이 보이지 않아 성적이 정체됩니다.', how: '펜 색깔을 2~3색으로 제한하고 여백 3줄 핵심 요약, 수학은 세로 2단 줄 맞춤 풀이를 적용합니다.' },
+      whole: { title: '총체적사고 (거시 흐름)', why: '세부 공식·단어에만 매몰되면 글의 주제나 단원 간 연결 고리를 놓쳐 응용문항에 흔들립니다.', how: '새 단원 진입 전 3분간 목차와 대제목을 먼저 훑고, 지문을 읽은 뒤 한 문장 핵심 요약을 적습니다.' },
+      mem: { title: '구조화·기억 (장기 저장)', why: '눈으로만 훑는 단순 암기는 며칠 만에 휘발되어 시험 직전 불안감을 키웁니다.', how: '헷갈리는 개념은 가로×세로 비교 표·마인드맵으로 묶고, 1일·3일·7일 누적 반복 인출로 고정합니다.' },
+      persist: { title: '과제집착력 (버티기)', why: '조금만 어려운 문항에서 바로 해설지를 열면 사고력이 자랄 결정적 기회를 잃게 됩니다.', how: '모르는 문제는 10~15분 타이머를 맞추고 조건 ①②③을 분해해 보는 시도 자체를 성공으로 기록합니다.' },
+      res: { title: '자원활용 (질문 루틴)', why: '모르는 개념 구멍을 혼자 끙끙대다 넘기면 상위 단원에서 연쇄적으로 무너지게 됩니다.', how: '15분 고민 상한선을 두고, 막힌 단계 한 줄을 포스트잇에 적어 당일 선생님·매니저에게 해결합니다.' }
+    };
+
+    // 학생 학년에 해당하는 6대 교과군(수학·국어·영어·과학·사회·한국사) 정확히 6개 자동 선별
+    function selectSixSubjectsForStudentGrade(grade) {
+      const targetTab = grade === '중3' ? 'm3' : (grade === '고1' ? 'h1' : 'h23_gen');
+      const order = ['math', 'korean', 'english', 'science', 'social', 'history'];
+      return order.map(subj => {
+        let found = CURRICULUM_GUIDE_DB.find(c => c.subjTab === subj && c.gradeTab === targetTab);
+        if (!found) {
+          found = CURRICULUM_GUIDE_DB.find(c => c.subjTab === subj && c.targetGrades.includes(grade));
+        }
+        if (!found) {
+          found = CURRICULUM_GUIDE_DB.find(c => c.subjTab === subj);
+        }
+        return found;
+      }).filter(Boolean);
+    }
+
+    // 학부모·학생 배부용 정제 상담 메시지 생성 (내부용 팩트체크 화법 제외, 따뜻한 격려 & 가정 지도 가이드)
+    function buildParentStudentDistilledGuidance(stu, diag) {
+      const callName = formatVocativeName(stu.name);
+      const w1 = diag.sortedWeakSkills[0];
+      const w2 = diag.sortedWeakSkills[1];
+      const ans = stu.answers || {};
+
+      // 1) 학생에게 전하는 따뜻한 격려 메시지
+      let studentMsg = '';
+      if (diag.zoneType === 'RED') {
+        studentMsg = `${callName}, 지금 공부가 버겁게 느껴지는 건 능력이 부족해서가 아니라 마음속 부담과 긴장이 잠시 커졌기 때문이야. 당장 완벽해지려 애쓰지 말고, 이번 달에는 내가 100% 해낼 수 있는 작고 가벼운 목표부터 하나씩 성공하며 자신감을 되찾아 보자. 센터가 옆에서 든든하게 함께할게!`;
+      } else if (diag.zoneType === 'YELLOW_B') {
+        studentMsg = `${callName}, 좋은 잠재력을 가지고 있는데 공부에 몰입할 수 있는 나만의 환경과 루틴이 아직 자리 잡지 않았을 뿐이야. 이번 달에 스마트폰 거리 두기와 45분 집중 리듬만 몸에 익히면, 지금보다 훨씬 적은 에너지로도 성적이 눈에 띄게 오르는 경험을 하게 될 거야!`;
+      } else if (diag.zoneType === 'YELLOW_A') {
+        studentMsg = `${callName}, 책상 앞에서 성실하게 버티는 힘은 이미 훌륭해! 다만 머리에 넣은 내용을 내 것으로 정리하는 '${w1.short}' 기술만 조금 더 다듬으면 돼. 이번 달부터 오답 원인 한 줄 적기와 백지 인출 훈련을 차근차근 실천하면 노력이 진짜 점수로 돌아올 거야.`;
+      } else {
+        studentMsg = `${callName}, 심리적 안정감과 기본 학습 루틴이 이미 상위권 궤도에 탄탄하게 올라와 있어 정말 대견해. 이제 최상위권 도약을 위해 '${w1.short}'과 고난도 심화 추론 훈련만 한 단계 더 끌어올리면 흔들리지 않는 1등급 실력을 완성할 수 있을 거야!`;
+      }
+
+      // 2) 가정에서 도와주세요 (학부모 대화 가이드: 피해야 할 말 vs 권장 화법)
+      let avoidTalk = '"왜 아직도 이것밖에 못 했니?", "다른 애들은 벌써 다 끝냈다던데..." 같은 결과 비교나 다그침';
+      let goodTalk = '"오늘 계획한 것 중에 제일 집중이 잘 됐던 과목은 뭐였어?"처럼 과정과 노력을 인정하는 질문';
+
+      if ((ans.r5 || 1) >= 4) {
+        avoidTalk = '"스마트폰 당장 내놔", "지금 당장 앉아서 공부해" 같은 일방적 통제와 잔소리 (외적 통제 거부 경보)';
+        goodTalk = '"오늘 공부 시작 시간과 스마트폰 보관 규칙은 네가 직접 정해서 알려줄래?"처럼 자율 선택권을 주는 합의형 대화';
+      } else if ((ans.r2 || 1) >= 4) {
+        avoidTalk = '"이번 시험에서 실수하면 절대 안 돼", "왜 아는 문제를 틀렸어?" 같은 완벽주의·불안 자극 표현';
+        goodTalk = '"틀린 문제는 시험 전에 미리 약점을 찾아낸 보물이야. 과정이 좋았으니 괜찮아." 같은 심리적 안전망 언어';
+      } else if ((ans.r3 || 1) >= 4 || (ans.r4 || 1) >= 4) {
+        avoidTalk = '"계획만 세우고 왜 끝까지 못 지켜?", "의지가 부족해서 그래" 같은 자책감 유발 표현';
+        goodTalk = '"오늘 목표한 작은 분량을 끝까지 해냈구나! 내일도 딱 이만큼만 가볍게 이어가 보자." 같은 스몰 스텝 격려';
+      }
+
+      return { studentMsg, avoidTalk, goodTalk };
+    }
+
+    function getNextReevalDateStr(baseDateStr) {
+      try {
+        const d = new Date(baseDateStr || '2026-11-18');
+        if (!isNaN(d.getTime())) {
+          d.setDate(d.getDate() + 84);
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} (12주 후)`;
+        }
+      } catch (_) {}
+      return '12주 후 재진단';
+    }
+
+    function buildPrintSubjectCardHtml(card, stu, diag, idx) {
+      const pGuide = buildPersonalizedSubjectGuide(card, stu, diag);
+      const badgeTone = pGuide.coreAvg <= 2.5
+        ? 'background:#ffe4e6;color:#be123c;border:1px solid #fda4af;'
+        : (pGuide.coreAvg >= 3.8 ? 'background:#d1fae5;color:#047857;border:1px solid #6ee7b7;' : 'background:#fef3c7;color:#b45309;border:1px solid #fcd34d;');
+
+      return `
+        <div class="a4-box a4-avoid-break" style="padding:11px 13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="display:inline-block; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:800; background:#1e293b; color:#ffffff;">${idx}. ${card.subjName}</span>
+              <span style="font-size:12px; font-weight:800; color:#0f172a;">${card.courseTitle}</span>
+            </div>
+            <span style="padding:2px 7px; border-radius:999px; font-size:9.5px; font-weight:800; ${badgeTone}">${pGuide.statusBadge}</span>
+          </div>
+          <div style="font-size:10px; color:#4338ca; font-weight:700; margin-bottom:6px;">
+            핵심 요구 역량: ${card.coreKeywords}
+          </div>
+          <div style="display:grid; grid-template-columns:1fr; gap:5px; font-size:10.5px; line-height:1.52; color:#1e293b;">
+            <div class="a4-box-subtle" style="padding:6px 9px;">
+              <strong style="color:#be123c;">[진단된 약점 패턴]</strong> ${pGuide.personalDiagnosis}
+            </div>
+            <div style="padding:4px 2px;">
+              <strong style="color:#1d4ed8;">[맞춤 학습 전략 & ${diag.uiType} 스타일 코칭]</strong> ${pGuide.personalCoaching}
+            </div>
+            ${
+              pGuide.psychNote
+                ? `<div style="padding:5px 8px; border-radius:6px; background:#fff1f2; border:1px solid #fecdd3; color:#881337; font-size:10px;">
+                     <strong>[심리 부하 조절]</strong> ${pGuide.psychNote}
+                   </div>`
+                : ''
+            }
+            <div style="padding-top:4px; border-top:1px dashed #cbd5e1; font-size:10px; font-weight:700; color:#0f172a;">
+              ☐ 실전 실천 미션: ${pGuide.personalAction}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildDedicatedPrintReportHtml(stu, diag, styleMode) {
+      const themeClass = styleMode === 'brochure' ? 'a4-theme-brochure' : 'a4-theme-editorial';
+      const diagDate = stu.date || '2026-11-18';
+      const nextDate = getNextReevalDateStr(diagDate);
+      const counselor = stu.counselor || '정영주 원장';
+
+      // 고해상도 Chart.js PNG 스냅샷 추출 (인쇄 시 캔버스 깨짐·공백 원천 차단)
+      let riskChartImg = '';
+      let radarChartImg = '';
+      try {
+        if (riskBarChartInstance) riskChartImg = riskBarChartInstance.toBase64Image('image/png', 1.0);
+        if (skillRadarChartInstance) radarChartImg = skillRadarChartInstance.toBase64Image('image/png', 1.0);
+      } catch (e) {
+        console.warn('Chart snapshot fallback:', e);
+      }
+
+      const distilled = buildParentStudentDistilledGuidance(stu, diag);
+      const weakestTargets = diag.sortedWeakSkills.filter(d => d.score <= 2.5);
+      const solutionTargets = (weakestTargets.length >= 2 ? weakestTargets.slice(0, 3) : diag.sortedWeakSkills.slice(0, 3));
+
+      const sixSubjects = selectSixSubjectsForStudentGrade(stu.grade);
+      const page3Subjects = sixSubjects.slice(0, 3); // 수학 · 국어 · 영어
+      const page4Subjects = sixSubjects.slice(3, 6); // 과학 · 사회·역사 · 한국사
+
+      const actionPlans = (Array.isArray(stu.actionPlans) && stu.actionPlans.length > 0)
+        ? stu.actionPlans
+        : ['맞춤형 오답 원인 한 줄 기록 및 주간 플래너 점검'];
+
+      const riskChipsHtml = PART1_QUESTIONS.map(q => {
+        const v = (stu.answers && stu.answers[q.key]) || 1;
+        const color = v >= 4 ? 'color:#be123c;background:#ffe4e6;border-color:#fda4af;' : (v === 3 ? 'color:#b45309;background:#fef3c7;border-color:#fcd34d;' : 'color:#047857;background:#ecfdf5;border-color:#a7f3d0;');
+        const label = v >= 4 ? '위험' : (v === 3 ? '주의' : '안전');
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:3.5px 7px; border-radius:5px; border:1px solid; font-size:9.8px; ${color}">
+          <span style="font-weight:700;">${q.num}. ${q.domain}</span>
+          <span><strong>${v}점</strong> (${label})</span>
+        </div>`;
+      }).join('');
+
+      const skillGridHtml = SKILL_DIMENSIONS.map(d => {
+        const v = diag.dimScores[d.key];
+        const status = v <= 2.5 ? '시급' : (v <= 3.4 ? '보통' : '우수');
+        const stColor = v <= 2.5 ? '#be123c' : (v <= 3.4 ? '#475569' : '#1d4ed8');
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:3.5px 7px; border:1px solid #e2e8f0; border-radius:5px; background:#f8fafc; font-size:9.8px;">
+          <span style="font-weight:700; color:#1e293b;">${d.short}</span>
+          <span style="font-weight:800; color:${stColor};">${v}점 <span style="font-weight:600; font-size:9px;">(${status})</span></span>
+        </div>`;
+      }).join('');
+
+      const weakSolutionsHtml = solutionTargets.map(item => {
+        const sol = WEAK_SKILL_SOLUTIONS[item.key] || WEAK_SKILL_SOLUTIONS.meta;
+        return `
+          <div class="a4-box" style="padding:9px 11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong style="font-size:11px; color:#0f172a;">${sol.title}</strong>
+              <span style="font-size:10px; font-weight:800; color:#be123c; background:#ffe4e6; padding:1px 6px; border-radius:999px;">${item.score} / 5.0</span>
+            </div>
+            <div style="font-size:10px; color:#475569; line-height:1.45; margin-bottom:4px;">• <strong>원인:</strong> ${sol.why}</div>
+            <div style="font-size:10px; color:#1e293b; line-height:1.45;">• <strong>극복 루틴:</strong> ${sol.how}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+      <div class="${themeClass}">
+        <!-- ===================== PAGE 1: 종합 진단 요약 & 시각화 ===================== -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div class="a4-doc-header" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <div class="a4-muted" style="font-size:10px; font-weight:700; letter-spacing:0.04em; color:#475569;">학습관리센터 · MLST-II · U&I · SLT 하이브리드 진단 리포트</div>
+                <h1 style="font-size:19px; font-weight:800; margin:3px 0 2px 0; letter-spacing:-0.02em;">${stu.name} 학생 학습 역량 정밀 진단 & 맞춤 코칭 리포트</h1>
+                <div class="a4-muted" style="font-size:10.5px; color:#475569;">진단일: ${diagDate} &nbsp;|&nbsp; 담당: ${counselor} &nbsp;|&nbsp; 2022 개정 교육과정 적용</div>
+              </div>
+              <div class="a4-zone-pill" style="padding:8px 12px; border-radius:8px; text-align:right; min-width:190px;">
+                <div style="font-size:9px; font-weight:700; opacity:0.8;">센터 코칭 트랙 판정</div>
+                <div style="font-size:12.5px; font-weight:800; margin-top:2px;">${diag.zoneTitle}</div>
+                ${diag.secondaryBadgeText ? `<div style="font-size:9px; margin-top:2px; opacity:0.9;">${diag.secondaryBadgeText}</div>` : ''}
+              </div>
+            </div>
+
+            <!-- 기본 정보 요약표 (2열 간결 표) -->
+            <table class="a4-table" style="margin-bottom:11px;">
+              <tbody>
+                <tr>
+                  <th style="width:16%;">학생명 / 학년</th>
+                  <td style="width:34%;"><strong>${stu.name}</strong> (${stu.grade} · ${stu.school || '재학'})</td>
+                  <th style="width:16%;">타고난 학습 성향</th>
+                  <td style="width:34%;"><strong>${diag.uiType}</strong> (${diag.thoughtLabel} · ${diag.actionLabel})</td>
+                </tr>
+                <tr>
+                  <th>고민 과목 · 목표</th>
+                  <td colspan="3">${stu.goal || '전 과목 학습 습관 및 전략 최적화'}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 4대 핵심 KPI 스코어 카드 -->
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:12px;">
+              <div class="a4-box" style="padding:8px 10px;">
+                <div style="font-size:9.5px; font-weight:700; color:#64748b;">타고난 성향 특성</div>
+                <div style="font-size:12px; font-weight:800; color:#1e1b4b; margin:2px 0;">${diag.uiType} · ${diag.motiveLabel.split('(')[0]}</div>
+                <div style="font-size:9.5px; color:#475569; line-height:1.35;">${diag.thoughtLabel} 선호</div>
+              </div>
+              <div class="a4-box" style="padding:8px 10px;">
+                <div style="font-size:9.5px; font-weight:700; color:#64748b;">Part 1. 심리 리스크</div>
+                <div style="font-size:15px; font-weight:800; color:${diag.highRiskItems.length >= 2 ? '#be123c' : '#0f172a'}; margin:1px 0;">${diag.riskTotal}<span style="font-size:10px; font-weight:600; color:#64748b;"> / 25점</span></div>
+                <div style="font-size:9.5px; color:#475569;">고위험(4~5점): <strong>${diag.highRiskItems.length}개</strong></div>
+              </div>
+              <div class="a4-box" style="padding:8px 10px;">
+                <div style="font-size:9.5px; font-weight:700; color:#64748b;">Part 2. 전략 수행력</div>
+                <div style="font-size:15px; font-weight:800; color:#1d4ed8; margin:1px 0;">${diag.skillConverted100}<span style="font-size:10px; font-weight:600; color:#64748b;"> / 100점</span></div>
+                <div style="font-size:9.5px; color:#475569;">평균 <strong>${diag.skillAvg}</strong> / 5.0 (권장 3.8)</div>
+              </div>
+              <div class="a4-box" style="padding:8px 10px;">
+                <div style="font-size:9.5px; font-weight:700; color:#64748b;">최우선 보완 역량 TOP 3</div>
+                <div style="font-size:10.5px; font-weight:800; color:#be123c; margin-top:3px; line-height:1.4;">
+                  ${diag.sortedWeakSkills.slice(0, 3).map(w => `${w.short}(${w.score})`).join(' · ')}
+                </div>
+              </div>
+            </div>
+
+            <!-- 2단 시각화 차트 (Part 1 심리 리스크 + Part 2 9대 학습 전략) -->
+            <div style="display:grid; grid-template-columns:5fr 7fr; gap:10px; margin-bottom:10px;">
+              <div class="a4-box" style="padding:10px;">
+                <div class="a4-section-bar">
+                  <div style="font-size:11.5px; font-weight:800; color:#0f172a;">Part 1. 학습 심리 및 정서 장벽</div>
+                  <div style="font-size:9.2px; color:#64748b;">높을수록 주의 (4~5점 2개 이상 시 Red Zone)</div>
+                </div>
+                <div style="height:175px; display:flex; align-items:center; justify-content:center; margin:4px 0;">
+                  ${riskChartImg ? `<img src="${riskChartImg}" alt="심리 리스크 차트" style="max-width:100%; max-height:170px; object-fit:contain;" />` : ''}
+                </div>
+                <div style="display:grid; grid-template-columns:1fr; gap:4px; margin-top:6px;">
+                  ${riskChipsHtml}
+                </div>
+              </div>
+
+              <div class="a4-box" style="padding:10px;">
+                <div class="a4-section-bar">
+                  <div style="font-size:11.5px; font-weight:800; color:#0f172a;">Part 2. 9대 핵심 학습 전략 밸런스</div>
+                  <div style="font-size:9.2px; color:#64748b;">낮을수록 코칭 시급 (점선: 상위권 권장 3.8점)</div>
+                </div>
+                <div style="height:205px; display:flex; align-items:center; justify-content:center; margin:4px 0;">
+                  ${radarChartImg ? `<img src="${radarChartImg}" alt="학습 전략 레이더 차트" style="max-width:100%; max-height:200px; object-fit:contain;" />` : ''}
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; margin-top:6px;">
+                  ${skillGridHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="a4-footer">
+            <span>학습관리센터 데이터 기반 학습 역량 진단 리포트 — ${stu.name} (${stu.grade})</span>
+            <strong>PAGE 1 / 4 — 종합 진단 & 데이터 프로파일</strong>
+          </div>
+        </section>
+
+        <!-- ===================== PAGE 2: 정제 상담 리포트 · 극복 솔루션 · Action Plan ===================== -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1e293b; padding-bottom:6px; margin-bottom:12px;">
+              <div>
+                <div style="font-size:9.5px; font-weight:700; color:#4f46e5;">PART 2 · PERSONALIZED COACHING & ACTION PLAN</div>
+                <h2 style="font-size:16px; font-weight:800; color:#0f172a; margin:2px 0 0 0;">진단 정밀 해석 · 취약 역량 극복 솔루션 & 이번 달 행동 목표</h2>
+              </div>
+              <span style="font-size:10px; font-weight:700; color:#475569;">${stu.name} (${stu.grade})</span>
+            </div>
+
+            <!-- 1. 학부모·학생 배부용 정제 상담 가이드 (내부 화법 제외) -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+              <div class="a4-box" style="padding:11px 13px;">
+                <div class="a4-section-bar">
+                  <div style="font-size:11.5px; font-weight:800; color:#0f172a;">1. ${stu.name} 학생의 성향 강점 & 격려 메시지</div>
+                </div>
+                <p style="font-size:10.5px; color:#334155; line-height:1.58; margin:0 0 6px 0;">
+                  <strong>• 타고난 강점(${diag.uiType}):</strong> ${diag.uiDesc}
+                </p>
+                <div class="a4-box-subtle" style="padding:7px 9px; font-size:10.3px; color:#1e293b; line-height:1.55;">
+                  <strong>• 학생에게 전하는 응원:</strong> ${distilled.studentMsg}
+                </div>
+              </div>
+
+              <div class="a4-box" style="padding:11px 13px;">
+                <div class="a4-section-bar">
+                  <div style="font-size:11.5px; font-weight:800; color:#0f172a;">2. 가정에서 도와주세요 (학부모 지도 가이드)</div>
+                </div>
+                <div style="font-size:10.3px; line-height:1.55; color:#1e293b;">
+                  <div style="margin-bottom:6px; padding:6px 8px; border-radius:6px; background:#fff1f2; border:1px solid #fecdd3; color:#881337;">
+                    <strong>✕ 피해야 할 대화:</strong> ${distilled.avoidTalk}
+                  </div>
+                  <div style="padding:6px 8px; border-radius:6px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46;">
+                    <strong>○ 권장하는 대화:</strong> ${distilled.goodTalk}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. 최우선 부족 역량 극복 솔루션 -->
+            <div style="margin-bottom:12px;">
+              <div class="a4-section-bar">
+                <div style="font-size:12px; font-weight:800; color:#0f172a;">3. 최우선 부족 역량 맞춤형 극복 솔루션 (TOP 3 집중 교정)</div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+                ${weakSolutionsHtml}
+              </div>
+            </div>
+
+            <!-- 3. 이번 달 핵심 행동 교정 목표 (Action Plan) -->
+            <div class="a4-box" style="padding:11px 13px; margin-bottom:12px;">
+              <div class="a4-section-bar" style="margin-bottom:6px;">
+                <div style="font-size:12px; font-weight:800; color:#0f172a;">4. 이번 달 집중 교정 행동 목표 (센터 매일/매주 점검 체크리스트)</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${actionPlans.map((p, idx) => `
+                  <div class="a4-box-subtle" style="padding:7px 10px; font-size:10.5px; font-weight:700; color:#0f172a; display:flex; align-items:flex-start; gap:8px; line-height:1.48;">
+                    <span style="font-weight:800; color:#4f46e5; white-space:nowrap;">☐ 목표 ${idx + 1}.</span>
+                    <span>${p}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 4. 담당 원장 종합 상담 소견 & 재진단 일정 -->
+            <div class="a4-box" style="padding:11px 13px;">
+              <div class="a4-section-bar" style="margin-bottom:6px;">
+                <div style="font-size:12px; font-weight:800; color:#0f172a;">5. 담당 원장 / 학습 매니저 종합 상담 소견</div>
+              </div>
+              <p style="font-size:10.5px; color:#1e293b; line-height:1.65; margin:0 0 10px 0; white-space:pre-line;">${stu.comment || '학생의 강점을 살리고 취약 학습 전략을 단계적으로 교정하여 실질적인 성적 향상으로 연결하겠습니다.'}</p>
+              <table class="a4-table">
+                <tbody>
+                  <tr>
+                    <th style="width:18%;">1차 온보딩 진단일</th>
+                    <td style="width:16%;">${diagDate}</td>
+                    <th style="width:20%;">2차 추적 재진단 예정</th>
+                    <td style="width:20%; font-weight:700; color:#4338ca;">${nextDate}</td>
+                    <th style="width:12%;">담당 확인</th>
+                    <td style="width:14%; font-weight:700;">${counselor} (인)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="a4-footer">
+            <span>학습관리센터 데이터 기반 학습 역량 진단 리포트 — ${stu.name} (${stu.grade})</span>
+            <strong>PAGE 2 / 4 — 정밀 해석 · 극복 솔루션 & Action Plan</strong>
+          </div>
+        </section>
+
+        <!-- ===================== PAGE 3: 2022 개정 교육과정 맞춤 교과 처방전 (1/2: 수학·국어·영어) ===================== -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1e293b; padding-bottom:6px; margin-bottom:11px;">
+              <div>
+                <div style="font-size:9.5px; font-weight:700; color:#4f46e5;">PART 3 · 2022 REVISED CURRICULUM SUBJECT PRESCRIPTION (1/2)</div>
+                <h2 style="font-size:16px; font-weight:800; color:#0f172a; margin:2px 0 0 0;">${stu.grade} 맞춤형 6대 교과군 학습 처방전 — 주요 교과 (수학 · 국어 · 영어)</h2>
+              </div>
+              <span style="font-size:10px; font-weight:700; color:#475569;">${stu.name} (${stu.grade})</span>
+            </div>
+            <p style="font-size:10px; color:#475569; margin:0 0 10px 0;">
+              ※ 아래 처방은 <strong>${stu.name} 학생의 설문 결과(취약 역량 · 심리 리스크 · ${diag.uiType} 성향)</strong>를 2022 개정 교육과정 ${stu.grade} 교과 특성과 1:1 교차 분석하여 생성된 전용 학습 가이드입니다.
+            </p>
+            ${page3Subjects.map((c, i) => buildPrintSubjectCardHtml(c, stu, diag, i + 1)).join('')}
+          </div>
+
+          <div class="a4-footer">
+            <span>학습관리센터 데이터 기반 학습 역량 진단 리포트 — ${stu.name} (${stu.grade})</span>
+            <strong>PAGE 3 / 4 — ${stu.grade} 맞춤 교과 처방전 (수학 · 국어 · 영어)</strong>
+          </div>
+        </section>
+
+        <!-- ===================== PAGE 4: 2022 개정 교육과정 맞춤 교과 처방전 (2/2: 과학·사회·한국사 + 로드맵) ===================== -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1e293b; padding-bottom:6px; margin-bottom:11px;">
+              <div>
+                <div style="font-size:9.5px; font-weight:700; color:#4f46e5;">PART 4 · 2022 REVISED CURRICULUM SUBJECT PRESCRIPTION (2/2)</div>
+                <h2 style="font-size:16px; font-weight:800; color:#0f172a; margin:2px 0 0 0;">${stu.grade} 맞춤형 6대 교과군 학습 처방전 — 탐구 · 한국사 & 관리 로드맵</h2>
+              </div>
+              <span style="font-size:10px; font-weight:700; color:#475569;">${stu.name} (${stu.grade})</span>
+            </div>
+            ${page4Subjects.map((c, i) => buildPrintSubjectCardHtml(c, stu, diag, i + 4)).join('')}
+
+            <!-- 하단: 센터 단계별 밀착 관리 로드맵 -->
+            <div class="a4-box a4-avoid-break" style="padding:10px 13px; margin-top:8px;">
+              <div class="a4-section-bar" style="margin-bottom:6px;">
+                <div style="font-size:11.5px; font-weight:800; color:#0f172a;">센터 12주 단계별 밀착 코칭 로드맵 (${diag.zoneTitle})</div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; font-size:10px; line-height:1.48;">
+                <div class="a4-box-subtle" style="padding:7px 9px;">
+                  <strong style="color:#4338ca; display:block; margin-bottom:2px;">1~4주 차 (기반 세팅)</strong>
+                  ${diag.zoneType === 'RED' ? '심리적 부담 완화 및 달성률 100% 스몰 스텝 과제 성공 경험 축적' : '자습 환경 통제, 일일 미니 블록 플래너 작성 및 퇴원 전 대면 점검 정착'}
+                </div>
+                <div class="a4-box-subtle" style="padding:7px 9px;">
+                  <strong style="color:#4338ca; display:block; margin-bottom:2px;">5~8주 차 (핵심 전략 체화)</strong>
+                  최우선 취약 역량(<strong>${diag.sortedWeakSkills[0].short}·${diag.sortedWeakSkills[1].short}</strong>) 중심의 과목별 오답·구조화 루틴 집중 훈련
+                </div>
+                <div class="a4-box-subtle" style="padding:7px 9px;">
+                  <strong style="color:#4338ca; display:block; margin-bottom:2px;">9~12주 차 (실전 점검 & 재진단)</strong>
+                  내신·모의고사 실전 시간 배분 적용 및 <strong>${nextDate}</strong> 2차 재진단으로 역량 상승폭 검증
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="a4-footer">
+            <span>학습관리센터 데이터 기반 학습 역량 진단 리포트 — ${stu.name} (${stu.grade})</span>
+            <strong>PAGE 4 / 4 — ${stu.grade} 맞춤 교과 처방전 (과학 · 사회 · 한국사) & 로드맵</strong>
+          </div>
+        </section>
+      </div>
+      `;
+    }
+
+    function syncPrintReportSheet() {
+      const stu = getSelectedStudent();
+      if (!stu) return '';
+      const diag = analyzeStudent(stu);
+      const html = buildDedicatedPrintReportHtml(stu, diag, appState.printStyle);
+      const sheetEl = document.getElementById('print-report-sheet');
+      if (sheetEl) sheetEl.innerHTML = html;
+      return html;
+    }
+
+    function openPrintPreviewModal() {
+      const html = syncPrintReportSheet();
+      const contentEl = document.getElementById('print-preview-content');
+      const modalEl = document.getElementById('print-preview-modal');
+      if (contentEl) contentEl.innerHTML = html;
+      updateModalStyleToggleUI();
+      if (modalEl) modalEl.classList.remove('hidden');
+    }
+
+    function updateModalStyleToggleUI() {
+      const edBtn = document.getElementById('modal-style-editorial');
+      const brBtn = document.getElementById('modal-style-brochure');
+      const topSelect = document.getElementById('print-style-select');
+      if (topSelect) topSelect.value = appState.printStyle;
+      if (!edBtn || !brBtn) return;
+      if (appState.printStyle === 'editorial') {
+        edBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 transition shadow-sm';
+        brBtn.className = 'px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition';
+      } else {
+        edBtn.className = 'px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition';
+        brBtn.className = 'px-3 py-1.5 rounded-lg bg-indigo-500 text-white transition shadow-sm';
+      }
     }
 
     // =========================================================================
@@ -2933,8 +3871,6 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
       renderDirectSurveyQuestions();
       renderEngineDebuggerSliders();
       renderAllReportViews();
-      autoSyncOnStart(); // 페이지 열 때 서버/로컬 데이터 비교 후 자동 동기화
-      updateSyncStatusText();
 
       // 메인 탭 전환
       document.getElementById('nav-tab-report').addEventListener('click', () => switchMainView('report'));
@@ -2943,11 +3879,6 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
         switchMainView('survey');
       });
       document.getElementById('nav-tab-sync').addEventListener('click', () => switchMainView('sync'));
-
-      // GitHub 자동 동기화 버튼 이벤트 연결
-      document.getElementById('btn-gh-save-cfg').addEventListener('click', saveSyncSettings);
-      document.getElementById('btn-gh-pull').addEventListener('click', () => pullFromServer(false));
-      document.getElementById('btn-gh-push').addEventListener('click', () => pushToGitHub(false));
       document.getElementById('nav-tab-engine').addEventListener('click', () => switchMainView('engine'));
 
       document.getElementById('btn-go-new-survey').addEventListener('click', () => {
@@ -3012,9 +3943,49 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
         showToast(`${curr.name} 학생 기록이 삭제되었습니다.`, 'info');
       });
 
-      // 인쇄 / PDF 출력
-      document.getElementById('btn-print-report').addEventListener('click', () => {
+      // 인쇄 스타일 선택 (에디토리얼 기본 vs 컬러 브로슈어형)
+      document.getElementById('print-style-select').addEventListener('change', (e) => {
+        appState.printStyle = e.target.value;
+        updateModalStyleToggleUI();
+        syncPrintReportSheet();
+        showToast(appState.printStyle === 'editorial'
+          ? 'A4 출력 스타일이 [에디토리얼 (잉크 절약)]으로 설정되었습니다.'
+          : 'A4 출력 스타일이 [컬러 브로슈어형]으로 설정되었습니다.', 'info');
+      });
+
+      // A4 인쇄 미리보기 모달 열기
+      document.getElementById('btn-preview-print').addEventListener('click', () => {
+        openPrintPreviewModal();
+      });
+
+      // 미리보기 모달 내 스타일 토글
+      document.getElementById('modal-style-editorial').addEventListener('click', () => {
+        appState.printStyle = 'editorial';
+        openPrintPreviewModal();
+      });
+      document.getElementById('modal-style-brochure').addEventListener('click', () => {
+        appState.printStyle = 'brochure';
+        openPrintPreviewModal();
+      });
+
+      // 미리보기 모달 닫기 및 바로 인쇄
+      document.getElementById('btn-close-preview-modal').addEventListener('click', () => {
+        document.getElementById('print-preview-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-modal-execute-print').addEventListener('click', () => {
+        syncPrintReportSheet();
         window.print();
+      });
+
+      // 인쇄 / PDF 출력 (전용 4페이지 A4 리포트 시트 최신화 후 출력)
+      document.getElementById('btn-print-report').addEventListener('click', () => {
+        syncPrintReportSheet();
+        window.print();
+      });
+
+      // 브라우저 단축키(Ctrl+P) 인쇄 시에도 최신 전용 리포트 자동 동기화
+      window.addEventListener('beforeprint', () => {
+        syncPrintReportSheet();
       });
 
       // 학년 탭 클릭
@@ -3220,7 +4191,7 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
           school: school || '학교미입력',
           goal: goal || '맞춤형 학습 전략 수립 및 성적 향상',
           date: new Date().toISOString().slice(0, 10),
-          counselor: '정영주 입시컨설턴트',
+          counselor: '정영주 원장',
           uiType: appState.surveyDraft.uiType || '탐구형',
           ebsi_thought: appState.surveyDraft.ebsi_thought || 3,
           ebsi_motive: appState.surveyDraft.ebsi_motive || 3,
@@ -3230,7 +4201,7 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
           comment: ''
         };
 
-        autoGeneratePrescriptionForStudent(newStu);
+        autoGeneratePrescriptionForStudent(newStu, true);
         appState.students.unshift(newStu);
         appState.selectedStudentId = newStu.id;
         saveStateToStorage();
@@ -3260,7 +4231,7 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
           school: '코어엔진검증고',
           goal: '경계값(Edge Case) 시뮬레이션 리포트 검증',
           date: new Date().toISOString().slice(0, 10),
-          counselor: '정영주 입시컨설턴트',
+          counselor: '정영주 원장',
           uiType: '탐구형',
           ebsi_thought: 4,
           ebsi_motive: 2,
@@ -3269,7 +4240,7 @@ ${stu.comment || '학생의 취약 전략을 보완하여 실질적인 성적 �
           actionPlans: [],
           comment: ''
         };
-        autoGeneratePrescriptionForStudent(newStu);
+        autoGeneratePrescriptionForStudent(newStu, true);
         appState.students.unshift(newStu);
         appState.selectedStudentId = newStu.id;
         saveStateToStorage();
