@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-07T08:20:50.201Z",
+  "exportedAt": "2026-12-07T08:25:36.415Z",
   "version": 3,
   "data": {
     "students": [
@@ -12813,6 +12813,18 @@
         "start": "20:00",
         "end": "21:00",
         "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mxd09i1mumhn",
+        "studentId": "stu_mvxa0h8n6ert",
+        "date": "2026-12-05",
+        "subject": "기타",
+        "type": "기타학습",
+        "eval": "학습완료",
+        "start": "15:00",
+        "end": "17:00",
+        "minutes": 120,
         "note": ""
       }
     ],
