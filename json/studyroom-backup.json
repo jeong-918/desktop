@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-07T08:08:57.323Z",
+  "exportedAt": "2026-12-07T08:13:15.114Z",
   "version": 3,
   "data": {
     "students": [
@@ -13592,6 +13592,13 @@
         "studentId": "stu_mvxa0b80pl0k",
         "date": "2026-12-06",
         "content": "12/6 주말의무등원 간 지각 (벌점1 /누적 1점)",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxcztlh0v2yq",
+        "studentId": "stu_mx3a9he4tuq1",
+        "date": "2026-12-04",
+        "content": "입시자습관 첫주를 보낸만큼 현재 입시자습관 일과에 적응하는 과정입니다. 한 주간의 학습과정을 확인하고, 평소 학습과정에서 보완해야할점을 매주 한번씩 생각해보며 한주를 계획하고 실천하면 학습 적응과 자기 계획을 만드는데 있어 도움이 될 것입니다.",
         "scope": "week"
       }
     ],
