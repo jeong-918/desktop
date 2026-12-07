@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T11:54:53.447Z",
+  "updatedAt": "2026-12-07T12:07:39.617Z",
   "apps": [
     {
       "id": "m_daol",
@@ -86,37 +86,37 @@
       "yPct": 23
     },
     {
-      "id": "m_docuev",
-      "name": "세특진단",
-      "url": "https://jeong-918.github.io/docu-ev/",
-      "icon": "📑",
-      "desc": "학교생활기록부 세부능력 및 특기사항 기록 수준 정밀 진단 및 피드백 도구",
-      "catId": "cat_ipsi",
-      "badge": "세특 평가",
+      "id": "m_1795717619732",
+      "name": "학생부디벨롭스튜디오",
+      "url": "https://jeong-918.github.io/stdocu-full/",
+      "icon": "🚀",
+      "desc": "학생부 기록-관리-서사",
+      "catId": "cat_1796644985222",
+      "badge": "통합ver",
       "openMode": "newtab",
       "xPct": 19,
       "yPct": 23
     },
     {
-      "id": "m_explan",
-      "name": "탐구설계스튜디오",
-      "url": "https://jeong-918.github.io/explan/index.html",
-      "icon": "🧪",
-      "desc": "학생 맞춤형 심화 탐구 주제 발굴 및 단계별 탐구 보고서 설계 스튜디오",
-      "catId": "cat_ipsi",
-      "badge": "탐구 구조화",
+      "id": "m_docuev",
+      "name": "세특진단",
+      "url": "https://jeong-918.github.io/docu-ev/",
+      "icon": "📑",
+      "desc": "학교생활기록부 세부능력 및 특기사항 기록 수준 정밀 진단 및 피드백 도구",
+      "catId": "cat_1796644985222",
+      "badge": "세특 평가",
       "openMode": "newtab",
       "xPct": 34,
       "yPct": 23
     },
     {
-      "id": "m_mogo",
-      "name": "모의고사관리센터",
-      "url": "https://jeong-918.github.io/desktop/app/mogo.html",
-      "icon": "📊",
-      "desc": "국·수·영·탐·한국사 모의고사 성적 입력, 초기 기준점 대비 성장폭 및 레이더 분석",
+      "id": "m_1796117475360",
+      "name": "27정시컨설팅",
+      "url": "https://jeong-918.github.io/ipsi/27jungsi/2027.html",
+      "icon": "🚀",
+      "desc": "2027학년도 정시 컨설팅 및 28학년도 모의고사 위치 연계",
       "catId": "cat_ipsi",
-      "badge": "EduMetrics",
+      "badge": "정시컨설팅",
       "openMode": "newtab",
       "xPct": 49,
       "yPct": 23
@@ -230,15 +230,27 @@
       "yPct": 59
     },
     {
+      "id": "m_1795079601212",
+      "name": "학습유형진단",
+      "url": "https://jeong-918.github.io/desktop/app/study-jindan.html",
+      "icon": "🚀",
+      "desc": "학습 유형 및 태도 진단 + 과목별 학습 방향성 설계",
+      "catId": "cat_1794717586211",
+      "badge": "학습유형",
+      "openMode": "newtab",
+      "xPct": 19,
+      "yPct": 59
+    },
+    {
       "id": "m_1794361905929",
       "name": "학습계획설계",
       "url": "https://jeong-918.github.io/desktop/app/studyplanhub.html",
       "icon": "🚀",
       "desc": "시간표 기반 학습계획 설계 및 이행여부 관리",
-      "catId": "cat_ipsi",
-      "badge": "Studyplan",
+      "catId": "cat_1794717586211",
+      "badge": "학습계획표만들기",
       "openMode": "newtab",
-      "xPct": 19,
+      "xPct": 34,
       "yPct": 59
     },
     {
@@ -250,29 +262,17 @@
       "catId": "cat_1794717586211",
       "badge": "통사/통과",
       "openMode": "newtab",
-      "xPct": 34,
-      "yPct": 59
-    },
-    {
-      "id": "m_1795079601212",
-      "name": "학습유형진단",
-      "url": "https://jeong-918.github.io/desktop/app/study-jindan.html",
-      "icon": "🚀",
-      "desc": "학습 유형 및 태도 진단 + 과목별 학습 방향성 설계",
-      "catId": "cat_1794717586211",
-      "badge": "학습유형",
-      "openMode": "newtab",
       "xPct": 49,
       "yPct": 59
     },
     {
-      "id": "m_1795717619732",
-      "name": "학생부디벨롭스튜디오",
-      "url": "https://jeong-918.github.io/stdocu-full/",
-      "icon": "🚀",
-      "desc": "학생부 기록-관리-서사",
-      "catId": "cat_ipsi",
-      "badge": "통합ver",
+      "id": "m_explan",
+      "name": "탐구설계스튜디오",
+      "url": "https://jeong-918.github.io/explan/index.html",
+      "icon": "🧪",
+      "desc": "학생 맞춤형 심화 탐구 주제 발굴 및 단계별 탐구 보고서 설계 스튜디오",
+      "catId": "cat_1796644985222",
+      "badge": "탐구 구조화",
       "openMode": "newtab",
       "xPct": 64,
       "yPct": 59
@@ -290,13 +290,13 @@
       "yPct": 59
     },
     {
-      "id": "m_1796117475360",
-      "name": "27정시컨설팅",
-      "url": "https://jeong-918.github.io/ipsi/27jungsi/2027.html",
-      "icon": "🚀",
-      "desc": "2027학년도 정시 컨설팅 및 28학년도 모의고사 위치 연계",
+      "id": "m_mogo",
+      "name": "모의고사관리센터",
+      "url": "https://jeong-918.github.io/desktop/app/mogo.html",
+      "icon": "📊",
+      "desc": "국·수·영·탐·한국사 모의고사 성적 입력, 초기 기준점 대비 성장폭 및 레이더 분석",
       "catId": "cat_ipsi",
-      "badge": "정시컨설팅",
+      "badge": "EduMetrics",
       "openMode": "newtab",
       "xPct": 4,
       "yPct": 77
@@ -354,10 +354,17 @@
       },
       {
         "id": "cat_ipsi",
-        "name": "입시 도구",
+        "name": "입시 도구1",
         "icon": "🧭",
         "color": "indigo",
-        "desc": "등급환산, 2028 대입설계, 세특진단, 탐구설계, 모의고사 및 주간 실천 허브"
+        "desc": "컨설팅 Part1 (대입설계영역)"
+      },
+      {
+        "id": "cat_1796644985222",
+        "name": "입시도구2",
+        "icon": "📁",
+        "color": "indigo",
+        "desc": "컨설팅 Part2 (학생부영역_"
       },
       {
         "id": "cat_1794717586211",
@@ -446,8 +453,17 @@
         "desc": "고3 대상 내신 슬라이더 기반 입시 방향성 진단, 목표내신 역산 및 61개교 세부 DB"
       },
       {
+        "id": "m_1795717619732",
+        "catId": "cat_1796644985222",
+        "name": "학생부디벨롭스튜디오",
+        "icon": "🚀",
+        "badge": "통합ver",
+        "url": "https://jeong-918.github.io/stdocu-full/",
+        "desc": "학생부 기록-관리-서사"
+      },
+      {
         "id": "m_docuev",
-        "catId": "cat_ipsi",
+        "catId": "cat_1796644985222",
         "name": "세특진단",
         "icon": "📑",
         "badge": "세특 평가",
@@ -455,22 +471,13 @@
         "desc": "학교생활기록부 세부능력 및 특기사항 기록 수준 정밀 진단 및 피드백 도구"
       },
       {
-        "id": "m_explan",
+        "id": "m_1796117475360",
         "catId": "cat_ipsi",
-        "name": "탐구설계스튜디오",
-        "icon": "🧪",
-        "badge": "탐구 구조화",
-        "url": "https://jeong-918.github.io/explan/index.html",
-        "desc": "학생 맞춤형 심화 탐구 주제 발굴 및 단계별 탐구 보고서 설계 스튜디오"
-      },
-      {
-        "id": "m_mogo",
-        "catId": "cat_ipsi",
-        "name": "모의고사관리센터",
-        "icon": "📊",
-        "badge": "EduMetrics",
-        "url": "https://jeong-918.github.io/desktop/app/mogo.html",
-        "desc": "국·수·영·탐·한국사 모의고사 성적 입력, 초기 기준점 대비 성장폭 및 레이더 분석"
+        "name": "27정시컨설팅",
+        "icon": "🚀",
+        "badge": "정시컨설팅",
+        "url": "https://jeong-918.github.io/ipsi/27jungsi/2027.html",
+        "desc": "2027학년도 정시 컨설팅 및 28학년도 모의고사 위치 연계"
       },
       {
         "id": "m_tamgu1",
@@ -554,11 +561,20 @@
         "desc": "교사 업무 지원 및 교육 자료 공유 커뮤니티 포털"
       },
       {
+        "id": "m_1795079601212",
+        "catId": "cat_1794717586211",
+        "name": "학습유형진단",
+        "icon": "🚀",
+        "badge": "학습유형",
+        "url": "https://jeong-918.github.io/desktop/app/study-jindan.html",
+        "desc": "학습 유형 및 태도 진단 + 과목별 학습 방향성 설계"
+      },
+      {
         "id": "m_1794361905929",
-        "catId": "cat_ipsi",
+        "catId": "cat_1794717586211",
         "name": "학습계획설계",
         "icon": "🚀",
-        "badge": "Studyplan",
+        "badge": "학습계획표만들기",
         "url": "https://jeong-918.github.io/desktop/app/studyplanhub.html",
         "desc": "시간표 기반 학습계획 설계 및 이행여부 관리"
       },
@@ -572,22 +588,13 @@
         "desc": "통합사회/통합과학 모의고사 진단->학습 유불리 및 방향성 진단"
       },
       {
-        "id": "m_1795079601212",
-        "catId": "cat_1794717586211",
-        "name": "학습유형진단",
-        "icon": "🚀",
-        "badge": "학습유형",
-        "url": "https://jeong-918.github.io/desktop/app/study-jindan.html",
-        "desc": "학습 유형 및 태도 진단 + 과목별 학습 방향성 설계"
-      },
-      {
-        "id": "m_1795717619732",
-        "catId": "cat_ipsi",
-        "name": "학생부디벨롭스튜디오",
-        "icon": "🚀",
-        "badge": "통합ver",
-        "url": "https://jeong-918.github.io/stdocu-full/",
-        "desc": "학생부 기록-관리-서사"
+        "id": "m_explan",
+        "catId": "cat_1796644985222",
+        "name": "탐구설계스튜디오",
+        "icon": "🧪",
+        "badge": "탐구 구조화",
+        "url": "https://jeong-918.github.io/explan/index.html",
+        "desc": "학생 맞춤형 심화 탐구 주제 발굴 및 단계별 탐구 보고서 설계 스튜디오"
       },
       {
         "id": "m_1796025051074",
@@ -599,13 +606,13 @@
         "desc": "학교별 학사일정, 반 시간표 등"
       },
       {
-        "id": "m_1796117475360",
+        "id": "m_mogo",
         "catId": "cat_ipsi",
-        "name": "27정시컨설팅",
-        "icon": "🚀",
-        "badge": "정시컨설팅",
-        "url": "https://jeong-918.github.io/ipsi/27jungsi/2027.html",
-        "desc": "2027학년도 정시 컨설팅 및 28학년도 모의고사 위치 연계"
+        "name": "모의고사관리센터",
+        "icon": "📊",
+        "badge": "EduMetrics",
+        "url": "https://jeong-918.github.io/desktop/app/mogo.html",
+        "desc": "국·수·영·탐·한국사 모의고사 성적 입력, 초기 기준점 대비 성장폭 및 레이더 분석"
       }
     ]
   }
