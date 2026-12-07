@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T08:37:48.338Z",
+  "updatedAt": "2026-12-07T11:54:53.447Z",
   "apps": [
     {
       "id": "m_daol",
@@ -75,7 +75,7 @@
     },
     {
       "id": "m_2028",
-      "name": "2028대입설계",
+      "name": "28대입설계",
       "url": "https://jeong-918.github.io/ipsi/2028check/28diagnose.html",
       "icon": "🧭",
       "desc": "고3 대상 내신 슬라이더 기반 입시 방향성 진단, 목표내신 역산 및 61개교 세부 DB",
@@ -87,7 +87,7 @@
     },
     {
       "id": "m_docuev",
-      "name": "학생부세특진단",
+      "name": "세특진단",
       "url": "https://jeong-918.github.io/docu-ev/",
       "icon": "📑",
       "desc": "학교생활기록부 세부능력 및 특기사항 기록 수준 정밀 진단 및 피드백 도구",
@@ -267,7 +267,7 @@
     },
     {
       "id": "m_1795717619732",
-      "name": "학생부 디벨롭 스튜디오",
+      "name": "학생부디벨롭스튜디오",
       "url": "https://jeong-918.github.io/stdocu-full/",
       "icon": "🚀",
       "desc": "학생부 기록-관리-서사",
@@ -288,6 +288,18 @@
       "openMode": "newtab",
       "xPct": 79,
       "yPct": 59
+    },
+    {
+      "id": "m_1796117475360",
+      "name": "27정시컨설팅",
+      "url": "https://jeong-918.github.io/ipsi/27jungsi/2027.html",
+      "icon": "🚀",
+      "desc": "2027학년도 정시 컨설팅 및 28학년도 모의고사 위치 연계",
+      "catId": "cat_ipsi",
+      "badge": "정시컨설팅",
+      "openMode": "newtab",
+      "xPct": 4,
+      "yPct": 77
     }
   ],
   "eduosConfigV4": {
@@ -427,7 +439,7 @@
       {
         "id": "m_2028",
         "catId": "cat_ipsi",
-        "name": "2028대입설계",
+        "name": "28대입설계",
         "icon": "🧭",
         "badge": "수시6장·역산",
         "url": "https://jeong-918.github.io/ipsi/2028check/28diagnose.html",
@@ -436,7 +448,7 @@
       {
         "id": "m_docuev",
         "catId": "cat_ipsi",
-        "name": "학생부세특진단",
+        "name": "세특진단",
         "icon": "📑",
         "badge": "세특 평가",
         "url": "https://jeong-918.github.io/docu-ev/",
@@ -571,7 +583,7 @@
       {
         "id": "m_1795717619732",
         "catId": "cat_ipsi",
-        "name": "학생부 디벨롭 스튜디오",
+        "name": "학생부디벨롭스튜디오",
         "icon": "🚀",
         "badge": "통합ver",
         "url": "https://jeong-918.github.io/stdocu-full/",
@@ -585,6 +597,15 @@
         "badge": "링크",
         "url": "https://mogyo.kr/",
         "desc": "학교별 학사일정, 반 시간표 등"
+      },
+      {
+        "id": "m_1796117475360",
+        "catId": "cat_ipsi",
+        "name": "27정시컨설팅",
+        "icon": "🚀",
+        "badge": "정시컨설팅",
+        "url": "https://jeong-918.github.io/ipsi/27jungsi/2027.html",
+        "desc": "2027학년도 정시 컨설팅 및 28학년도 모의고사 위치 연계"
       }
     ]
   }
