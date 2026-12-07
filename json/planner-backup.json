@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-07T05:30:12.901Z",
-  "updatedAt": 1796621412901,
+  "exportedAt": "2026-12-07T05:44:39.263Z",
+  "updatedAt": 1796622279263,
   "daily": {
     "categories": [
       {
@@ -1029,10 +1029,10 @@
       },
       {
         "id": "todo_1796299293770_4be25",
-        "title": "백서현 면접 2차 (오후 6시)",
+        "title": "한림대 학생부종합전형 2차 모의 면접 수업 (백서현)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-07",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796299293770
