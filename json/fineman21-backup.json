@@ -1,6 +1,6 @@
 {
   "app": "fineman2-1",
-  "exportedAt": "2026-11-26T18:14:41.473Z",
+  "exportedAt": "2026-12-07T12:02:27.308Z",
   "version": 5,
   "data": {
     "students": [
@@ -655,7 +655,7 @@
         "followUp": {
           "task": "동아리 독서부 독후감 준비",
           "date": "2026-12-05",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-10-11T05:58:22.842Z"
       },
