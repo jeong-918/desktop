@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-07T05:47:32.188Z",
-  "updatedAt": 1796622452188,
+  "exportedAt": "2026-12-07T10:43:43.972Z",
+  "updatedAt": 1796640223972,
   "daily": {
     "categories": [
       {
@@ -1032,7 +1032,7 @@
         "title": "한림대 학생부종합전형 2차 모의 면접 수업 (백서현)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-07",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796299293770
@@ -1352,7 +1352,7 @@
         "title": "최주원, 최정원,이수민 플래너 관련 재교육",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-07",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796534817878
