@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-08T06:41:03.363Z",
+  "exportedAt": "2026-12-08T06:41:13.388Z",
   "version": 3,
   "data": {
     "students": [
@@ -12977,30 +12977,6 @@
         "start": "18:00",
         "end": "22:00",
         "minutes": 240,
-        "note": ""
-      },
-      {
-        "id": "log_mxebynq3gocp",
-        "studentId": "stu_mvxa04ymfwd2",
-        "date": "2026-12-07",
-        "subject": "기타",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "18:00",
-        "end": "21:00",
-        "minutes": 180,
-        "note": ""
-      },
-      {
-        "id": "log_mxebyw92u62a",
-        "studentId": "stu_mvxa04ymfwd2",
-        "date": "2026-12-07",
-        "subject": "사회",
-        "type": "복습",
-        "eval": "학습완료",
-        "start": "21:00",
-        "end": "22:00",
-        "minutes": 60,
         "note": ""
       }
     ],
