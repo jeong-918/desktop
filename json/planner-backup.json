@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-07T15:12:42.156Z",
-  "updatedAt": 1796656362156,
+  "exportedAt": "2026-12-08T06:44:36.505Z",
+  "updatedAt": 1796712276505,
   "daily": {
     "categories": [
       {
@@ -822,7 +822,7 @@
         "title": "미강고 시험시작",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-08",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795891806072
@@ -932,7 +932,7 @@
         "title": "한영외고 기말고사 종료",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-08",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796025100835
