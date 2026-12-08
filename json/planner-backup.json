@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-08T17:03:30.176Z",
-  "updatedAt": 1796749410176,
+  "exportedAt": "2026-12-08T17:03:34.192Z",
+  "updatedAt": 1796749414192,
   "daily": {
     "categories": [
       {
@@ -962,7 +962,7 @@
         "title": "현대고 기말고사 시작",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-09",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796025165955
