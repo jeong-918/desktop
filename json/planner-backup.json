@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-09T10:56:56.599Z",
-  "updatedAt": 1796813816599,
+  "exportedAt": "2026-12-09T10:57:51.736Z",
+  "updatedAt": 1796813871736,
   "daily": {
     "categories": [
       {
@@ -639,9 +639,9 @@
       },
       {
         "id": "todo_1795401312247_hlqo8",
-        "title": "몰입의 방 구입 고민",
+        "title": "구입여부 결정 : 몰입의 방",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-09",
+        "date": "2026-12-12",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -909,9 +909,9 @@
       },
       {
         "id": "todo_1795967704091_21wob",
-        "title": "yes24 (필사책 + 앤 캘린더)",
+        "title": "책 구매 : Yes24 장바구니",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-09",
+        "date": "2026-12-12",
         "status": "TODO",
         "memo": "",
         "time": "",
