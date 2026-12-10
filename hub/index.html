@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduHub 2028 | 모의고사 학습 역량 통합 허브</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Chart.js 4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- 공통 디자인 & 정밀 인쇄 엔진 (내장 통합) -->
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --brand-primary: #1e3a8a;
+      --brand-accent: #4f46e5;
+      --brand-soft: #eef2ff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 스크롤바 정돈 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 공통 카드 & 입력 요소 */
+    .hub-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .break-safe {
+      overflow-wrap: break-word;
+      word-break: keep-all;
+    }
+
+    /* 워크스페이스 스위처 활성 상태 */
+    .ws-switch-btn {
+      transition: all 0.16s ease;
+    }
+    .ws-switch-btn.active {
+      background-color: #1e293b;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    }
+
+    /* 서브 탭 공통 */
+    .sub-tab-btn.active {
+      background-color: #ffffff;
+      color: #4f46e5;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* SAGA 채점 선지 버튼 */
+    .choice-btn {
+      transition: all 0.12s ease;
+    }
+    .choice-btn.selected-correct {
+      background-color: #10b981;
+      color: #ffffff;
+      border-color: #059669;
+      font-weight: 700;
+    }
+    .choice-btn.selected-wrong {
+      background-color: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+      font-weight: 700;
+    }
+
+    /* 페이드인 애니메이션 */
+    @keyframes hubFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: hubFadeIn 0.22s ease-out forwards;
+    }
+
+    /* 화면에서는 숨기고 인쇄에서만 노출하는 요소 */
+    .print-only {
+      display: none;
+    }
+
+    /* ============================================================================
+     * 정밀 벡터 인쇄 엔진 (@media print)
+     * - 가로 스크롤 표 우측 잘림 방지 (overflow: visible)
+     * - Flex/Grid 단락 깨짐 방지 (display: block 강제 평탄화)
+     * - 긴 표 페이지 넘김 시 제목 행(thead) 자동 반복 + 행(tr) 절단 방지
+     * - 워크스페이스 격리 출력 (body[data-print-mode] 기준)
+     * ============================================================================ */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* 현재 인쇄 대상으로 지정된 워크스페이스만 출력 */
+      body[data-print-mode="mogo"] .workspace-panel:not(#ws-mogo),
+      body[data-print-mode="saga"] .workspace-panel:not(#ws-saga),
+      body[data-print-mode="curri"] .workspace-panel:not(#ws-curri) {
+        display: none !important;
+      }
+
+      body[data-print-mode="mogo"] #ws-mogo,
+      body[data-print-mode="saga"] #ws-saga,
+      body[data-print-mode="curri"] #ws-curri {
+        display: block !important;
+      }
+
+      /* 인쇄 영역 최상위 컨테이너 평탄화 (Grid/Flex 내 break-inside 무시 버그 방지) */
+      .print-root {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+
+      /* 단락·카드 보호: 페이지 경계에서 반으로 쪼개지지 않도록 처리 */
+      .print-block {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+
+      /* 명시적 페이지 넘김 */
+      .print-page-break {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      /* 가로 스크롤 표 잘림 원천 차단 + 콤팩트 인쇄 스케일 */
+      .overflow-x-auto,
+      .print-table-wrap {
+        overflow: visible !important;
+        max-height: none !important;
+        width: 100% !important;
+      }
+
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8.5pt !important;
+        line-height: 1.35 !important;
+      }
+
+      table th,
+      table td {
+        padding: 4px 6px !important;
+      }
+
+      /* 긴 표가 다음 페이지로 넘어갈 때 헤더 행 자동 반복 */
+      thead {
+        display: table-header-group !important;
+      }
+
+      tfoot {
+        display: table-footer-group !important;
+      }
+
+      tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* 차트 고해상도 스냅샷 이미지 크기 보호 */
+      .print-chart-snapshot {
+        display: block !important;
+        max-width: 100% !important;
+        max-height: 230px !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        object-fit: contain !important;
+      }
+
+      /* 인쇄 시 텍스트영역(코멘트) 테두리 정돈 */
+      textarea {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        resize: none !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- ======================================================================= -->
+  <!-- 글로벌 상단 헤더 (워크스페이스 전환 + 전역 학생 선택 + 강사검색 + 동기화)  -->
+  <!-- ======================================================================= -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- 좌측: 브랜드 로고 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight leading-none">EduHub 2028</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">통합 관리 허브</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden md:block mt-0.5">전과목 성적추적(Mogo) · 통사/통과 500문항 진단(SAGA) · 2028 인강처방(Curri:Fit)</p>
+        </div>
+      </div>
+
+      <!-- 중앙: 3대 워크스페이스 스위처 -->
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto no-scrollbar max-w-full" aria-label="워크스페이스 전환">
+        <button type="button" data-ws="mogo" onclick="HubApp.switchWorkspace('mogo')"
+          class="ws-switch-btn active px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>1. 전과목 성적관리</span>
+        </button>
+        <button type="button" data-ws="saga" onclick="HubApp.switchWorkspace('saga')"
+          class="ws-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-microscope"></i>
+          <span>2. 통사·통과 정밀진단</span>
+        </button>
+        <button type="button" data-ws="curri" onclick="HubApp.switchWorkspace('curri')"
+          class="ws-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>3. 2028 인강 처방</span>
+        </button>
+      </nav>
+
+      <!-- 우측: 전역 학생 선택기 + 학생 등록 + 강사 빠른 검색 + GitHub 동기화 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl px-2.5 py-1.5 border border-slate-200">
+          <i class="fa-solid fa-user-graduate text-indigo-600 text-xs"></i>
+          <select id="global-student-select" onchange="HubApp.setActiveStudent(this.value)"
+            class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none pr-1 max-w-[190px] sm:max-w-[230px]">
+            <!-- JS 동적 렌더링 -->
+          </select>
+        </div>
+
+        <button type="button" onclick="HubApp.openStudentModal(null)"
+          class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition flex items-center gap-1"
+          title="신규 학생 등록 및 기초정보/초기성적 입력">
+          <i class="fa-solid fa-user-plus"></i>
+          <span class="hidden sm:inline">학생 등록</span>
+        </button>
+
+        <button type="button" onclick="HubApp.openQuickSearchModal('db')"
+          class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm"
+          title="학생 등록 없이 2028 166강사 및 13명 차단 레거시 즉시 검색">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="hidden xl:inline">강사 DB 검색</span>
+        </button>
+
+        <button type="button" onclick="HubApp.openSyncModal()" id="hub-sync-pill"
+          class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5"
+          title="GitHub 자동 동기화 및 JSON 백업/복원 설정">
+          <span id="hub-sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="hub-sync-label" class="hidden xl:inline">동기화 설정</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- 전역 선택 학생 컨텍스트 배너 (.no-print)                                 -->
+  <!-- ======================================================================= -->
+  <div id="global-student-banner" class="no-print bg-white border-b border-slate-200/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="gbanner-avatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center text-[11px]">김</span>
+        <strong id="gbanner-name" class="text-slate-900 font-extrabold">김민준</strong>
+        <span id="gbanner-meta" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[11px]">고2 · 이과</span>
+        <span id="gbanner-stats" class="text-slate-500 text-[11px]"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="gbanner-edit-btn" onclick="HubApp.openStudentModal(HubStore.getActiveStudent())"
+          class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition">
+          <i class="fa-solid fa-pen mr-1"></i>기초정보·초기성적 수정
+        </button>
+        <button type="button" id="gbanner-promote-btn" onclick="HubApp.promoteTempToStudent()"
+          class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">
+          <i class="fa-solid fa-user-check mr-1"></i>이 설문으로 정식 학생 등록
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 메인 워크스페이스 마운트 컨테이너 (3대 모듈 독립 영역)                    -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5">
+    <!-- [워크스페이스 1] Mogo 전과목 성적관리 -->
+    <section id="ws-mogo" class="workspace-panel animate-fade-in">
+      <div class="hub-card p-10 text-center text-slate-500 space-y-2">
+        <i class="fa-solid fa-chart-line text-3xl text-indigo-400"></i>
+        <p class="text-sm font-bold text-slate-700">전과목 성적관리 모듈(mod_mogo.js) 로딩 대기 중</p>
+        <p class="text-xs">3단계에서 <code class="px-1.5 py-0.5 rounded bg-slate-100">hub/js/mod_mogo.js</code>가 추가되면 전체 기능이 활성화됩니다.</p>
+      </div>
+    </section>
+
+    <!-- [워크스페이스 2] SAGA 통사·통과 500문항 정밀진단 -->
+    <section id="ws-saga" class="workspace-panel hidden animate-fade-in">
+      <div class="hub-card p-10 text-center text-slate-500 space-y-2">
+        <i class="fa-solid fa-microscope text-3xl text-emerald-400"></i>
+        <p class="text-sm font-bold text-slate-700">통합사회·통합과학 정밀진단 모듈(mod_saga.js) 로딩 대기 중</p>
+        <p class="text-xs">2~3단계에서 500문항 DB와 <code class="px-1.5 py-0.5 rounded bg-slate-100">hub/js/mod_saga.js</code>가 추가되면 활성화됩니다.</p>
+      </div>
+    </section>
+
+    <!-- [워크스페이스 3] Curri:Fit 2028 인강 처방 -->
+    <section id="ws-curri" class="workspace-panel hidden animate-fade-in">
+      <div class="hub-card p-10 text-center text-slate-500 space-y-2">
+        <i class="fa-solid fa-chalkboard-user text-3xl text-blue-400"></i>
+        <p class="text-sm font-bold text-slate-700">2028 인강 커리큘럼 처방 모듈(mod_curri.js) 로딩 대기 중</p>
+        <p class="text-xs">2~3단계에서 166강사 DB와 <code class="px-1.5 py-0.5 rounded bg-slate-100">hub/js/mod_curri.js</code>가 추가되면 활성화됩니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- [모달 1] 통합 학생 등록 / 기초정보·초기성적·목표점수 수정 모달            -->
+  <!-- ======================================================================= -->
+  <div id="hub-student-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <div>
+          <h3 id="hsm-title" class="text-base sm:text-lg font-black text-slate-900">신규 학생 통합 등록</h3>
+          <p class="text-xs text-slate-500">한 번 등록하면 전과목 성적관리 · 통사/통과 진단 · 인강 처방에 모두 자동 공유됩니다.</p>
+        </div>
+        <button type="button" onclick="HubApp.closeStudentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="hub-student-form" class="space-y-5 text-xs">
+        <input type="hidden" id="hsm-id" />
+
+        <!-- 1. 기본 인적사항 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">학생 이름 *</label>
+            <input type="text" id="hsm-name" required placeholder="예: 김민준"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm focus:bg-white focus:border-indigo-600 outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">학년 *</label>
+            <select id="hsm-grade" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm focus:bg-white focus:border-indigo-600 outline-none">
+              <option value="고1">고1</option>
+              <option value="고2" selected>고2</option>
+              <option value="고3">고3</option>
+              <option value="N수">N수</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">계열 (문/이과) *</label>
+            <select id="hsm-track" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm focus:bg-white focus:border-indigo-600 outline-none">
+              <option value="이과">이과 (자연계열)</option>
+              <option value="문과">문과 (인문계열)</option>
+              <option value="미정">통합 / 미정</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. 과목별 개인 목표 원점수 -->
+        <div class="p-3.5 rounded-2xl bg-rose-50/40 border border-rose-100 space-y-2.5">
+          <div class="font-black text-rose-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>과목별 개인 목표 원점수 (Goal Line)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">국어</span>
+              <input type="number" step="0.5" min="0" max="100" id="hsm-goal-국어" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">수학</span>
+              <input type="number" step="0.5" min="0" max="100" id="hsm-goal-수학" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">영어</span>
+              <input type="number" step="0.5" min="0" max="100" id="hsm-goal-영어" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">통사<span class="text-[10px] text-slate-400">(50)</span></span>
+              <input type="number" step="0.5" min="0" max="50" id="hsm-goal-통합사회" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">통과<span class="text-[10px] text-slate-400">(50)</span></span>
+              <input type="number" step="0.5" min="0" max="50" id="hsm-goal-통합과학" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">한국사<span class="text-[10px] text-slate-400">(50)</span></span>
+              <input type="number" step="0.5" min="0" max="50" id="hsm-goal-한국사" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 최초 기준 성적 (선택 입력: 미입력 시 비교선 숨김) -->
+        <div class="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-emerald-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-seedling"></i>
+              <span>최초 기준 성적 (선택 입력 — 성장 비교용)</span>
+            </span>
+            <span class="text-[11px] text-emerald-700">공란 시 비교선 미표시</span>
+          </div>
+          <input type="text" id="hsm-init-basis" placeholder="최초 성적 기준 (예: 입학 배치고사, 고1 11월 학평)"
+            class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold outline-none focus:border-emerald-600" />
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div class="bg-white p-2 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-700 mb-1">국어 <span class="text-[10px] text-slate-400">(100)</span></div>
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" max="100" id="hsm-init-score-국어" placeholder="원점수" class="w-2/3 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+                <input type="number" min="1" max="9" id="hsm-init-grade-국어" placeholder="등급" class="w-1/3 px-1 py-1 rounded-lg border border-slate-200 text-center" />
+              </div>
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-700 mb-1">수학 <span class="text-[10px] text-slate-400">(100)</span></div>
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" max="100" id="hsm-init-score-수학" placeholder="원점수" class="w-2/3 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+                <input type="number" min="1" max="9" id="hsm-init-grade-수학" placeholder="등급" class="w-1/3 px-1 py-1 rounded-lg border border-slate-200 text-center" />
+              </div>
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-700 mb-1">영어 <span class="text-[10px] text-slate-400">(100)</span></div>
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" max="100" id="hsm-init-score-영어" placeholder="원점수" class="w-2/3 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+                <input type="number" min="1" max="9" id="hsm-init-grade-영어" placeholder="등급" class="w-1/3 px-1 py-1 rounded-lg border border-slate-200 text-center" />
+              </div>
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-700 mb-1">통합사회 <span class="text-[10px] text-emerald-600">(50)</span></div>
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" max="50" id="hsm-init-score-통합사회" placeholder="원점수" class="w-2/3 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+                <input type="number" min="1" max="9" id="hsm-init-grade-통합사회" placeholder="등급" class="w-1/3 px-1 py-1 rounded-lg border border-slate-200 text-center" />
+              </div>
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-700 mb-1">통합과학 <span class="text-[10px] text-violet-600">(50)</span></div>
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" max="50" id="hsm-init-score-통합과학" placeholder="원점수" class="w-2/3 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+                <input type="number" min="1" max="9" id="hsm-init-grade-통합과학" placeholder="등급" class="w-1/3 px-1 py-1 rounded-lg border border-slate-200 text-center" />
+              </div>
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-700 mb-1">한국사 <span class="text-[10px] text-amber-600">(50)</span></div>
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" max="50" id="hsm-init-score-한국사" placeholder="원점수" class="w-2/3 px-2 py-1 rounded-lg border border-slate-200 text-right font-bold" />
+                <input type="number" min="1" max="9" id="hsm-init-grade-한국사" placeholder="등급" class="w-1/3 px-1 py-1 rounded-lg border border-slate-200 text-center" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 기초 상담 메모 -->
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">기초 메모 (학교·진도 특이사항)</label>
+          <textarea id="hsm-memo" rows="2" placeholder="예: 2학기 통합과학 물리 역학 단원 미수강, 메가패스 보유"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:border-indigo-600 outline-none resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="hsm-delete-btn" onclick="HubApp.deleteEditingStudent()"
+            class="hidden px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition">
+            <i class="fa-solid fa-trash-can mr-1"></i>학생 삭제
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="HubApp.closeStudentModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">취소</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm">저장하기</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- [모달 2] GitHub 통합 자동 동기화 & 로컬 JSON 백업/복원 모달               -->
+  <!-- ======================================================================= -->
+  <div id="hub-sync-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto animate-fade-in space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-base">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">통합 허브 GitHub 자동 동기화 &amp; 백업</h3>
+            <p class="text-[11px] text-slate-500">저장 위치: <b>jeong-918/desktop → json/hub-backup.json</b></p>
+          </div>
+        </div>
+        <button type="button" onclick="HubApp.closeSyncModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- GitHub PAT 설정 -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Fine-grained Access Token (기존 desktop 공용 토큰 그대로 사용)</label>
+          <input type="password" id="sync-gh-token" placeholder="github_pat_..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-indigo-600" />
+        </div>
+        <label class="flex items-center gap-2.5 bg-white border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" id="sync-gh-auto" class="w-4 h-4 accent-indigo-600" />
+          <span class="font-bold text-slate-700">자동 백업 켜기 (수정 후 5초 뒤 자동 업로드)</span>
+        </label>
+        <p id="sync-last-text" class="text-slate-500 bg-white border border-slate-200 rounded-xl px-3 py-2">마지막 업로드: 기록 없음</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="HubStore.saveSyncSettings()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
+            <i class="fa-solid fa-check mr-1"></i>설정 저장
+          </button>
+          <button type="button" onclick="HubStore.pullFromGitHub(false)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold transition">
+            <i class="fa-solid fa-cloud-arrow-down mr-1"></i>서버 불러오기 (Pull)
+          </button>
+          <button type="button" onclick="HubStore.pushToGitHub(false)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>서버 업로드 (Push)
+          </button>
+        </div>
+      </div>
+
+      <!-- 로컬 JSON 백업 / 복원 / 초기화 -->
+      <div class="p-4 rounded-2xl bg-indigo-50/40 border border-indigo-100 space-y-3 text-xs">
+        <div class="font-extrabold text-slate-800"><i class="fa-solid fa-hard-drive text-indigo-600 mr-1.5"></i>로컬 JSON 백업 · 복원 · 초기화</div>
+        <p class="text-[11px] text-slate-500">정적 문항/강사 DB를 제외한 학생·성적·채점·처방 데이터만 가볍게 저장합니다.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="HubStore.exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+            <i class="fa-solid fa-download mr-1"></i>JSON 백업 다운로드
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold border border-slate-300 cursor-pointer transition">
+            <i class="fa-solid fa-upload mr-1"></i>JSON 파일 복원
+            <input type="file" accept=".json,application/json" onchange="HubStore.importBackupJSON(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="HubApp.confirmResetAllData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i>데이터 초기화
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- [모달 3] 글로벌 166강사 빠른 검색 & 13명 차단 레거시 조회 모달            -->
+  <!-- ======================================================================= -->
+  <div id="hub-search-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 class="text-sm sm:text-base font-black text-slate-900">
+            <i class="fa-solid fa-magnifying-glass text-blue-600 mr-1.5"></i>2028 166강사 빠른 검색 &amp; 13명 휴강·은퇴 조회
+          </h3>
+          <button type="button" onclick="HubApp.closeQuickSearchModal(); HubApp.enterTempCurriMode();"
+            class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[11px] font-extrabold transition">
+            ⚡ 학생 없이 6축 설문 진단하기 →
+          </button>
+        </div>
+        <button type="button" onclick="HubApp.closeQuickSearchModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input id="qsearch-input" type="text" oninput="HubApp.renderQuickSearchList()"
+            placeholder="강사명, 강좌명, 키워드, 휴강/은퇴 강사 검색 (예: 현우진, 조정식, 최태성, 뉴런)..."
+            class="sm:col-span-6 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold outline-none focus:border-blue-600" />
+          <select id="qsearch-subject" onchange="HubApp.renderQuickSearchList()"
+            class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+            <option value="전체">영역: 전체 (166)</option>
+            <option value="공통국어">공통국어 (27)</option>
+            <option value="공통수학">공통수학 (35)</option>
+            <option value="영어">영어 (31)</option>
+            <option value="통합사회">통합사회 (27)</option>
+            <option value="통합과학">통합과학 (33)</option>
+            <option value="한국사">한국사 (13)</option>
+          </select>
+          <select id="qsearch-platform" onchange="HubApp.renderQuickSearchList()"
+            class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+            <option value="전체">플랫폼: 전체</option>
+            <option value="메가스터디">메가스터디</option>
+            <option value="대성마이맥">대성마이맥</option>
+            <option value="이투스">이투스</option>
+            <option value="EBSi">EBSi</option>
+          </select>
+        </div>
+        <div id="qsearch-count" class="text-[11px] font-bold text-slate-500 tabular-nums"></div>
+        <div id="qsearch-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- [모달 4] 공통 확인 모달 (native confirm() 완전 대체) & 토스트             -->
+  <!-- ======================================================================= -->
+  <div id="hub-confirm-modal" class="no-print fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-fade-in">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-base">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="hub-confirm-title" class="text-base font-black text-slate-900">확인</h3>
+      </div>
+      <p id="hub-confirm-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="hub-confirm-cancel" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">취소</button>
+        <button type="button" id="hub-confirm-ok" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 컨테이너 -->
+  <div id="hub-toast-container" class="no-print fixed bottom-5 right-5 z-[80] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 모듈 스크립트 로드 (순수 클래식 스크립트: GitHub Pages & 로컬 100% 호환)  -->
+  <!-- ======================================================================= -->
+  <!-- 2단계 정적 DB -->
+  <script src="./data/saga_questions_db.js"></script>
+  <script src="./data/curri_instructors.js"></script>
+  <!-- 1단계 공통 코어/저장소/동기화/인쇄 엔진 -->
+  <script src="./js/core_store.js"></script>
+  <!-- 3단계 3대 워크스페이스 모듈 -->
+  <script src="./js/mod_mogo.js"></script>
+  <script src="./js/mod_saga.js"></script>
+  <script src="./js/mod_curri.js"></script>
+</body>
+</html>
