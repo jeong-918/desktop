@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-10T11:11:34.191Z",
-  "updatedAt": 1796901094191,
+  "exportedAt": "2026-12-10T12:36:24.290Z",
+  "updatedAt": 1796906184290,
   "daily": {
     "categories": [
       {
@@ -1181,7 +1181,7 @@
         "id": "todo_1796495875716_458om",
         "title": "현대고2_윤지원 경영/경제 파트 독서 설계 및 양식에 따라 가이드 진행",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-10",
+        "date": "2026-12-15",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
