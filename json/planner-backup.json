@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-10T12:36:24.290Z",
-  "updatedAt": 1796906184290,
+  "exportedAt": "2026-12-10T12:37:28.497Z",
+  "updatedAt": 1796906248497,
   "daily": {
     "categories": [
       {
@@ -251,7 +251,7 @@
         "id": "todo_1793193577157_y72wk",
         "title": "우진 인문학 동아리 대응 (12월 기말직후 가동)",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-11",
+        "date": "2026-12-13",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -829,10 +829,10 @@
       },
       {
         "id": "todo_1795891818488_c3bed",
-        "title": "미강고 종료 / 나도 휴일고려",
+        "title": "미강고 종료",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-14",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795891818488
@@ -849,10 +849,10 @@
       },
       {
         "id": "todo_1795891866241_t8bpq",
-        "title": "휴일고려 (중간고사 2/2차)",
+        "title": "휴일 (중간고사 2/2차)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-11",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795891866241
@@ -892,7 +892,7 @@
         "title": "미사고 휴식",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-11",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795927979505
@@ -902,7 +902,7 @@
         "title": "미사고 휴식",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-12",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1795927985502
@@ -1046,16 +1046,6 @@
         "memo": "",
         "time": "",
         "createdAt": 1796301976728
-      },
-      {
-        "id": "todo_1796302022384_zns3c",
-        "title": "나도 휴일 고려 (수능 때 근무한거 휴일)",
-        "categoryId": "cat_1792046741546",
-        "date": "2026-12-14",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796302022384
       },
       {
         "id": "todo_1796481467486_ei24e",
