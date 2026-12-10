@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-10T08:47:27.780Z",
-  "updatedAt": 1796892447780,
+  "exportedAt": "2026-12-10T11:11:34.191Z",
+  "updatedAt": 1796901094191,
   "daily": {
     "categories": [
       {
@@ -842,7 +842,7 @@
         "title": "미사고 종료 (휴일은 목금토)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-10",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795891861329
@@ -942,7 +942,7 @@
         "title": "풍문고 기말고사 시작",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-10",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796025133186
@@ -1241,7 +1241,7 @@
         "id": "todo_1796497632626_ff4f6",
         "title": "중3_직장맘을 위한 \"스스로공부 및 학습기록 자동 관리\" 시스템 설계 준비",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-10",
+        "date": "2026-12-20",
         "status": "TODO",
         "memo": "설계 개요표 작성 준비",
         "time": "",
@@ -1346,6 +1346,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796534817878
+      },
+      {
+        "id": "todo_1796901094191_3dtg8",
+        "title": "윤지원 독서 자료 전달 완료할 것",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-16",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796901094191
       }
     ]
   },
