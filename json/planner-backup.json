@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-10T16:13:06.619Z",
-  "updatedAt": 1796919186619,
+  "exportedAt": "2026-12-10T16:14:42.535Z",
+  "updatedAt": 1796919282535,
   "daily": {
     "categories": [
       {
@@ -19,11 +19,6 @@
         "id": "cat_1792046767402",
         "name": "다올105",
         "color": "#f0be0a"
-      },
-      {
-        "id": "cat_1796526622628_u4taw",
-        "name": "대치퍼스트",
-        "color": "#2ef2f5"
       }
     ],
     "todos": [
@@ -1236,86 +1231,6 @@
         "memo": "설계 개요표 작성 준비",
         "time": "",
         "createdAt": 1796497632626
-      },
-      {
-        "id": "todo_1796526640780_r42zg",
-        "title": "단대부중 역사 2회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-08",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526640780
-      },
-      {
-        "id": "todo_1796526646519_7odqx",
-        "title": "단대부중 역사 3회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-12",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526646519
-      },
-      {
-        "id": "todo_1796526657306_0pakt",
-        "title": "단대부중 역사 4회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-15",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526657306
-      },
-      {
-        "id": "todo_1796526671912_19v53",
-        "title": "단대부중 역사 5회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-19",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526671912
-      },
-      {
-        "id": "todo_1796526680883_yje74",
-        "title": "단대부중 역사 6회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-22",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526680883
-      },
-      {
-        "id": "todo_1796526691545_499d4",
-        "title": "단대부중 역사 7회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-26",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526691545
-      },
-      {
-        "id": "todo_1796526700374_av5vr",
-        "title": "단대부중 역사 8회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-29",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526700374
-      },
-      {
-        "id": "todo_1796532465931_7jdrh",
-        "title": "중학교 2학년 역사① 수업 교재 설계 및 편집",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2026-12-06",
-        "status": "DONE",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796532465931
       },
       {
         "id": "todo_1796534817878_2xm6q",
