@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-10T16:11:59.937Z",
-  "updatedAt": 1796919119937,
+  "exportedAt": "2026-12-10T16:13:06.619Z",
+  "updatedAt": 1796919186619,
   "daily": {
     "categories": [
       {
@@ -1238,16 +1238,6 @@
         "createdAt": 1796497632626
       },
       {
-        "id": "todo_1796526632383_nwvmq",
-        "title": "단대부중 역사 1회차",
-        "categoryId": "cat_1796526622628_u4taw",
-        "date": "2027-01-05",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796526632383
-      },
-      {
         "id": "todo_1796526640780_r42zg",
         "title": "단대부중 역사 2회차",
         "categoryId": "cat_1796526622628_u4taw",
@@ -1356,6 +1346,26 @@
         "memo": "",
         "time": "",
         "createdAt": 1796919119937
+      },
+      {
+        "id": "todo_1796919140761_20s7w",
+        "title": "박우진 수업 전 노션 정리",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-11",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796919140761
+      },
+      {
+        "id": "todo_1796919160377_kztfz",
+        "title": "다올105 출근 업무사항 체크",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-11",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796919160377
       }
     ]
   },
