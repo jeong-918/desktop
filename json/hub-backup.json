@@ -1,62 +1,34 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-11T07:07:48.621Z",
+  "exportedAt": "2026-12-11T07:08:20.188Z",
   "students": [
     {
-      "id": "STU-102",
-      "name": "이서연",
-      "grade": "고2",
+      "id": "STU-00188",
+      "name": "장우정",
+      "grade": "고3",
       "track": "문과",
-      "memo": "국어·영어·통합사회 강점, 수학·통합과학 보완 중",
+      "memo": "",
       "mogo": {
         "goals": {
-          "국어": 94,
-          "수학": 82,
-          "영어": 95,
-          "통합사회": 47,
-          "통합과학": 42,
+          "국어": 90,
+          "수학": 92,
+          "영어": 90,
+          "통합사회": 45,
+          "통합과학": 46,
           "한국사": 45
         },
-        "initialRecord": {
-          "basis": "고1 11월 학평 기준",
-          "scores": {
-            "국어": {
-              "score": 88,
-              "grade": 2
-            },
-            "수학": {
-              "score": 68,
-              "grade": 4
-            },
-            "영어": {
-              "score": 92,
-              "grade": 1
-            },
-            "통합사회": {
-              "score": 43,
-              "grade": 2
-            },
-            "통합과학": {
-              "score": 35,
-              "grade": 3
-            },
-            "한국사": {
-              "score": 45,
-              "grade": 1
-            }
-          }
-        },
-        "comment": "최초 성적(수학 68점·4등급)에서 최근 84점까지 크게 도약했습니다. 국어·영어·통합사회는 목표치를 안정적으로 상회합니다."
+        "initialRecord": null,
+        "comment": ""
       },
       "saga": {
         "targetScore": 45,
-        "counselorNote": "통합사회 경제/도표 선지 판별 정확도 향상 중."
+        "counselorNote": ""
       },
       "curri": {
         "common": {
-          "name": "이서연",
-          "gradeLabel": "예비고3 (고2→3)",
+          "name": "장우정",
+          "gradeLabel": "고3 현역",
           "track": "인문·상경·사회 지망",
           "period": "겨울방학 시작 (12~2월)",
           "consultant": "입시·학습 컨설팅 센터",
@@ -157,206 +129,7 @@
       }
     }
   ],
-  "mogoScores": [
-    {
-      "id": "MOGO-7",
-      "studentId": "STU-102",
-      "date": "2026-03-26",
-      "examType": "교육청",
-      "examTitle": "3월 전국연합학력평가",
-      "subject": "국어",
-      "score": 92,
-      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-8",
-      "studentId": "STU-102",
-      "date": "2026-03-26",
-      "examType": "교육청",
-      "examTitle": "3월 전국연합학력평가",
-      "subject": "수학",
-      "score": 72,
-      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-9",
-      "studentId": "STU-102",
-      "date": "2026-03-26",
-      "examType": "교육청",
-      "examTitle": "3월 전국연합학력평가",
-      "subject": "영어",
-      "score": 95,
-      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-10",
-      "studentId": "STU-102",
-      "date": "2026-03-26",
-      "examType": "교육청",
-      "examTitle": "3월 전국연합학력평가",
-      "subject": "통합사회",
-      "score": 45,
-      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-11",
-      "studentId": "STU-102",
-      "date": "2026-03-26",
-      "examType": "교육청",
-      "examTitle": "3월 전국연합학력평가",
-      "subject": "통합과학",
-      "score": 38,
-      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-12",
-      "studentId": "STU-102",
-      "date": "2026-03-26",
-      "examType": "교육청",
-      "examTitle": "3월 전국연합학력평가",
-      "subject": "한국사",
-      "score": 48,
-      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-19",
-      "studentId": "STU-102",
-      "date": "2026-06-04",
-      "examType": "평가원",
-      "examTitle": "6월 모의평가",
-      "subject": "국어",
-      "score": 94,
-      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-20",
-      "studentId": "STU-102",
-      "date": "2026-06-04",
-      "examType": "평가원",
-      "examTitle": "6월 모의평가",
-      "subject": "수학",
-      "score": 78,
-      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-21",
-      "studentId": "STU-102",
-      "date": "2026-06-04",
-      "examType": "평가원",
-      "examTitle": "6월 모의평가",
-      "subject": "영어",
-      "score": 96,
-      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-22",
-      "studentId": "STU-102",
-      "date": "2026-06-04",
-      "examType": "평가원",
-      "examTitle": "6월 모의평가",
-      "subject": "통합사회",
-      "score": 47,
-      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-23",
-      "studentId": "STU-102",
-      "date": "2026-06-04",
-      "examType": "평가원",
-      "examTitle": "6월 모의평가",
-      "subject": "통합과학",
-      "score": 40,
-      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-24",
-      "studentId": "STU-102",
-      "date": "2026-06-04",
-      "examType": "평가원",
-      "examTitle": "6월 모의평가",
-      "subject": "한국사",
-      "score": 49,
-      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-31",
-      "studentId": "STU-102",
-      "date": "2026-09-02",
-      "examType": "교육청",
-      "examTitle": "9월 전국연합학력평가",
-      "subject": "국어",
-      "score": 96,
-      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-32",
-      "studentId": "STU-102",
-      "date": "2026-09-02",
-      "examType": "교육청",
-      "examTitle": "9월 전국연합학력평가",
-      "subject": "수학",
-      "score": 84,
-      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-33",
-      "studentId": "STU-102",
-      "date": "2026-09-02",
-      "examType": "교육청",
-      "examTitle": "9월 전국연합학력평가",
-      "subject": "영어",
-      "score": 98,
-      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-34",
-      "studentId": "STU-102",
-      "date": "2026-09-02",
-      "examType": "교육청",
-      "examTitle": "9월 전국연합학력평가",
-      "subject": "통합사회",
-      "score": 49,
-      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-35",
-      "studentId": "STU-102",
-      "date": "2026-09-02",
-      "examType": "교육청",
-      "examTitle": "9월 전국연합학력평가",
-      "subject": "통합과학",
-      "score": 43,
-      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
-      "sourceSagaId": null
-    },
-    {
-      "id": "MOGO-36",
-      "studentId": "STU-102",
-      "date": "2026-09-02",
-      "examType": "교육청",
-      "examTitle": "9월 전국연합학력평가",
-      "subject": "한국사",
-      "score": 50,
-      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
-      "sourceSagaId": null
-    }
-  ],
+  "mogoScores": [],
   "sagaRecords": [],
   "sagaCustomExams": [],
   "sagaCustomQuestions": [],
