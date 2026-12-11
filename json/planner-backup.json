@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-11T07:50:24.782Z",
-  "updatedAt": 1796975424782,
+  "exportedAt": "2026-12-11T08:50:04.118Z",
+  "updatedAt": 1796979004118,
   "daily": {
     "categories": [
       {
@@ -1281,6 +1281,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796919160377
+      },
+      {
+        "id": "todo_1796979004116_ryuvs",
+        "title": "신민정 픽스 건 원장 전달",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-12",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796979004116
       }
     ]
   },
