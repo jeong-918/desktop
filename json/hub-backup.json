@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-11T15:26:38.059Z",
+  "exportedAt": "2026-12-11T15:28:12.150Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1846,6 +1846,72 @@
       "examTitle": "202609-교육청",
       "subject": "한국사",
       "score": 35,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002892150-851",
+      "studentId": "STU-53131",
+      "date": "2026-12-10",
+      "examType": "교육청",
+      "examTitle": "202608-기타사설",
+      "subject": "국어",
+      "score": 57,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002892150-951",
+      "studentId": "STU-53131",
+      "date": "2026-12-10",
+      "examType": "교육청",
+      "examTitle": "202608-기타사설",
+      "subject": "수학",
+      "score": 48,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002892150-788",
+      "studentId": "STU-53131",
+      "date": "2026-12-10",
+      "examType": "교육청",
+      "examTitle": "202608-기타사설",
+      "subject": "영어",
+      "score": 80,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002892150-703",
+      "studentId": "STU-53131",
+      "date": "2026-12-10",
+      "examType": "교육청",
+      "examTitle": "202608-기타사설",
+      "subject": "통합사회",
+      "score": 40,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002892150-935",
+      "studentId": "STU-53131",
+      "date": "2026-12-10",
+      "examType": "교육청",
+      "examTitle": "202608-기타사설",
+      "subject": "통합과학",
+      "score": 33,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002892150-560",
+      "studentId": "STU-53131",
+      "date": "2026-12-10",
+      "examType": "교육청",
+      "examTitle": "202608-기타사설",
+      "subject": "한국사",
+      "score": 38,
       "memo": "",
       "sourceSagaId": null
     }
