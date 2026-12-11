@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-11T07:08:20.188Z",
+  "exportedAt": "2026-12-11T07:09:23.564Z",
   "students": [
     {
       "id": "STU-00188",
@@ -100,6 +100,631 @@
             "goal": 1,
             "weaknesses": [
               "노베기초·용어독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    },
+    {
+      "id": "STU-18078",
+      "name": "임예린",
+      "grade": "고3",
+      "track": "문과",
+      "memo": "",
+      "mogo": {
+        "goals": {
+          "국어": 90,
+          "수학": 92,
+          "영어": 90,
+          "통합사회": 45,
+          "통합과학": 46,
+          "한국사": 45
+        },
+        "initialRecord": null,
+        "comment": ""
+      },
+      "saga": {
+        "targetScore": 45,
+        "counselorNote": ""
+      },
+      "curri": {
+        "common": {
+          "name": "임예린",
+          "gradeLabel": "고3 현역",
+          "track": "인문·상경·사회 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "노베기초·용어독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    },
+    {
+      "id": "STU-31503",
+      "name": "전아영",
+      "grade": "고3",
+      "track": "이과",
+      "memo": "",
+      "mogo": {
+        "goals": {
+          "국어": 90,
+          "수학": 92,
+          "영어": 90,
+          "통합사회": 45,
+          "통합과학": 46,
+          "한국사": 45
+        },
+        "initialRecord": null,
+        "comment": ""
+      },
+      "saga": {
+        "targetScore": 45,
+        "counselorNote": ""
+      },
+      "curri": {
+        "common": {
+          "name": "전아영",
+          "gradeLabel": "고3 현역",
+          "track": "자연·이공·메디컬 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "물화·역학화학취약"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    },
+    {
+      "id": "STU-42022",
+      "name": "이윤서",
+      "grade": "고3",
+      "track": "이과",
+      "memo": "",
+      "mogo": {
+        "goals": {
+          "국어": 90,
+          "수학": 92,
+          "영어": 90,
+          "통합사회": 45,
+          "통합과학": 46,
+          "한국사": 45
+        },
+        "initialRecord": null,
+        "comment": ""
+      },
+      "saga": {
+        "targetScore": 45,
+        "counselorNote": ""
+      },
+      "curri": {
+        "common": {
+          "name": "이윤서",
+          "gradeLabel": "고3 현역",
+          "track": "자연·이공·메디컬 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "물화·역학화학취약"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    },
+    {
+      "id": "STU-52293",
+      "name": "양민경",
+      "grade": "고3",
+      "track": "문과",
+      "memo": "",
+      "mogo": {
+        "goals": {
+          "국어": 90,
+          "수학": 92,
+          "영어": 90,
+          "통합사회": 45,
+          "통합과학": 46,
+          "한국사": 45
+        },
+        "initialRecord": null,
+        "comment": ""
+      },
+      "saga": {
+        "targetScore": 45,
+        "counselorNote": ""
+      },
+      "curri": {
+        "common": {
+          "name": "양민경",
+          "gradeLabel": "고3 현역",
+          "track": "인문·상경·사회 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "노베기초·용어독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    },
+    {
+      "id": "STU-63564",
+      "name": "이효린",
+      "grade": "고3",
+      "track": "이과",
+      "memo": "",
+      "mogo": {
+        "goals": {
+          "국어": 90,
+          "수학": 92,
+          "영어": 90,
+          "통합사회": 45,
+          "통합과학": 46,
+          "한국사": 45
+        },
+        "initialRecord": null,
+        "comment": ""
+      },
+      "saga": {
+        "targetScore": 45,
+        "counselorNote": ""
+      },
+      "curri": {
+        "common": {
+          "name": "이효린",
+          "gradeLabel": "고3 현역",
+          "track": "자연·이공·메디컬 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "물화·역학화학취약"
             ],
             "approach": "균형형",
             "pacing": "보통",
