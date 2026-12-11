@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-11T09:18:12.960Z",
-  "updatedAt": 1796980692960,
+  "exportedAt": "2026-12-11T10:36:19.343Z",
+  "updatedAt": 1796985379343,
   "daily": {
     "categories": [
       {
@@ -1267,7 +1267,7 @@
         "title": "박우진 수업 전 노션 정리",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-11",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796919140761
@@ -1291,6 +1291,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796979004116
+      },
+      {
+        "id": "todo_1796980708325_k9b52",
+        "title": "신규 근무자 업무 전달",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-12",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1796980708325
       }
     ]
   },
