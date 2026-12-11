@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-11T15:24:13.132Z",
+  "exportedAt": "2026-12-11T15:26:38.059Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1782,7 +1782,74 @@
       }
     }
   ],
-  "mogoScores": [],
+  "mogoScores": [
+    {
+      "id": "MOGO-1797002798059-927",
+      "studentId": "STU-53131",
+      "date": "2026-12-11",
+      "examType": "교육청",
+      "examTitle": "202609-교육청",
+      "subject": "국어",
+      "score": 77,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002798059-965",
+      "studentId": "STU-53131",
+      "date": "2026-12-11",
+      "examType": "교육청",
+      "examTitle": "202609-교육청",
+      "subject": "수학",
+      "score": 67,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002798059-796",
+      "studentId": "STU-53131",
+      "date": "2026-12-11",
+      "examType": "교육청",
+      "examTitle": "202609-교육청",
+      "subject": "영어",
+      "score": 70,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002798059-235",
+      "studentId": "STU-53131",
+      "date": "2026-12-11",
+      "examType": "교육청",
+      "examTitle": "202609-교육청",
+      "subject": "통합사회",
+      "score": 37,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002798059-530",
+      "studentId": "STU-53131",
+      "date": "2026-12-11",
+      "examType": "교육청",
+      "examTitle": "202609-교육청",
+      "subject": "통합과학",
+      "score": 40,
+      "memo": "",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-1797002798059-113",
+      "studentId": "STU-53131",
+      "date": "2026-12-11",
+      "examType": "교육청",
+      "examTitle": "202609-교육청",
+      "subject": "한국사",
+      "score": 35,
+      "memo": "",
+      "sourceSagaId": null
+    }
+  ],
   "sagaRecords": [],
   "sagaCustomExams": [],
   "sagaCustomQuestions": [],
