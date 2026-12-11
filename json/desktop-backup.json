@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:07:39.617Z",
+  "updatedAt": "2026-12-11T15:22:06.825Z",
   "apps": [
     {
       "id": "m_daol",
@@ -291,12 +291,12 @@
     },
     {
       "id": "m_mogo",
-      "name": "모의고사관리센터",
-      "url": "https://jeong-918.github.io/desktop/app/mogo.html",
+      "name": "모의고사/통사통과/인강허브",
+      "url": "https://jeong-918.github.io/desktop/hub/index.html",
       "icon": "📊",
-      "desc": "국·수·영·탐·한국사 모의고사 성적 입력, 초기 기준점 대비 성장폭 및 레이더 분석",
+      "desc": "개인별 모의고사 관리 및 통사통과 방향성 설계와 인강 가이드까지.",
       "catId": "cat_ipsi",
-      "badge": "EduMetrics",
+      "badge": "Eduhub",
       "openMode": "newtab",
       "xPct": 4,
       "yPct": 77
@@ -608,11 +608,11 @@
       {
         "id": "m_mogo",
         "catId": "cat_ipsi",
-        "name": "모의고사관리센터",
+        "name": "모의고사/통사통과/인강허브",
         "icon": "📊",
-        "badge": "EduMetrics",
-        "url": "https://jeong-918.github.io/desktop/app/mogo.html",
-        "desc": "국·수·영·탐·한국사 모의고사 성적 입력, 초기 기준점 대비 성장폭 및 레이더 분석"
+        "badge": "Eduhub",
+        "url": "https://jeong-918.github.io/desktop/hub/index.html",
+        "desc": "개인별 모의고사 관리 및 통사통과 방향성 설계와 인강 가이드까지."
       }
     ]
   }
