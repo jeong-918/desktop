@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-10T16:14:42.535Z",
-  "updatedAt": 1796919282535,
+  "exportedAt": "2026-12-11T07:50:24.782Z",
+  "updatedAt": 1796975424782,
   "daily": {
     "categories": [
       {
@@ -847,7 +847,7 @@
         "title": "휴일 (중간고사 2/2차)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-11",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795891866241
@@ -887,7 +887,7 @@
         "title": "미사고 휴식",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-11",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795927979505
@@ -1277,7 +1277,7 @@
         "title": "다올105 출근 업무사항 체크",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-11",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796919160377
