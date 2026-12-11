@@ -1,0 +1,816 @@
+{
+  "app": "eduhub_unified_v1",
+  "version": 1,
+  "exportedAt": "2026-12-11T03:31:18.731Z",
+  "students": [
+    {
+      "id": "STU-101",
+      "name": "김민준",
+      "grade": "고2",
+      "track": "이과",
+      "memo": "이과 성향, 비문학 독해 시간 안배 보완 중",
+      "mogo": {
+        "goals": {
+          "국어": 88,
+          "수학": 94,
+          "영어": 92,
+          "통합사회": 44,
+          "통합과학": 48,
+          "한국사": 45
+        },
+        "initialRecord": {
+          "basis": "입학 배치고사 (26.02)",
+          "scores": {
+            "국어": {
+              "score": 74,
+              "grade": 3
+            },
+            "수학": {
+              "score": 84,
+              "grade": 2
+            },
+            "영어": {
+              "score": 88,
+              "grade": 2
+            },
+            "통합사회": {
+              "score": 39,
+              "grade": 3
+            },
+            "통합과학": {
+              "score": 42,
+              "grade": 2
+            },
+            "한국사": {
+              "score": 42,
+              "grade": 1
+            }
+          }
+        },
+        "comment": "입학 배치고사 대비 전 과목이 고르게 성장 중입니다. 통합과학과 수학은 목표선에 도달했으며 국어 비문학 독해 속도를 보완하면 최상위권 안착이 가능합니다."
+      },
+      "saga": {
+        "targetScore": 46,
+        "counselorNote": "통합과학 물리/화학 자료해석 문항 위주로 오답 복습 진행."
+      },
+      "curri": {
+        "common": {
+          "name": "김민준",
+          "gradeLabel": "예비고3 (고2→3)",
+          "track": "자연·이공·메디컬 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "물화·역학화학취약"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    },
+    {
+      "id": "STU-102",
+      "name": "이서연",
+      "grade": "고2",
+      "track": "문과",
+      "memo": "국어·영어·통합사회 강점, 수학·통합과학 보완 중",
+      "mogo": {
+        "goals": {
+          "국어": 94,
+          "수학": 82,
+          "영어": 95,
+          "통합사회": 47,
+          "통합과학": 42,
+          "한국사": 45
+        },
+        "initialRecord": {
+          "basis": "고1 11월 학평 기준",
+          "scores": {
+            "국어": {
+              "score": 88,
+              "grade": 2
+            },
+            "수학": {
+              "score": 68,
+              "grade": 4
+            },
+            "영어": {
+              "score": 92,
+              "grade": 1
+            },
+            "통합사회": {
+              "score": 43,
+              "grade": 2
+            },
+            "통합과학": {
+              "score": 35,
+              "grade": 3
+            },
+            "한국사": {
+              "score": 45,
+              "grade": 1
+            }
+          }
+        },
+        "comment": "최초 성적(수학 68점·4등급)에서 최근 84점까지 크게 도약했습니다. 국어·영어·통합사회는 목표치를 안정적으로 상회합니다."
+      },
+      "saga": {
+        "targetScore": 45,
+        "counselorNote": "통합사회 경제/도표 선지 판별 정확도 향상 중."
+      },
+      "curri": {
+        "common": {
+          "name": "이서연",
+          "gradeLabel": "예비고3 (고2→3)",
+          "track": "인문·상경·사회 지망",
+          "period": "겨울방학 시작 (12~2월)",
+          "consultant": "입시·학습 컨설팅 센터",
+          "platforms": [
+            "메가스터디",
+            "EBSi"
+          ],
+          "recommendPass": true
+        },
+        "subjects": {
+          "공통국어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "독서·구조독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "공통수학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "실전개념정립"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "영어": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "구문·긴문장해석"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합사회": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "기출패턴·실전스킬"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "통합과학": {
+            "grade": 3,
+            "goal": 1,
+            "weaknesses": [
+              "노베기초·용어독해"
+            ],
+            "approach": "균형형",
+            "pacing": "보통",
+            "vibe": "무관",
+            "time": "보통",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          },
+          "한국사": {
+            "grade": 2,
+            "goal": 1,
+            "weaknesses": [
+              "초단기압축(7~10강)"
+            ],
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "무관",
+            "time": "부족",
+            "dropout": false,
+            "includePending": false,
+            "teamPref": "무관"
+          }
+        },
+        "overrides": {},
+        "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+      }
+    }
+  ],
+  "mogoScores": [
+    {
+      "id": "MOGO-1",
+      "studentId": "STU-101",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "국어",
+      "score": 78,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-2",
+      "studentId": "STU-101",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "수학",
+      "score": 88,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-3",
+      "studentId": "STU-101",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "영어",
+      "score": 91,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-4",
+      "studentId": "STU-101",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "통합사회",
+      "score": 41,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-5",
+      "studentId": "STU-101",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "통합과학",
+      "score": 45,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-6",
+      "studentId": "STU-101",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "한국사",
+      "score": 45,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-7",
+      "studentId": "STU-102",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "국어",
+      "score": 92,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-8",
+      "studentId": "STU-102",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "수학",
+      "score": 72,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-9",
+      "studentId": "STU-102",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "영어",
+      "score": 95,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-10",
+      "studentId": "STU-102",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "통합사회",
+      "score": 45,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-11",
+      "studentId": "STU-102",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "통합과학",
+      "score": 38,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-12",
+      "studentId": "STU-102",
+      "date": "2026-03-26",
+      "examType": "교육청",
+      "examTitle": "3월 전국연합학력평가",
+      "subject": "한국사",
+      "score": 48,
+      "memo": "[등급: 국2/수1/탐1] 신학기 첫 정기 평가",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-13",
+      "studentId": "STU-101",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "국어",
+      "score": 84,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-14",
+      "studentId": "STU-101",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "수학",
+      "score": 92,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-15",
+      "studentId": "STU-101",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "영어",
+      "score": 93,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-16",
+      "studentId": "STU-101",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "통합사회",
+      "score": 43,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-17",
+      "studentId": "STU-101",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "통합과학",
+      "score": 47,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-18",
+      "studentId": "STU-101",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "한국사",
+      "score": 48,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-19",
+      "studentId": "STU-102",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "국어",
+      "score": 94,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-20",
+      "studentId": "STU-102",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "수학",
+      "score": 78,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-21",
+      "studentId": "STU-102",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "영어",
+      "score": 96,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-22",
+      "studentId": "STU-102",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "통합사회",
+      "score": 47,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-23",
+      "studentId": "STU-102",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "통합과학",
+      "score": 40,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-24",
+      "studentId": "STU-102",
+      "date": "2026-06-04",
+      "examType": "평가원",
+      "examTitle": "6월 모의평가",
+      "subject": "한국사",
+      "score": 49,
+      "memo": "[등급: 국1/수1/탐1] [백분위/컷: 1컷 국89 수84] 상반기 핵심 기준 시험",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-25",
+      "studentId": "STU-101",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "국어",
+      "score": 89,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-26",
+      "studentId": "STU-101",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "수학",
+      "score": 96,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-27",
+      "studentId": "STU-101",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "영어",
+      "score": 96,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-28",
+      "studentId": "STU-101",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "통합사회",
+      "score": 45,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-29",
+      "studentId": "STU-101",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "통합과학",
+      "score": 49,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-30",
+      "studentId": "STU-101",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "한국사",
+      "score": 50,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-31",
+      "studentId": "STU-102",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "국어",
+      "score": 96,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-32",
+      "studentId": "STU-102",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "수학",
+      "score": 84,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-33",
+      "studentId": "STU-102",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "영어",
+      "score": 98,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-34",
+      "studentId": "STU-102",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "통합사회",
+      "score": 49,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-35",
+      "studentId": "STU-102",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "통합과학",
+      "score": 43,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-36",
+      "studentId": "STU-102",
+      "date": "2026-09-02",
+      "examType": "교육청",
+      "examTitle": "9월 전국연합학력평가",
+      "subject": "한국사",
+      "score": 50,
+      "memo": "[등급: 국1/수1/탐1] 여름방학 보완 후 성적 상승",
+      "sourceSagaId": null
+    }
+  ],
+  "sagaRecords": [],
+  "sagaCustomExams": [],
+  "sagaCustomQuestions": [],
+  "tempCurri": {
+    "common": {
+      "name": "임시상담학생",
+      "gradeLabel": "예비고3 (고2→3)",
+      "track": "무전공·통합 탐색",
+      "period": "겨울방학 시작 (12~2월)",
+      "consultant": "입시·학습 컨설팅 센터",
+      "platforms": [
+        "메가스터디",
+        "EBSi"
+      ],
+      "recommendPass": true
+    },
+    "subjects": {
+      "공통국어": {
+        "grade": 3,
+        "goal": 1,
+        "weaknesses": [
+          "독서·구조독해"
+        ],
+        "approach": "균형형",
+        "pacing": "보통",
+        "vibe": "무관",
+        "time": "보통",
+        "dropout": false,
+        "includePending": false,
+        "teamPref": "무관"
+      },
+      "공통수학": {
+        "grade": 3,
+        "goal": 1,
+        "weaknesses": [
+          "실전개념정립"
+        ],
+        "approach": "균형형",
+        "pacing": "보통",
+        "vibe": "무관",
+        "time": "보통",
+        "dropout": false,
+        "includePending": false,
+        "teamPref": "무관"
+      },
+      "영어": {
+        "grade": 3,
+        "goal": 1,
+        "weaknesses": [
+          "구문·긴문장해석"
+        ],
+        "approach": "균형형",
+        "pacing": "보통",
+        "vibe": "무관",
+        "time": "보통",
+        "dropout": false,
+        "includePending": false,
+        "teamPref": "무관"
+      },
+      "통합사회": {
+        "grade": 3,
+        "goal": 1,
+        "weaknesses": [
+          "기출패턴·실전스킬"
+        ],
+        "approach": "균형형",
+        "pacing": "보통",
+        "vibe": "무관",
+        "time": "보통",
+        "dropout": false,
+        "includePending": false,
+        "teamPref": "무관"
+      },
+      "통합과학": {
+        "grade": 3,
+        "goal": 1,
+        "weaknesses": [
+          "물화·역학화학취약"
+        ],
+        "approach": "균형형",
+        "pacing": "보통",
+        "vibe": "무관",
+        "time": "보통",
+        "dropout": false,
+        "includePending": false,
+        "teamPref": "무관"
+      },
+      "한국사": {
+        "grade": 2,
+        "goal": 1,
+        "weaknesses": [
+          "초단기압축(7~10강)"
+        ],
+        "approach": "무관",
+        "pacing": "컴팩트압축형",
+        "vibe": "무관",
+        "time": "부족",
+        "dropout": false,
+        "includePending": false,
+        "teamPref": "무관"
+      }
+    },
+    "overrides": {},
+    "memo": "겨울방학 내 과목별 핵심 개념 1회독을 완료하고, 8월 모의평가 조기 시행 일정에 맞춰 실전 문풀 전환 시기를 앞당겨 관리합니다."
+  }
+}
