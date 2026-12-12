@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:20:03.936Z",
+  "exportedAt": "2026-12-12T10:21:15.371Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1593,12 +1593,13 @@
             "grade": 1,
             "goal": 1,
             "weaknesses": [
+              "경제·도표자료분석",
               "기출패턴·실전스킬"
             ],
             "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
-            "time": "보통",
+            "pacing": "꼼꼼상세형",
+            "vibe": "차분학구형",
+            "time": "여유",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
