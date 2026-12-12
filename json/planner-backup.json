@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-11T10:36:19.343Z",
-  "updatedAt": 1796985379343,
+  "exportedAt": "2026-12-12T07:14:18.322Z",
+  "updatedAt": 1797059658322,
   "daily": {
     "categories": [
       {
@@ -897,7 +897,7 @@
         "title": "미사고 휴식",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-12",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795927985502
@@ -1287,7 +1287,7 @@
         "title": "신민정 픽스 건 원장 전달",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-12",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796979004116
@@ -1297,7 +1297,7 @@
         "title": "신규 근무자 업무 전달",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-12",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796980708325
