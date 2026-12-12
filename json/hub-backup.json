@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:13:36.983Z",
+  "exportedAt": "2026-12-12T10:20:03.936Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1188,14 +1188,16 @@
             "grade": 3,
             "goal": 1,
             "weaknesses": [
-              "실전개념정립"
+              "4점·준킬러돌파",
+              "실전개념정립",
+              "기출적용·태도"
             ],
             "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "pacing": "꼼꼼상세형",
+            "vibe": "차분학구형",
             "time": "여유",
             "dropout": false,
-            "includePending": false,
+            "includePending": true,
             "teamPref": "무관"
           },
           "영어": {
@@ -1588,7 +1590,7 @@
             "teamPref": "무관"
           },
           "통합사회": {
-            "grade": 3,
+            "grade": 1,
             "goal": 1,
             "weaknesses": [
               "기출패턴·실전스킬"
