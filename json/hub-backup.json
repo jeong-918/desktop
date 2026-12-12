@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:25:17.236Z",
+  "exportedAt": "2026-12-12T10:27:29.279Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1608,11 +1608,13 @@
             "grade": 3,
             "goal": 2,
             "weaknesses": [
-              "물화·역학화학취약"
+              "물화·역학화학취약",
+              "노베기초·용어독해",
+              "자료해석·실험탐구"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "차분학구형",
             "time": "보통",
             "dropout": false,
             "includePending": false,
