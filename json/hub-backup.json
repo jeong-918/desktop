@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:21:15.371Z",
+  "exportedAt": "2026-12-12T10:25:17.236Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1606,7 +1606,7 @@
           },
           "통합과학": {
             "grade": 3,
-            "goal": 1,
+            "goal": 2,
             "weaknesses": [
               "물화·역학화학취약"
             ],
