@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:10:06.087Z",
+  "exportedAt": "2026-12-12T10:11:10.353Z",
   "students": [
     {
       "id": "STU-00188",
@@ -929,14 +929,15 @@
             "teamPref": "무관"
           },
           "공통수학": {
-            "grade": 3,
+            "grade": 2,
             "goal": 1,
             "weaknesses": [
-              "실전개념정립"
+              "확률과통계취약",
+              "4점·준킬러돌파"
             ],
-            "approach": "균형형",
+            "approach": "원리정석형",
             "pacing": "보통",
-            "vibe": "무관",
+            "vibe": "에너지몰입형",
             "time": "보통",
             "dropout": false,
             "includePending": false,
