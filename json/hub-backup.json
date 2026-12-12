@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:31:22.629Z",
+  "exportedAt": "2026-12-12T10:32:20.621Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1231,13 +1231,17 @@
           "통합과학": {
             "grade": 3,
             "goal": 1,
-            "weaknesses": [],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "weaknesses": [
+              "노베기초·용어독해",
+              "물화·역학화학취약",
+              "자료해석·실험탐구"
+            ],
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "차분학구형",
             "time": "여유",
             "dropout": false,
-            "includePending": false,
+            "includePending": true,
             "teamPref": "무관"
           },
           "한국사": {
