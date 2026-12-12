@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:27:29.279Z",
+  "exportedAt": "2026-12-12T10:31:22.629Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1231,13 +1231,11 @@
           "통합과학": {
             "grade": 3,
             "goal": 1,
-            "weaknesses": [
-              "물화·역학화학취약"
-            ],
+            "weaknesses": [],
             "approach": "균형형",
             "pacing": "보통",
             "vibe": "무관",
-            "time": "보통",
+            "time": "여유",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
