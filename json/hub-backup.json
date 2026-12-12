@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:11:10.353Z",
+  "exportedAt": "2026-12-12T10:13:36.983Z",
   "students": [
     {
       "id": "STU-00188",
@@ -940,7 +940,7 @@
             "vibe": "에너지몰입형",
             "time": "보통",
             "dropout": false,
-            "includePending": false,
+            "includePending": true,
             "teamPref": "무관"
           },
           "영어": {
@@ -1193,7 +1193,7 @@
             "approach": "균형형",
             "pacing": "보통",
             "vibe": "무관",
-            "time": "보통",
+            "time": "여유",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
