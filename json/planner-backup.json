@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-12T07:35:37.410Z",
-  "updatedAt": 1797060937410,
+  "exportedAt": "2026-12-12T07:39:08.756Z",
+  "updatedAt": 1797061148756,
   "daily": {
     "categories": [
       {
@@ -636,7 +636,7 @@
         "id": "todo_1795401312247_hlqo8",
         "title": "구입여부 결정 : 몰입의 방",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-12",
+        "date": "2026-12-13",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -906,7 +906,7 @@
         "id": "todo_1795967704091_21wob",
         "title": "책 구매 : Yes24 장바구니",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-12",
+        "date": "2026-12-13",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -1301,6 +1301,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1796980708325
+      },
+      {
+        "id": "todo_1797061148756_759ao",
+        "title": "윤지원 독서 자료 작성할 것.",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-13",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797061148756
       }
     ]
   },
