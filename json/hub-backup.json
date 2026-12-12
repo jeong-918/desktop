@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:02:32.613Z",
+  "exportedAt": "2026-12-12T10:06:52.227Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1034,91 +1034,96 @@
           "consultant": "입시·학습 컨설팅 센터",
           "platforms": [
             "메가스터디",
-            "EBSi"
+            "대성마이맥"
           ],
-          "recommendPass": true
+          "recommendPass": false
         },
         "subjects": {
           "공통국어": {
-            "grade": 3,
-            "goal": 1,
+            "grade": 5,
+            "goal": 3,
             "weaknesses": [
-              "독서·구조독해"
+              "개념·입문부족",
+              "화법과언어(문법)"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "차분학구형",
             "time": "보통",
-            "dropout": false,
+            "dropout": true,
             "includePending": false,
             "teamPref": "무관"
           },
           "공통수학": {
-            "grade": 3,
-            "goal": 1,
+            "grade": 5,
+            "goal": 2,
             "weaknesses": [
+              "기초·노베이스",
+              "확률과통계취약",
               "실전개념정립"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "실전스킬형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "에너지몰입형",
             "time": "보통",
-            "dropout": false,
+            "dropout": true,
             "includePending": false,
             "teamPref": "무관"
           },
           "영어": {
-            "grade": 3,
-            "goal": 1,
+            "grade": 5,
+            "goal": 3,
             "weaknesses": [
-              "구문·긴문장해석"
+              "노베기초·문법",
+              "듣기실수",
+              "어휘부족"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "에너지몰입형",
             "time": "보통",
-            "dropout": false,
+            "dropout": true,
             "includePending": false,
             "teamPref": "무관"
           },
           "통합사회": {
-            "grade": 3,
-            "goal": 1,
+            "grade": 5,
+            "goal": 2,
             "weaknesses": [
-              "기출패턴·실전스킬"
+              "기초개념·암기부담"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "에너지몰입형",
             "time": "보통",
-            "dropout": false,
+            "dropout": true,
             "includePending": false,
             "teamPref": "무관"
           },
           "통합과학": {
-            "grade": 3,
-            "goal": 1,
+            "grade": 5,
+            "goal": 3,
             "weaknesses": [
-              "물화·역학화학취약"
+              "노베기초·용어독해"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "차분학구형",
             "time": "보통",
-            "dropout": false,
+            "dropout": true,
             "includePending": false,
-            "teamPref": "무관"
+            "teamPref": "단독선호"
           },
           "한국사": {
-            "grade": 2,
-            "goal": 1,
+            "grade": 5,
+            "goal": 3,
             "weaknesses": [
-              "초단기압축(7~10강)"
+              "노베기초·흐름정리"
             ],
-            "approach": "무관",
-            "pacing": "컴팩트압축형",
-            "vibe": "무관",
-            "time": "부족",
+            "approach": "원리정석형",
+            "pacing": "꼼꼼상세형",
+            "vibe": "에너지몰입형",
+            "time": "보통",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
