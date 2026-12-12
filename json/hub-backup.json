@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-12T10:08:28.022Z",
+  "exportedAt": "2026-12-12T10:10:06.087Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1066,7 +1066,7 @@
             "pacing": "꼼꼼상세형",
             "vibe": "무관",
             "time": "보통",
-            "dropout": true,
+            "dropout": false,
             "includePending": false,
             "teamPref": "무관"
           },
