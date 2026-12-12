@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-12T11:05:56.362Z",
-  "updatedAt": 1797073556362,
+  "exportedAt": "2026-12-12T11:11:03.157Z",
+  "updatedAt": 1797073863157,
   "daily": {
     "categories": [
       {
@@ -1331,6 +1331,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797073556362
+      },
+      {
+        "id": "todo_1797073863156_ygpxq",
+        "title": "자습관 세미 공지 : 신청 받음, 날짜는 1/7일부터",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-14",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797073863156
       }
     ]
   },
