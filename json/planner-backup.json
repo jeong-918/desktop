@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-13T08:25:29.923Z",
-  "updatedAt": 1797150329923,
+  "exportedAt": "2026-12-13T14:44:42.381Z",
+  "updatedAt": 1797173082381,
   "daily": {
     "categories": [
       {
@@ -247,7 +247,7 @@
         "title": "우진 인문학 동아리 대응 (12월 기말직후 가동)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-13",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1793193577157
@@ -1147,7 +1147,7 @@
         "title": "박우진 시험종료 후 인터뷰 수업 진행",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-13",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796495849596
@@ -1317,7 +1317,7 @@
         "title": "조선에듀 12월 칼럼 송고 (메일)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-13",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797064102226
@@ -1327,7 +1327,7 @@
         "title": "인강선택설계 고1버전으로도 만들기",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-13",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797073556362
