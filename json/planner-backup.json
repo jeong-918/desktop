@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-12T11:11:03.157Z",
-  "updatedAt": 1797073863157,
+  "exportedAt": "2026-12-13T08:25:29.923Z",
+  "updatedAt": 1797150329923,
   "daily": {
     "categories": [
       {
@@ -1341,6 +1341,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797073863156
+      },
+      {
+        "id": "todo_1797150329923_weff0",
+        "title": "우진_ 이번주 일요일 수업 여부 결정 (학교 생활 체크 후 결정)",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-16",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797150329923
       }
     ]
   },
