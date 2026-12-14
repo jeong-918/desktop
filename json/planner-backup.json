@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-14T11:06:45.919Z",
-  "updatedAt": 1797246405919,
+  "exportedAt": "2026-12-14T12:00:39.782Z",
+  "updatedAt": 1797249639782,
   "daily": {
     "categories": [
       {
@@ -1117,7 +1117,7 @@
         "title": "현대고 시험 종료",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-15",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796495799579
@@ -1336,8 +1336,8 @@
         "id": "todo_1797073863156_ygpxq",
         "title": "자습관 세미 공지 : 신청 받음, 날짜는 1/7일부터",
         "categoryId": "cat_1792046767402",
-        "date": "2026-12-14",
-        "status": "TODO",
+        "date": "2026-12-15",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797073863156
