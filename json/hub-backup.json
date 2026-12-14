@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-14T11:35:49.623Z",
+  "exportedAt": "2026-12-14T12:05:15.632Z",
   "students": [
     {
       "id": "STU-00188",
@@ -573,13 +573,12 @@
             "grade": 3,
             "goal": 1,
             "weaknesses": [
-              "노베기초·문법",
-              "듣기실수",
-              "어휘부족"
+              "논리독해·빈순삽",
+              "시간단축·절대평가효율"
             ],
-            "approach": "원리정석형",
-            "pacing": "꼼꼼상세형",
-            "vibe": "에너지몰입형",
+            "approach": "실전스킬형",
+            "pacing": "보통",
+            "vibe": "직설동기부여형",
             "time": "보통",
             "dropout": true,
             "includePending": false,
@@ -1942,6 +1941,17 @@
       "score": 9,
       "memo": "[SAGA 정밀진단 자동연동] 정답 5/25 (9점) · 주요 오답영역: Ⅱ. 자연환경과 인간(12문항) · 취약유형: 시각 자료형",
       "sourceSagaId": "SAGA-1797244708852"
+    },
+    {
+      "id": "MOGO-SAGA-1797249915632",
+      "studentId": "STU-53131",
+      "date": "2026-12-14",
+      "examType": "교육청",
+      "examTitle": "2025년 6월 고1",
+      "subject": "통합과학",
+      "score": 50,
+      "memo": "[SAGA 정밀진단 자동연동] 정답 25/25 (50점) · 전 문항 정답",
+      "sourceSagaId": "SAGA-1797249915632"
     }
   ],
   "sagaRecords": [
@@ -2082,6 +2092,144 @@
       },
       "totalScore": 9,
       "correctCount": 5
+    },
+    {
+      "id": "SAGA-1797249915632",
+      "studentId": "STU-53131",
+      "subject": "통합과학",
+      "examCode": "2025-G1-06",
+      "examLabel": "2025년 6월 고1",
+      "date": "2026-12-14",
+      "mode": "choice",
+      "answers": {
+        "1": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "2": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "3": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "4": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "5": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "6": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "7": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "8": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "9": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "10": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "11": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "12": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "13": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "14": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "15": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "16": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "17": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "18": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "19": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "20": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "21": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "22": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "23": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "24": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "25": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        }
+      },
+      "totalScore": 50,
+      "correctCount": 25
     }
   ],
   "sagaCustomExams": [],
