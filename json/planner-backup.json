@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-14T07:55:04.130Z",
-  "updatedAt": 1797234904130,
+  "exportedAt": "2026-12-14T11:06:45.919Z",
+  "updatedAt": 1797246405919,
   "daily": {
     "categories": [
       {
@@ -1351,6 +1351,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797150329923
+      },
+      {
+        "id": "todo_1797246405917_t6xfu",
+        "title": "윈터 가동일 자습관 공지",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-26",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797246405918
       }
     ]
   },
