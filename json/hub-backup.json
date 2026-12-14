@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-14T10:38:28.852Z",
+  "exportedAt": "2026-12-14T11:30:47.141Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1710,10 +1710,10 @@
             "weaknesses": [
               "독서·구조독해"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
             "vibe": "무관",
-            "time": "보통",
+            "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
@@ -1724,10 +1724,10 @@
             "weaknesses": [
               "실전개념정립"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
             "vibe": "무관",
-            "time": "보통",
+            "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
@@ -1738,10 +1738,10 @@
             "weaknesses": [
               "구문·긴문장해석"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
             "vibe": "무관",
-            "time": "보통",
+            "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
@@ -1752,10 +1752,10 @@
             "weaknesses": [
               "기출패턴·실전스킬"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
             "vibe": "무관",
-            "time": "보통",
+            "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
@@ -1766,10 +1766,10 @@
             "weaknesses": [
               "노베기초·용어독해"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
             "vibe": "무관",
-            "time": "보통",
+            "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
