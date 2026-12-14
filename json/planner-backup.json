@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-14T07:16:50.474Z",
-  "updatedAt": 1797232610474,
+  "exportedAt": "2026-12-14T07:55:04.130Z",
+  "updatedAt": 1797234904130,
   "daily": {
     "categories": [
       {
@@ -636,7 +636,7 @@
         "id": "todo_1795401312247_hlqo8",
         "title": "구입여부 결정 : 몰입의 방",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-14",
+        "date": "2026-12-31",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -827,7 +827,7 @@
         "title": "미강고 종료",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-14",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795891818488
