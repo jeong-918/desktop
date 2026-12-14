@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-14T06:36:37.018Z",
-  "updatedAt": 1797230197018,
+  "exportedAt": "2026-12-14T07:16:50.474Z",
+  "updatedAt": 1797232610474,
   "daily": {
     "categories": [
       {
@@ -1317,7 +1317,7 @@
         "title": "조선에듀 12월 칼럼 송고 (메일)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-14",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797064102226
