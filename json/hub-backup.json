@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-14T11:32:08.980Z",
+  "exportedAt": "2026-12-14T11:35:49.623Z",
   "students": [
     {
       "id": "STU-00188",
@@ -546,12 +546,12 @@
               "화법과언어(문법)",
               "독서·구조독해"
             ],
-            "approach": "원리정석형",
-            "pacing": "꼼꼼상세형",
-            "vibe": "차분학구형",
+            "approach": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "직설동기부여형",
             "time": "여유",
-            "dropout": true,
-            "includePending": false,
+            "dropout": false,
+            "includePending": true,
             "teamPref": "무관"
           },
           "공통수학": {
@@ -570,8 +570,8 @@
             "teamPref": "무관"
           },
           "영어": {
-            "grade": 5,
-            "goal": 3,
+            "grade": 3,
+            "goal": 1,
             "weaknesses": [
               "노베기초·문법",
               "듣기실수",
