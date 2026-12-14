@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-14T10:08:06.579Z",
+  "exportedAt": "2026-12-14T10:09:23.241Z",
   "students": [
     {
       "id": "STU-00188",
@@ -160,7 +160,7 @@
           "platforms": [
             "EBSi"
           ],
-          "recommendPass": false
+          "recommendPass": true
         },
         "subjects": {
           "공통국어": {
@@ -220,17 +220,17 @@
             "teamPref": "무관"
           },
           "통합과학": {
-            "grade": 3,
-            "goal": 1,
+            "grade": 4,
+            "goal": 2,
             "weaknesses": [
-              "노베기초·용어독해"
+              "물화·역학화학취약"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "원리정석형",
+            "pacing": "컴팩트압축형",
             "vibe": "무관",
-            "time": "보통",
-            "dropout": false,
-            "includePending": false,
+            "time": "여유",
+            "dropout": true,
+            "includePending": true,
             "teamPref": "무관"
           },
           "한국사": {
