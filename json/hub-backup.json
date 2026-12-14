@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-14T10:09:23.241Z",
+  "exportedAt": "2026-12-14T10:38:28.852Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1926,9 +1926,159 @@
       "score": 38,
       "memo": "",
       "sourceSagaId": null
+    },
+    {
+      "id": "MOGO-SAGA-1797244708852",
+      "studentId": "STU-53131",
+      "date": "2026-12-14",
+      "examType": "교육청",
+      "examTitle": "2025년 6월 고1",
+      "subject": "통합사회",
+      "score": 9,
+      "memo": "[SAGA 정밀진단 자동연동] 정답 5/25 (9점) · 주요 오답영역: Ⅱ. 자연환경과 인간(12문항) · 취약유형: 시각 자료형",
+      "sourceSagaId": "SAGA-1797244708852"
     }
   ],
-  "sagaRecords": [],
+  "sagaRecords": [
+    {
+      "id": "SAGA-1797244708852",
+      "studentId": "STU-53131",
+      "subject": "통합사회",
+      "examCode": "2025-G1-06",
+      "examLabel": "2025년 6월 고1",
+      "date": "2026-12-14",
+      "mode": "choice",
+      "answers": {
+        "1": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "2": {
+          "selectedChoice": 4,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "3": {
+          "selectedChoice": 3,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "4": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "5": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "6": {
+          "selectedChoice": 3,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "7": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "8": {
+          "selectedChoice": 4,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "9": {
+          "selectedChoice": 5,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "10": {
+          "selectedChoice": 4,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "11": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "12": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "13": {
+          "selectedChoice": 3,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "14": {
+          "selectedChoice": 4,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "15": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "16": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "17": {
+          "selectedChoice": 3,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "18": {
+          "selectedChoice": 3,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "19": {
+          "selectedChoice": 3,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "20": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "21": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "22": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "23": {
+          "selectedChoice": 4,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "24": {
+          "selectedChoice": 5,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "25": {
+          "selectedChoice": 2,
+          "isCorrect": false,
+          "wrongReason": ""
+        }
+      },
+      "totalScore": 9,
+      "correctCount": 5
+    }
+  ],
   "sagaCustomExams": [],
   "sagaCustomQuestions": [],
   "tempCurri": {
