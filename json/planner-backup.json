@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-14T12:00:39.782Z",
-  "updatedAt": 1797249639782,
+  "exportedAt": "2026-12-15T05:10:23.234Z",
+  "updatedAt": 1797311423234,
   "daily": {
     "categories": [
       {
@@ -906,7 +906,7 @@
         "id": "todo_1795967704091_21wob",
         "title": "책 구매 : Yes24 장바구니",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -1306,7 +1306,7 @@
         "id": "todo_1797061148756_759ao",
         "title": "윤지원 독서 자료 작성할 것.",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
@@ -1326,7 +1326,7 @@
         "id": "todo_1797073556362_ei4mm",
         "title": "인강선택설계 고1버전으로도 만들기",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
