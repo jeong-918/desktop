@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-15T05:57:12.427Z",
-  "updatedAt": 1797314232427,
+  "exportedAt": "2026-12-15T09:46:12.703Z",
+  "updatedAt": 1797327972703,
   "daily": {
     "categories": [
       {
@@ -1117,7 +1117,7 @@
         "title": "현대고 시험 종료",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-15",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796495799579
