@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-15T05:40:23.518Z",
+  "exportedAt": "2026-12-15T05:40:39.443Z",
   "version": 3,
   "data": {
     "students": [
@@ -13984,6 +13984,18 @@
         "eval": "학습완료",
         "start": "20:00",
         "end": "21:00",
+        "minutes": 60,
+        "note": ""
+      },
+      {
+        "id": "log_mxo9w6evl9gg",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-12-14",
+        "subject": "화학",
+        "type": "수행평가",
+        "eval": "학습완료",
+        "start": "21:00",
+        "end": "22:00",
         "minutes": 60,
         "note": ""
       }
