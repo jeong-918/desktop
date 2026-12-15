@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-15T05:10:23.234Z",
-  "updatedAt": 1797311423234,
+  "exportedAt": "2026-12-15T05:57:12.427Z",
+  "updatedAt": 1797314232427,
   "daily": {
     "categories": [
       {
@@ -907,7 +907,7 @@
         "title": "책 구매 : Yes24 장바구니",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-15",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795967704091
@@ -1057,7 +1057,7 @@
         "title": "대전 입금 30",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-15",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796481907901
