@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-14T12:05:15.632Z",
+  "exportedAt": "2026-12-15T09:42:37.006Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1702,10 +1702,10 @@
           "period": "겨울방학 시작 (12~2월)",
           "consultant": "입시·학습 컨설팅 센터",
           "platforms": [
-            "메가스터디",
-            "EBSi"
+            "EBSi",
+            "이투스"
           ],
-          "recommendPass": true
+          "recommendPass": false
         },
         "subjects": {
           "공통국어": {
