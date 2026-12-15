@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-15T05:42:01.811Z",
+  "exportedAt": "2026-12-15T05:42:27.222Z",
   "version": 3,
   "data": {
     "students": [
@@ -14045,6 +14045,18 @@
         "start": "19:00",
         "end": "22:00",
         "minutes": 180,
+        "note": ""
+      },
+      {
+        "id": "log_mxo9yhnnvs6z",
+        "studentId": "stu_mwxe4w4ofagj",
+        "date": "2026-12-14",
+        "subject": "화학",
+        "type": "기타학습",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "19:00",
+        "minutes": 60,
         "note": ""
       }
     ],
