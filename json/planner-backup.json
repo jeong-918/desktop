@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-16T04:36:18.793Z",
-  "updatedAt": 1797395778793,
+  "exportedAt": "2026-12-16T04:37:24.337Z",
+  "updatedAt": 1797395844337,
   "daily": {
     "categories": [
       {
@@ -1137,7 +1137,7 @@
         "title": "정인아 12/20일 일정에 대한 의견 확인",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-17",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796495830660
@@ -1336,7 +1336,7 @@
         "id": "todo_1797150329923_weff0",
         "title": "우진_ 이번주 일요일 수업 여부 결정 (학교 생활 체크 후 결정)",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "status": "TODO",
         "memo": "",
         "time": "",
