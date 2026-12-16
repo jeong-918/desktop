@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:22:06.825Z",
+  "updatedAt": "2026-12-16T11:45:09.647Z",
   "apps": [
     {
       "id": "m_daol",
@@ -254,18 +254,6 @@
       "yPct": 59
     },
     {
-      "id": "m_1794718199868",
-      "name": "통사통과 학습진단",
-      "url": "https://jeong-918.github.io/desktop/app/saga-hub.html",
-      "icon": "🚀",
-      "desc": "통합사회/통합과학 모의고사 진단->학습 유불리 및 방향성 진단",
-      "catId": "cat_1794717586211",
-      "badge": "통사/통과",
-      "openMode": "newtab",
-      "xPct": 49,
-      "yPct": 59
-    },
-    {
       "id": "m_explan",
       "name": "탐구설계스튜디오",
       "url": "https://jeong-918.github.io/explan/index.html",
@@ -274,7 +262,7 @@
       "catId": "cat_1796644985222",
       "badge": "탐구 구조화",
       "openMode": "newtab",
-      "xPct": 64,
+      "xPct": 49,
       "yPct": 59
     },
     {
@@ -286,17 +274,29 @@
       "catId": "cat_ext2",
       "badge": "링크",
       "openMode": "newtab",
-      "xPct": 79,
+      "xPct": 64,
       "yPct": 59
     },
     {
       "id": "m_mogo",
-      "name": "모의고사/통사통과/인강허브",
+      "name": "고3 모의고사허브+통사통과",
       "url": "https://jeong-918.github.io/desktop/hub/index.html",
       "icon": "📊",
       "desc": "개인별 모의고사 관리 및 통사통과 방향성 설계와 인강 가이드까지.",
-      "catId": "cat_ipsi",
+      "catId": "cat_1794717586211",
       "badge": "Eduhub",
+      "openMode": "newtab",
+      "xPct": 79,
+      "yPct": 59
+    },
+    {
+      "id": "m_1797420960644",
+      "name": "고1 학습진단+인강연계",
+      "url": "https://jeong-918.github.io/desktop/go1hub/go1index.html",
+      "icon": "🚀",
+      "desc": "사용자 설정 메뉴",
+      "catId": "cat_1794717586211",
+      "badge": "링크",
       "openMode": "newtab",
       "xPct": 4,
       "yPct": 77
@@ -579,15 +579,6 @@
         "desc": "시간표 기반 학습계획 설계 및 이행여부 관리"
       },
       {
-        "id": "m_1794718199868",
-        "catId": "cat_1794717586211",
-        "name": "통사통과 학습진단",
-        "icon": "🚀",
-        "badge": "통사/통과",
-        "url": "https://jeong-918.github.io/desktop/app/saga-hub.html",
-        "desc": "통합사회/통합과학 모의고사 진단->학습 유불리 및 방향성 진단"
-      },
-      {
         "id": "m_explan",
         "catId": "cat_1796644985222",
         "name": "탐구설계스튜디오",
@@ -607,12 +598,21 @@
       },
       {
         "id": "m_mogo",
-        "catId": "cat_ipsi",
-        "name": "모의고사/통사통과/인강허브",
+        "catId": "cat_1794717586211",
+        "name": "고3 모의고사허브+통사통과",
         "icon": "📊",
         "badge": "Eduhub",
         "url": "https://jeong-918.github.io/desktop/hub/index.html",
         "desc": "개인별 모의고사 관리 및 통사통과 방향성 설계와 인강 가이드까지."
+      },
+      {
+        "id": "m_1797420960644",
+        "catId": "cat_1794717586211",
+        "name": "고1 학습진단+인강연계",
+        "icon": "🚀",
+        "badge": "링크",
+        "url": "https://jeong-918.github.io/desktop/go1hub/go1index.html",
+        "desc": "사용자 설정 메뉴"
       }
     ]
   }
