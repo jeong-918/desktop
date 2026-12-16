@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-16T18:31:26.780Z",
-  "updatedAt": 1797445886780,
+  "exportedAt": "2026-12-16T18:32:24.571Z",
+  "updatedAt": 1797445944571,
   "daily": {
     "categories": [
       {
@@ -1124,10 +1124,10 @@
       },
       {
         "id": "todo_1796495821444_xy5c5",
-        "title": "윤지원 12/20일 일정에 대한 의견 확인",
+        "title": "윤지원 12/20일 일정에 대한 의견 확인 -> 확인완료 12/20 오전 11시",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-17",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796495821444
@@ -1361,6 +1361,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797337116908
+      },
+      {
+        "id": "todo_1797445918585_ifdup",
+        "title": "정인아 미적분1 전달",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-17",
+        "status": "IN_PROGRESS",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797445918585
       }
     ]
   },
