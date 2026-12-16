@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-15T12:19:16.269Z",
-  "updatedAt": 1797337156269,
+  "exportedAt": "2026-12-16T03:40:48.116Z",
+  "updatedAt": 1797392448116,
   "daily": {
     "categories": [
       {
@@ -876,7 +876,7 @@
         "id": "todo_1795927964514_cwkl0",
         "title": "예비고3 통사통과 진단 희망자 공지",
         "categoryId": "cat_1792046767402",
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -1296,7 +1296,7 @@
         "id": "todo_1797061148756_759ao",
         "title": "윤지원 독서 자료 작성할 것.",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
