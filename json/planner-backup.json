@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-16T09:46:51.249Z",
-  "updatedAt": 1797414411249,
+  "exportedAt": "2026-12-16T11:39:46.956Z",
+  "updatedAt": 1797421186956,
   "daily": {
     "categories": [
       {
@@ -1317,7 +1317,7 @@
         "title": "수요일 저녁 마감)인강선택설계 고1버전으로도 만들기",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-16",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797073556362
