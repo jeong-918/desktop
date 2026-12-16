@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-15T17:54:57.700Z",
+  "exportedAt": "2026-12-15T17:55:04.028Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1705,7 +1705,7 @@
             "EBSi",
             "이투스"
           ],
-          "recommendPass": false
+          "recommendPass": true
         },
         "subjects": {
           "공통국어": {
