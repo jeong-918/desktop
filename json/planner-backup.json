@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-16T04:17:38.603Z",
-  "updatedAt": 1797394658603,
+  "exportedAt": "2026-12-16T04:36:18.793Z",
+  "updatedAt": 1797395778793,
   "daily": {
     "categories": [
       {
@@ -947,7 +947,7 @@
         "title": "풍문고 기말고사 종료",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-16",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796025139954
@@ -1127,7 +1127,7 @@
         "title": "윤지원 12/20일 일정에 대한 의견 확인",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-16",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796495821444
@@ -1236,8 +1236,8 @@
         "id": "todo_1796901094191_3dtg8",
         "title": "윤지원 독서 자료 전달 완료할 것",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-16",
-        "status": "TODO",
+        "date": "2026-12-17",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796901094191
@@ -1357,7 +1357,7 @@
         "title": "수요일 저녁 마감)고2 국영수 모고 진단 툴 완료",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-16",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797337116908
