@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GO1 HUB — 예비고1 학습역량 연동 인강 처방 스튜디오</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- desktop/go1hub/data/ 외부 6과목 강사 마스터 DB 자동 로드 (파일 미존재 시 내장 폴백 자동 가동) -->
+  <script src="./data/teachers_kor.js" onerror="window.__GO1_EXT_MISS=true"></script>
+  <script src="./data/teachers_math.js" onerror="window.__GO1_EXT_MISS=true"></script>
+  <script src="./data/teachers_eng.js" onerror="window.__GO1_EXT_MISS=true"></script>
+  <script src="./data/teachers_soc.js" onerror="window.__GO1_EXT_MISS=true"></script>
+  <script src="./data/teachers_sci.js" onerror="window.__GO1_EXT_MISS=true"></script>
+  <script src="./data/teachers_his.js" onerror="window.__GO1_EXT_MISS=true"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+    }
+    body.dark-theme {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+    body.dark-theme .bg-white { background-color: #1e293b !important; color: #f8fafc !important; }
+    body.dark-theme .bg-slate-50,
+    body.dark-theme .bg-slate-100 { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    body.dark-theme .text-slate-900,
+    body.dark-theme .text-slate-800 { color: #f8fafc !important; }
+    body.dark-theme .text-slate-700,
+    body.dark-theme .text-slate-600,
+    body.dark-theme .text-slate-500 { color: #cbd5e1 !important; }
+    body.dark-theme .border-slate-200,
+    body.dark-theme .border-slate-300,
+    body.dark-theme .border-slate-100 { border-color: #334155 !important; }
+
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      word-break: keep-all;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    .pill-active { background-color: #4f46e5 !important; color: #ffffff !important; border-color: #4f46e5 !important; }
+    .likert-btn { transition: all 0.14s ease; }
+    .likert-btn.sel-style { background: #4f46e5 !important; color: #fff !important; border-color: #4f46e5 !important; }
+    .likert-btn.sel-risk { background: #e11d48 !important; color: #fff !important; border-color: #e11d48 !important; }
+    .likert-btn.sel-skill { background: #2563eb !important; color: #fff !important; border-color: #2563eb !important; }
+
+    /* ================= A4 3페이지 전용 인쇄 레이아웃 ================= */
+    #print-report-sheet { display: none; }
+    .a4-page {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .a4-preview-frame .a4-page {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 280mm;
+      margin: 0 auto 22px auto;
+      padding: 13mm 14mm;
+      border-radius: 6px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .a4-page-body { flex: 1; }
+    .a4-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: #64748b;
+    }
+    .a4-theme-editorial .a4-doc-header {
+      border-top: 4px solid #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 10px 0;
+      margin-bottom: 12px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .a4-theme-editorial .a4-section-bar { border-left: 3.5px solid #334155; padding-left: 8px; margin-bottom: 7px; }
+    .a4-theme-editorial .a4-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .a4-theme-editorial .a4-box-subtle { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .a4-theme-editorial .a4-zone-pill { background: #f8fafc; border: 1.5px solid #0f172a; color: #0f172a; }
+
+    .a4-theme-brochure .a4-doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .a4-theme-brochure .a4-doc-header .a4-muted { color: #cbd5e1 !important; }
+    .a4-theme-brochure .a4-section-bar { border-left: 4px solid #4f46e5; padding-left: 8px; margin-bottom: 7px; }
+    .a4-theme-brochure .a4-box { background: #ffffff; border: 1px solid #c7d2fe; border-radius: 8px; }
+    .a4-theme-brochure .a4-box-subtle { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .a4-theme-brochure .a4-zone-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); color: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .a4-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .a4-table th, .a4-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: middle; }
+    .a4-table th { background: #f1f5f9; font-weight: 700; color: #1e293b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    @page { size: A4 portrait; margin: 11mm 12mm; }
+    @media print {
+      body, body.dark-theme { background: #ffffff !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header, main, #toast-box, #print-preview-modal, .no-print { display: none !important; }
+      #print-report-sheet { display: block !important; width: 100% !important; }
+      .a4-page {
+        width: 100% !important;
+        min-height: 266mm !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+      .a4-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 글로벌 헤더 -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-md shrink-0">
+          <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">GO1 HUB</span>
+            <span id="db-status-pill" class="text-[11px] font-semibold text-emerald-400">DB 확인 중...</span>
+          </div>
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white truncate">예비고1 학습역량 연동 인강 처방 스튜디오</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <nav class="flex flex-wrap gap-1 bg-slate-800 p-1 rounded-xl border border-slate-700">
+          <button type="button" data-main-tab="consult" class="main-tab-btn pill-active px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>맞춤 인강 처방</span>
+          </button>
+          <button type="button" data-main-tab="survey" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-tablet-screen-button"></i><span>19문항 바로 검사</span>
+          </button>
+          <button type="button" data-main-tab="explorer" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-magnifying-glass"></i><span>강사 DB 탐색</span>
+          </button>
+          <button type="button" data-main-tab="sync" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-database"></i><span>JSON 연동 · QA</span>
+          </button>
+        </nav>
+
+        <button id="btn-theme-toggle" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="라이트/다크 모드 전환">
+          <i id="theme-icon" class="fa-solid fa-moon text-amber-300"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm no-print"></div>
+
+  <!-- 메인 워크스페이스 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- 외부 DB 미연동 시 안내 바 (data/*.js 6개가 모두 로드되면 자동 숨김) -->
+    <div id="fallback-db-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950 no-print">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-amber-600 text-sm shrink-0"></i>
+        <span><strong>내장 대표 샘플 DB(24명)로 동작 중:</strong> <code>go1hub/data/teachers_*.js</code> 6개 파일을 넣거나, 우측 버튼으로 Step 02에서 받은 <code>teachers_g1_all.json</code>을 불러오면 160개 전체 라인업이 즉시 활성화됩니다.</span>
+      </div>
+      <label class="cursor-pointer px-3 py-1.5 rounded-xl font-bold bg-amber-600 text-white hover:bg-amber-700 transition shrink-0">
+        <i class="fa-solid fa-upload mr-1"></i>teachers_g1_all.json 불러오기
+        <input id="input-quick-teacher-json" type="file" accept=".json" class="hidden" />
+      </label>
+    </div>
+
+    <!-- ======================================================
+         TAB 1: 맞춤 인강 처방 (메인 상담 대시보드)
+         ====================================================== -->
+    <section id="view-consult" class="space-y-5">
+
+      <!-- ZONE B: 학생 선택 & 상담 액션 바 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <span class="text-xs font-extrabold text-slate-500"><i class="fa-solid fa-user-graduate text-indigo-600 mr-1"></i>진단 학생</span>
+            <select id="student-select" class="flex-1 min-w-[210px] max-w-md px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            <div id="student-diag-pills" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-copy-kakao" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-comment-sms"></i><span>카톡 요약 복사</span>
+            </button>
+            <select id="print-style-select" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">
+              <option value="editorial" selected>인쇄: 에디토리얼</option>
+              <option value="brochure">인쇄: 브로슈어형</option>
+            </select>
+            <button id="btn-preview-a4" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition flex items-center gap-1.5">
+              <i class="fa-regular fa-file-pdf"></i><span>A4 미리보기</span>
+            </button>
+            <button id="btn-print-a4" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i><span>PDF 인쇄</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONE C (좌 4칸) + ZONE D (우 8칸) 메인 상담 그리드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- ZONE C: 예비고1 30초 현실 조건 입력 패널 -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders text-indigo-600"></i>
+              <span>예비고1 현실 조건 세팅</span>
+            </h2>
+            <button id="btn-reset-profile" type="button" class="text-[11px] font-bold text-slate-400 hover:text-indigo-600">기본값 초기화</button>
+          </div>
+
+          <!-- 1. 보유 패스 -->
+          <div class="text-xs space-y-1.5">
+            <label class="font-extrabold text-slate-700 block">1. 보유 / 예정 인강 패스</label>
+            <div class="flex flex-wrap gap-1.5" id="cfg-pass-group">
+              <label class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold cursor-pointer flex items-center gap-1"><input type="checkbox" value="ALL" class="cfg-pass accent-indigo-600" />패스 추천(전체)</label>
+              <label class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold cursor-pointer flex items-center gap-1"><input type="checkbox" value="메가스터디" class="cfg-pass accent-indigo-600" />메가</label>
+              <label class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold cursor-pointer flex items-center gap-1"><input type="checkbox" value="대성마이맥" class="cfg-pass accent-indigo-600" />대성</label>
+              <label class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold cursor-pointer flex items-center gap-1"><input type="checkbox" value="이투스" class="cfg-pass accent-indigo-600" />이투스</label>
+              <label class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold cursor-pointer flex items-center gap-1"><input type="checkbox" value="EBSi" class="cfg-pass accent-indigo-600" />EBSi만</label>
+            </div>
+          </div>
+
+          <!-- 2. 고교 유형 & 배정 시점 -->
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="font-extrabold text-slate-700 block mb-1">2. 진학 고교 유형</label>
+              <select id="cfg-school" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+                <option value="gen">일반고 (표준)</option>
+                <option value="hakgun">학군지 일반고</option>
+                <option value="jasago">자사고·특목고</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-extrabold text-slate-700 block mb-1">3. 교과서 배정 시점</label>
+              <select id="cfg-tb-status" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+                <option value="before">배정 전 (겨울방학)</option>
+                <option value="after">배정 후 (출판사 매칭)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. 명시적 기피 요소 -->
+          <div class="text-xs space-y-1.5">
+            <label class="font-extrabold text-slate-700 block">4. 명시적 기피 스타일 (선택 차단)</label>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-700">
+              <label class="cursor-pointer flex items-center gap-1"><input id="cfg-avoid-long" type="checkbox" class="accent-rose-600" />대볼륨(60강+) 기피</label>
+              <label class="cursor-pointer flex items-center gap-1"><input id="cfg-avoid-fun" type="checkbox" class="accent-rose-600" />예능/잡담 톤 기피</label>
+              <label class="cursor-pointer flex items-center gap-1"><input id="cfg-avoid-fast" type="checkbox" class="accent-rose-600" />압축 호흡 기피</label>
+            </div>
+          </div>
+
+          <!-- 4. 6과목 수강 형태 · 수준 · 출판사 매트릭스 -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800">5. 6과목별 수강 형태 · 수준 · 출판사</span>
+              <span class="text-[10px] text-slate-400">변경 즉시 자동 재계산</span>
+            </div>
+            <div id="subject-matrix-panel" class="space-y-2"></div>
+          </div>
+        </aside>
+
+        <!-- ZONE D: 우측 추천 대시보드 -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- D1: 종합 패스 추천 & 6과목 요약 KPI 바 -->
+          <div id="kpi-summary-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+          <!-- D2: 6과목 탭 & 추천 카드 (1순위 · 2순위 · EBSi) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div id="subject-result-tabs" class="flex flex-wrap gap-1.5"></div>
+              <button id="btn-auto-pin-all" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+                <i class="fa-solid fa-check-double mr-1"></i>전 과목 1순위 일괄 확정
+              </button>
+            </div>
+
+            <div id="subject-recommendation-body" class="space-y-3.5"></div>
+          </div>
+
+          <!-- D3: 인강 밀림 방지 처방 & 컨설턴트 종합 소견 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
+                <span>19문항 학습역량 연동 — 인강 밀림 방지 처방 &amp; 컨설턴트 소견</span>
+              </h3>
+              <button id="btn-regen-memo" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-600 mr-1"></i>소견 자동 생성
+              </button>
+            </div>
+
+            <div id="anti-procrastination-box" class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1"></div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <label for="counselor-memo" class="font-extrabold text-slate-700">담당 컨설턴트 종합 상담 소견 (A4 리포트·카톡 요약 자동 반영)</label>
+                <span id="memo-saved-badge" class="text-[11px] font-semibold text-emerald-600">자동 저장됨</span>
+              </div>
+              <textarea id="counselor-memo" rows="4" class="w-full p-3 text-xs leading-relaxed bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="학생과 학부모님께 전달할 인강 수강 우선순위와 복습 관리 지침을 입력하세요."></textarea>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 2: 19문항 현장 바로 검사 (study-jindan 100% 호환)
+         ====================================================== -->
+    <section id="view-survey" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-indigo-200">study-jindan.html 양방향 호환 · 19문항</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">신규 예비고1 학습역량 현장 바로 검사</h2>
+            <p class="text-xs text-indigo-100 mt-0.5">제출 시 기존 학습역량 진단 DB에도 함께 저장되며, 곧바로 맞춤 인강 추천 화면으로 넘어갑니다.</p>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-indigo-200">진행률</div>
+            <div id="sv-progress-text" class="text-lg font-black">0 / 19</div>
+          </div>
+        </div>
+
+        <form id="go1-survey-form" class="p-4 sm:p-6 space-y-6" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">학생 이름 *</label>
+              <input id="sv-name" type="text" required placeholder="예: 김예비" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">학년</label>
+              <select id="sv-grade" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+                <option value="예비고1" selected>예비고1 (중3→고1)</option>
+                <option value="고1">고1</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">진학 예정 학교명</label>
+              <input id="sv-school" type="text" placeholder="예: 안성고 / 다올고" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">고민 과목 / 목표</label>
+              <input id="sv-goal" type="text" placeholder="예: 고1 내신 1등급 안착" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50" />
+            </div>
+          </div>
+
+          <!-- Part 0 -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-indigo-900 border-b border-slate-200 pb-1.5">Part 0. 타고난 학습 성향 (4문항)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+              <label class="p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer flex items-start gap-2"><input type="radio" name="sv_ui" value="규범형" class="mt-0.5 accent-indigo-600" /><span><strong>규범형</strong><br/>체계·계획·정돈된 교재 선호</span></label>
+              <label class="p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer flex items-start gap-2"><input type="radio" name="sv_ui" value="탐구형" class="mt-0.5 accent-indigo-600" /><span><strong>탐구형</strong><br/>원리 이해·호기심 중심</span></label>
+              <label class="p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer flex items-start gap-2"><input type="radio" name="sv_ui" value="행동형" class="mt-0.5 accent-indigo-600" /><span><strong>행동형</strong><br/>단기 목표·활동적·승부욕</span></label>
+              <label class="p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer flex items-start gap-2"><input type="radio" name="sv_ui" value="이상형" class="mt-0.5 accent-indigo-600" /><span><strong>이상형</strong><br/>의미·관계·따뜻한 분위기</span></label>
+            </div>
+            <div id="sv-style-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Part 1 -->
+          <div class="space-y-2">
+            <h3 class="text-sm font-extrabold text-rose-700 border-b border-slate-200 pb-1.5">Part 1. 학습 심리 리스크 점검 (1~5번 · 높을수록 주의)</h3>
+            <div id="sv-p1-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Part 2 -->
+          <div class="space-y-2">
+            <h3 class="text-sm font-extrabold text-blue-700 border-b border-slate-200 pb-1.5">Part 2. 핵심 학습 전략 역량 (6~15번 · 높을수록 우수)</h3>
+            <div id="sv-p2-list" class="space-y-2"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-sv-sample" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition">테스트용 응답 자동 채우기</button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 shadow transition">진단 저장 &amp; 맞춤 인강 추천 보기 →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 3: 강사 DB 탐색 & 수동 확정
+         ====================================================== -->
+    <section id="view-explorer" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center gap-2.5 text-xs">
+        <select id="exp-subj" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+          <option value="ALL">전체 과목</option>
+          <option value="공통국어">공통국어</option>
+          <option value="공통수학">공통수학</option>
+          <option value="공통영어">공통영어</option>
+          <option value="통합사회">통합사회</option>
+          <option value="통합과학">통합과학</option>
+          <option value="한국사">한국사</option>
+        </select>
+        <select id="exp-plat" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+          <option value="ALL">전체 업체</option>
+          <option value="EBSi">EBSi</option>
+          <option value="메가스터디">메가스터디</option>
+          <option value="대성마이맥">대성마이맥</option>
+          <option value="이투스">이투스</option>
+        </select>
+        <select id="exp-ver" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+          <option value="ALL">검증 상태 전체</option>
+          <option value="verified">확인됨</option>
+          <option value="partial">일부 미공개</option>
+          <option value="pending">확인 필요</option>
+        </select>
+        <input id="exp-search" type="text" placeholder="강사명, 강좌명, 출판사(비상/능률 등) 검색..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50" />
+        <span id="exp-count" class="px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 font-extrabold">0건</span>
+      </div>
+      <div id="explorer-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ======================================================
+         TAB 4: JSON 백업·복원 & 매칭 QA 스코어 로그
+         ====================================================== -->
+    <section id="view-sync" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 학생 진단+인강 상담 DB JSON 관리 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+          <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-file-export text-indigo-600"></i>
+            <span>학생 진단 · 인강 상담 DB 백업/복원 (desktop/json/ 연동)</span>
+          </h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <code>localStorage['daol_learning_competency_db_v2']</code>를 기존 학습역량 진단 앱과 공유합니다. 다른 PC에서 작업할 때는 JSON 백업 파일로 내보내거나 기존 <code>study-jindan.html</code> 백업 파일을 그대로 불러올 수 있습니다.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-export-students" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
+              <i class="fa-solid fa-download mr-1"></i>전체 학생 DB 백업 (JSON)
+            </button>
+            <label class="cursor-pointer px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              <i class="fa-solid fa-upload mr-1"></i>학생 JSON 백업 복원
+              <input id="input-import-students" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 강사 마스터 DB 업로드/상태 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+          <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-server text-emerald-600"></i>
+            <span>6과목 강사 마스터 DB 연동 상태</span>
+          </h2>
+          <p id="sync-teacher-status" class="text-xs text-slate-600 leading-relaxed"></p>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              <i class="fa-solid fa-upload mr-1"></i>강사 통합 JSON (teachers_g1_all.json) 불러오기
+              <input id="input-import-teachers" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-clear-custom-teachers" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition">커스텀 DB 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 현재 선택 과목 코어 매칭 스코어 분해표 -->
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <span class="text-xs font-extrabold text-emerald-400">코어 엔진 실시간 스코어 QA 로그 (현재 선택 학생 × 현재 선택 과목)</span>
+          <span id="qa-log-meta" class="text-[11px] text-slate-400"></span>
+        </div>
+        <div class="overflow-x-auto max-h-72 custom-scroll">
+          <table class="w-full text-[11px] border-collapse">
+            <thead class="bg-slate-800 text-slate-300">
+              <tr>
+                <th class="px-2 py-1.5 text-left">순위 / 강사</th>
+                <th class="px-2 py-1.5 text-center">총점</th>
+                <th class="px-2 py-1.5 text-center">수준(30)</th>
+                <th class="px-2 py-1.5 text-center">역량(25)</th>
+                <th class="px-2 py-1.5 text-center">볼륨(25)</th>
+                <th class="px-2 py-1.5 text-center">교과(20)</th>
+                <th class="px-2 py-1.5 text-left">필터/메모</th>
+              </tr>
+            </thead>
+            <tbody id="qa-score-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- A4 인쇄 전용 시트 -->
+  <div id="print-report-sheet" aria-hidden="true"></div>
+
+  <!-- A4 미리보기 모달 -->
+  <div id="print-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex flex-col no-print">
+    <div class="bg-slate-950 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">A4 3페이지 분할 양식</span>
+        <h3 class="text-sm font-extrabold">학부모·학생 배부용 GO1 HUB 맞춤 인강 처방 리포트</h3>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-bold">
+          <button id="modal-ed-btn" type="button" class="px-3 py-1 rounded-lg bg-white text-slate-900">에디토리얼</button>
+          <button id="modal-br-btn" type="button" class="px-3 py-1 rounded-lg text-slate-300">브로슈어형</button>
+        </div>
+        <button id="btn-modal-print" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-500 text-white hover:bg-indigo-400">
+          <i class="fa-solid fa-print mr-1"></i>인쇄 / PDF 저장
+        </button>
+        <button id="btn-modal-close" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">닫기</button>
+      </div>
+    </div>
+    <div id="print-preview-body" class="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-800/90 a4-preview-frame custom-scroll"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 상수 및 내장 폴백 대표 강사 DB (외부 data/*.js 미배치 시 단독 테스트용)
+    // =========================================================================
+    const STORAGE_KEY = 'daol_learning_competency_db_v2';
+    const CUSTOM_TEACHER_KEY = 'go1hub_custom_teachers_db_v1';
+    const SUBJECTS = ['공통국어', '공통수학', '공통영어', '통합사회', '통합과학', '한국사'];
+
+    const SUBJECT_PUBLISHERS = {
+      '공통국어': ['미래엔','비상(강호영)','비상(박영민)','천재(김수학)','천재(김종철)','지학사','동아','창비','해냄'],
+      '공통수학': ['동아','비상','천재(홍)','천재(전)','지학사','미래엔','YBM','개념원리','RPM','바이블ON','올림포스'],
+      '공통영어': ['NE능률(민)','NE능률(오)','YBM(김)','YBM(박)','천재(강)','천재(조)','미래엔','비상','동아','지학사','올림포스','수능특강Light'],
+      '통합사회': ['미래엔','비상','동아','지학사','천재','창비','아침나라','리베르스쿨','완자','자이스토리'],
+      '통합과학': ['동아','미래엔','비상','지학사','천재','완자'],
+      '한국사': ['동아','비상','지학사','미래엔','해냄','천재','씨마스','리베르스쿨','한국학력평가원','완자']
+    };
+
+    const FALLBACK_TEACHERS = [
+      // 공통국어 4
+      { id:'kor_ebsi_01', platform:'EBSi', subject:'공통국어', name:'윤혜정', ver:'verified', purposes:['개념기본','기초보완','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std'], schools:['gen','hakgun','jasago'], style:{approach:'친절기초',pacing:'꼼꼼상세',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['개념의나비효과입문편','워크북연계'], caution:'특정 출판사 교과서 본문 해설 아님. 학기 중 교과서 진도 병행 필수', summary:'EBSi 대표 국어 교사. 개념의 나비효과 입문 편 1·2권 및 워크북으로 문학·독서·문법 기초 구조화.', winter:{base:'윤혜정의 개념의 나비효과 입문 편',std:'윤혜정의 개념의 나비효과 입문 편',adv:'입문 점검 후 기출의 나비효과'}, roadmap:['나비효과 입문 편 1·2+워크북','배정 출판사 EBSi 교과서 진도·2주특강','후속 기출·독해 연계','2학기 내신·고2 준비'], synergy:'' },
+      { id:'kor_mega_02', platform:'메가스터디', subject:'공통국어', name:'나연진', ver:'verified', purposes:['기초보완','내신집중','개념기본'], tbMode:'all', textbooks:['미래엔','비상(강호영)','비상(박영민)','천재(김수학)','천재(김종철)','창비','해냄','동아','지학사'], levels:['base','std'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'보통',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['9종전출판사보유','예비고1중등총정리'], caution:'이미 모고 1등급 최상위권에겐 입문 호흡이 평이할 수 있음', summary:'예비고1 중등국어 핵심 총정리 + 9종 전 출판사 소원이 이뤄지는 교과서(32분 호흡) 완비.', winter:{base:'예비고1 중등국어 핵심 개념 총정리',std:'중등국어 총정리→소원이 이뤄지는 교과서',adv:'수능 심화 강좌 병행 권장'}, roadmap:['예비고1 중등국어 총정리 완강','9종 출판사별 교과서 강좌+직보','2학기 공통국어2 선행','공통국어2 완강→고2 문학'], synergy:'' },
+      { id:'kor_mega_03', platform:'메가스터디', subject:'공통국어', name:'박지빈', ver:'verified', purposes:['기초보완','내신+수능','개념기본'], tbMode:'partial', textbooks:['천재(김수학)','비상(박영민)','미래엔','지학사','창비'], levels:['base','std'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'컴팩트',vibe:'차분체계',volume:'하',beginner:'상'}, tags:['9종공통16강압축','학습평가연동'], caution:'컴팩트 구성이므로 극지엽 학교 프린트는 별도 보충 필요', summary:'[예비고1] 공통국어의 동기(16강)로 9종 공통 기본기 압축 후 출판사별 국어의 온기 연결.', winter:{base:'[예비고1] 공통국어의 동기(16강)',std:'공통국어의 동기→국어의 온기',adv:'국어의 온기 빠른 회독+수능 병행'}, roadmap:['공통국어의 동기 16강 완강','[공통국어1] 국어의 온기+학습평가','여름방학 2학기 예습','[공통국어2] 국어의 온기→고2 문학'], synergy:'' },
+      { id:'kor_et_05', platform:'이투스', subject:'공통국어', name:'김민정 (이투스)', ver:'verified', purposes:['기초보완','개념기본','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'친절기초',pacing:'보통',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['Pre단일비문법','떠먹여주는현대문학'], caution:'출판사별 교과서 진도 없음. 학기 중 이투스 내신 4인과 조합 필수', summary:'예비고1 전용 모듈 4종(Pre 단일비 문법·고전시가·현대문학·개념.ZIP) 완비.', winter:{base:'떠먹여주는 현대문학+Pre 단일비 문법',std:'Pre 단일비 문법+고전시가+개념.ZIP',adv:'단 1%만 아는 비밀+씹어먹는 기출Ⅰ'}, roadmap:['문법·고전·현대문학 3종 완성','이투스 내신 4인 병행+개념.ZIP','단 1%만 아는 비밀 도약','씹어먹는 기출Ⅰ 학평 분석'], synergy:'' },
+      // 공통수학 4
+      { id:'math_ebsi_01', platform:'EBSi', subject:'공통수학', name:'정승제 (EBSi)', ver:'verified', purposes:['개념기본','내신+수능','기초보완'], tbMode:'none', textbooks:['매쓰디렉터'], levels:['base','std'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'꼼꼼상세',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['인강입문완강률최상','손글씨MD가이드북'], caution:'선행·심화 완료 최상위권(자사고)엔 평이할 수 있음', summary:'매쓰 디렉터 공통1·2와 손글씨 해설 MD 가이드북, 50일 수학으로 수포 방지·완강 특화.', winter:{base:'[50일 수학]→매쓰 디렉터 공통수학1',std:'[매쓰디렉터] 공통수학1 (22개정)',adv:'매쓰 디렉터 서술형+올림포스 고난도'}, roadmap:['50일 수학→매쓰 디렉터 공통1','서술형·학평 마무리+교과서','[매쓰디렉터] 공통수학2 완강','공통2 내신+올림포스 학평 기출'], synergy:'' },
+      { id:'math_mega_01', platform:'메가스터디', subject:'공통수학', name:'현우진', ver:'verified', purposes:['개념기본','내신+수능','기초보완'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'원리구조',pacing:'꼼꼼상세',vibe:'차분체계',volume:'중',beginner:'중'}, tags:['NOBAE중등연계','시발점STEP_UP워크북'], caution:'중등 결손 시 NOBAE 생략하고 시발점 직행하면 버거울 수 있음', summary:'NOBAE(21강)로 중등 연계 후 시발점(43강)+워크북으로 원리·내신·수능 일관 완성.', winter:{base:'현우진의 NOBAE - 공통수학1',std:'현우진의 시발점 - 공통수학1',adv:'시발점 공통1·2 STEP UP→대수'}, roadmap:['NOBAE→시발점 공통1+워크북','STEP UP+학교 교과서·기출','시발점 공통수학2 완강','공통2 내신 마무리→시발점 대수'], synergy:'' },
+      { id:'math_mega_09', platform:'메가스터디', subject:'공통수학', name:'김희창', ver:'verified', purposes:['개념기본','내신+수능'], tbMode:'none', textbooks:['개념원리'], levels:['std','adv'], schools:['gen','hakgun'], style:{approach:'내신압축',pacing:'컴팩트',vibe:'차분체계',volume:'하',beginner:'중'}, tags:['개념원리컴팩트S_CORE','학원병행최적'], caution:'아주 느린 기초 반복 필요한 극노베이스엔 호흡 빠를 수 있음', summary:'70~100강 장기 개념원리 부담을 덜어주는 컴팩트 [공통수학1·2] 개념원리 S-CORE.', winter:{base:'기초 입문 강좌 미확인',std:'[공통수학1] 개념원리 S-CORE',adv:'개념원리 S-CORE 단기 점검+심화서'}, roadmap:['개념원리 S-CORE 공통1 컴팩트 완강','후속 문풀+학교 교과서·기출','개념원리 S-CORE 공통2 완강','공통2 내신 정리+대수 선행'], synergy:'' },
+      { id:'math_ds_02', platform:'대성마이맥', subject:'공통수학', name:'정상모', ver:'verified', purposes:['개념기본','내신+수능'], tbMode:'none', textbooks:[], levels:['std','adv'], schools:['gen','hakgun'], style:{approach:'원리구조',pacing:'보통',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['첫수학원큐','NEW_All_IN_ONE'], caution:'극노베이스는 맛보기 점검 필요. 학교별 교과서 지엽은 별도 자습', summary:'대성 고1 선호도 높은 [22개정] 첫수학 공통1&2 + NEW All IN ONE 실전개념 연결.', winter:{base:'세젤쉬 선행 후 첫수학 진입',std:'[22개정] 첫수학 공통수학1',adv:'NEW All IN ONE / 첫수학 실전집중'}, roadmap:['[22개정] 첫수학 공통수학1 완강','실전개념+NEW All IN ONE·기출','[22개정] 첫수학 공통수학2 완강','공통2 내신→고2 대수 연계'], synergy:'' },
+      // 공통영어 4
+      { id:'eng_ebsi_01', platform:'EBSi', subject:'공통영어', name:'김예령', ver:'verified', purposes:['개념기본','기초보완'], tbMode:'none', textbooks:[], levels:['base','std'], schools:['gen'], style:{approach:'친절기초',pacing:'보통',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['고등예비과정공통영어','올림포스독해기본1'], caution:'10종 교과서 본문 암기·서술형 영작 심화는 별도 보완 필요', summary:'22개정 [고등예비과정] 공통영어와 [올림포스] 영어독해 기본1 무료 입문 대표 강사.', winter:{base:'[고등예비과정] 공통영어 (22개정)',std:'고등예비과정→올림포스 독해 기본1',adv:'올림포스 부교재 예습+심화'}, roadmap:['고등예비과정 공통영어 완강','올림포스 독해 기본1+교과서 진도','올림포스 복습·후속 독해','후속 올림포스·학평 연계'], synergy:'' },
+      { id:'eng_mega_01', platform:'메가스터디', subject:'공통영어', name:'김엄지', ver:'verified', purposes:['개념기본','내신집중','내신+수능','기초보완'], tbMode:'all', textbooks:['NE능률(민)','NE능률(오)','YBM(김)','YBM(박)','천재(강)','천재(조)','미래엔','비상','동아','지학사'], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'원리구조',pacing:'보통',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['10종전출판사커버','ZERO중등문법7강','학평변형'], caution:'예능형 입담보다 차분한 구조화 톤. 교재 [강의편] 외 문제편 확인 필요', summary:'공통영어1 10종 전 출판사 커버 + ZERO 중등문법 7강 + 22개정 교과서 통합 + 학평변형.', winter:{base:'ZERO(중등 총정리) 문법/구문',std:'엄지척 기본편→교과서 통합',adv:'☆22개정 교과서 통합☆ (심화적용)'}, roadmap:['ZERO/엄지척→교과서 통합 예습','배정 출판사 감각 교과서+3·6학평변형','교과서 통합 심화·약점 보완','공통영어2 감각 교과서+9·10학평변형'], synergy:'' },
+      { id:'eng_et_03', platform:'이투스', subject:'공통영어', name:'우민경', ver:'verified', purposes:['내신집중','개념기본','기초보완'], tbMode:'partial', textbooks:['NE능률(민)','NE능률(오)','비상','YBM(김)','YBM(박)'], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'내신압축',pacing:'컴팩트',vibe:'차분체계',volume:'하',beginner:'상'}, tags:['우픽60분4강초압축','패완독구문입문','5종출판사'], caution:'4강 압축은 학원 병행·직전 복습 최적이나 초저속 반복 원하면 예습 필수', summary:'60분 4강 초압축 우픽! + 좌구문-우해석 패.완.독 입문 + 5종 주요 출판사 커버.', winter:{base:'패.완.독 구문독해+1시간 관계사 무료',std:'패.완.독→배정 출판사 우픽! 예습',adv:'시험 직전대비 특강 우픽!'}, roadmap:['패.완.독 구문독해+관계사 특강','22개정 교과서 우픽!→직전특강','구문 패턴 복습+부교재 적용','[공통영어2] 22개정 교과서 우픽!'], synergy:'' },
+      { id:'eng_ds_01', platform:'대성마이맥', subject:'공통영어', name:'장현명', ver:'verified', purposes:['내신집중','개념기본'], tbMode:'partial', textbooks:['NE능률(민)','NE능률(오)','YBM(김)','YBM(박)'], levels:['std','adv'], schools:['gen','hakgun'], style:{approach:'원리구조',pacing:'보통',vibe:'열정동기부여',volume:'중',beginner:'상'}, tags:['암기탈피구조이해','OUR_JOURNEY'], caution:'능률(민·오)·YBM(김·박) 외 출판사 개설 여부 사전 확인 필요', summary:'대성마이맥 고1·2 내신 대표. 암기 탈피·구조 이해 중심 OUR JOURNEY 커리큘럼.', winter:{base:'확인 필요',std:'OUR JOURNEY 입문 구문',adv:'능률(민,오)/YBM(김,박) 공통영어'}, roadmap:['OUR JOURNEY 구조 이해 예습','배정 출판사 공통영어1 내신 집중','1학기 약점 보완·독해 구조화','공통영어2 내신·고2 연계'], synergy:'' },
+      // 통합사회 4
+      { id:'soc_ebsi_01', platform:'EBSi', subject:'통합사회', name:'이다은', ver:'verified', purposes:['개념기본','내신+수능','기초보완'], tbMode:'none', textbooks:[], levels:['base','std'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'보통',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['3일공부법특강','한발빠른1회독'], caution:'학교별 교과서 지엽·서술형 단독 해결 한계. 최신판 교재 확인 필수', summary:'3일 공부법 특강부터 한 발 빠른 1회독 통합사회(44강+)로 평가원 예시문항까지 연결.', winter:{base:'[3일 공부법]→한 발 빠른 1회독 통합사회',std:'한 발 빠른 1회독 통합사회',adv:'개념완성 문항편 1188제 병행'}, roadmap:['3일 공부법→한 발 빠른 1회독','개념완성 통사1+학교 교과서 병행','한 발 빠른 1회독 통사2 예습','개념완성 문항편 1188제+학평'], synergy:'' },
+      { id:'soc_mega_02', platform:'메가스터디', subject:'통합사회', name:'김종익', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'partial', textbooks:['비상','지학사'], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'컴팩트',vibe:'재미몰입',volume:'하',beginner:'상'}, tags:['22강컴팩트완강','비상지학사교과서','벼락치기특강'], caution:'비상·지학사 외 출판사는 공통 잘 통하는 개념완성 수강 필요', summary:'22강(41분) 컴팩트 개념완성+복습 포인트북+비상·지학사 교과서 및 벼락치기 특강 완비.', winter:{base:'[통합사회1] 잘 통하는 개념완성',std:'[통합사회1] 잘 통하는 개념완성',adv:'잘 통하는 비상/지학사 교과서'}, roadmap:['잘 통하는 개념완성 22강 완강','비상/지학사 교과서+1학기 벼락치기','통사2 개념+복습 포인트북 회독','2학기 벼락치기+2028 수능 연계'], synergy:'' },
+      { id:'soc_ds_01', platform:'대성마이맥', subject:'통합사회', name:'임정환', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'원리구조',pacing:'보통',vibe:'재미몰입',volume:'상',beginner:'상'}, tags:['대성통사1위','SUPREME개념문풀올인원'], caution:'출판사별 페이지 직독직해 강좌 미확인. 시험 직전 교과서 정독 병행 필수', summary:'[내신] 2027 SUPREME(개념+문풀)부터 LIM IT, 학평 LAB, LIM-mind 모의고사까지 완비.', winter:{base:'[내신] 2027 SUPREME 통합사회Ⅰ&Ⅱ',std:'[내신] 2027 SUPREME 통합사회Ⅰ&Ⅱ',adv:'LIM IT 개념완성+학평 분석 LAB'}, roadmap:['2027 SUPREME 통사1 완강','SUPREME 문풀+학평 분석 LAB','2027 SUPREME 통사2 완강','LIM IT+LIM-mind 모의고사'], synergy:'' },
+      { id:'soc_et_05', platform:'이투스', subject:'통합사회', name:'허꽃별', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'원리구조',pacing:'꼼꼼상세',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['개념의별','복습의별스토리회독'], caution:'단기 벼락치기 요점만 원하는 스타일엔 복습 강좌 병행이 길 수 있음', summary:'[개념의 별]로 꼼꼼 개념~심화·기출 다루고, [복습의 별] 스토리텔링 회독으로 장기기억 정착.', winter:{base:'[통사1] 개념의 별+복습의 별',std:'[통사1] 개념의 별',adv:'개념의 별 심화·기출+통사2 선행'}, roadmap:['[통사1] 개념의 별 개념·기출','[통사1] 복습의 별 스토리 회독','[통사2] 개념의 별 선행','통사2 기출+고2 윤리 연계'], synergy:'' },
+      // 통합과학 4
+      { id:'sci_ebsi_01', platform:'EBSi', subject:'통합과학', name:'김청해', ver:'verified', purposes:['개념기본','내신+수능','기초보완'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'보통',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['고등예비과정보유','시그널수능개념'], caution:'5종 교과서 지엽·서술형 특화 미확인. 학교 프린트·기출 병행 필수', summary:'[고등예비과정]→[개념완성] 통과1→[수능개념] 시그널 통합과학1·2까지 가장 촘촘한 무료 단계.', winter:{base:'[고등예비과정] 통합과학',std:'[개념완성] 통합과학1 (22개정)',adv:'[수능개념] 시그널 통합과학1'}, roadmap:['예비과정→개념완성 통합과학1','개념완성 복습+시그널1 문항','시그널 통합과학2 수강','통과2 내신+고2 화학 연계'], synergy:'' },
+      { id:'sci_mega_01', platform:'메가스터디', subject:'통합과학', name:'장풍', ver:'verified', purposes:['개념기본','내신집중','내신+수능','기초보완'], tbMode:'partial', textbooks:['비상','완자'], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'보통',vibe:'재미몰입',volume:'상',beginner:'상'}, tags:['노래암기CG판서','비상교과서·완자·백신'], caution:'하이텐션·개그 호불호 명확. 차분한 물화 심화 선호 최상위권엔 산만할 수 있음', summary:'중등 연계 친숙함+하이텐션 CG·노래 암기. 백신·서술형(써!)·완자·비상교과서·직전통과 풀라인업.', winter:{base:'☆시작이 반이다 / BUILD UP 이해편',std:'[통합과학] 개념 통과 / 완자·비상',adv:'[통합과학1] 심화 통과'}, roadmap:['BUILD UP→개념 통과 선행','완자/비상 통과+문제N제+직전 통과','통과2 개념 통과+심화 통과','통과2 완자/비상·N제·직전 통과'], synergy:'' },
+      { id:'sci_ds_01', platform:'대성마이맥', subject:'통합과학', name:'정성태', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:['완자'], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'원리구조',pacing:'보통',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['시각자료개념구체화','VISUAL_SCIENCE','완자병행'], caution:'5종 교과서별 특화 강의 미확인. 총 강수 상세 페이지 확인 권장', summary:'VISUAL SCIENCE 개념완성+답이 보이는 완자 통합과학1,2로 시각자료·고난도 문풀 호평.', winter:{base:'[22개정] 답이 보이는 완자 통과1,2',std:'[22개정] VISUAL SCIENCE 개념완성',adv:'VISUAL SCIENCE 개념완성&문제풀이'}, roadmap:['VISUAL SCIENCE 통과1 개념 구조','답이 보이는 완자+고난도 문풀','VISUAL SCIENCE 통과2 집중','답이 보이는 완자2+고난도 완성'], synergy:'' },
+      { id:'sci_et_02', platform:'이투스', subject:'통합과학', name:'양서현', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'원리구조',pacing:'꼼꼼상세',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['통합과학복수전공','MATRIX구조화','자료형사고확장'], caution:'학교별 지엽 서술형은 교과서·프린트 보완 필수', summary:'통합과학 복수전공. 큰 틀→세부 구조화(MATRIX) + 오답 사고과정·자료형(80%) 확장(MISSION POSSIBLE).', winter:{base:'[내신대비] MATRIX 개념완성 통과1',std:'[내신대비] MATRIX 개념완성 통과1',adv:'[22개정] MISSION POSSIBLE 통과1'}, roadmap:['MATRIX 통과1 구조적 1회독','MISSION POSSIBLE 통과1 자료·오답','MATRIX 통과2 파트 학습','MISSION POSSIBLE 통과2+고2 화학'], synergy:'' },
+      // 한국사 4
+      { id:'his_ebsi_01', platform:'EBSi', subject:'한국사', name:'김준우', ver:'verified', purposes:['개념기본','내신집중','내신+수능','기초보완'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'친절기초',pacing:'보통',vibe:'차분체계',volume:'중',beginner:'상'}, tags:['공공무료최강','예비과정~2주특강'], caution:'자사고 고난도 사료 전용은 아님. 입학 후 학교 교과서 본문 대조 병행 필수', summary:'EBSi 고1 한국사 2~4위권 대표. 개념완성(22개정) 및 문항편으로 내신·수능 실전 연결.', winter:{base:'[고등예비과정] 한국사',std:'[개념완성] 한국사 (2022 개정)',adv:'[개념완성] 한국사+문항편'}, roadmap:['예비과정→개념완성 한국사1','개념완성 문항편·1학기 특강','개념완성 한국사2 예습','1등급 2주 특강(2학기)'], synergy:'' },
+      { id:'his_mega_01', platform:'메가스터디', subject:'한국사', name:'이다지', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'원리구조',pacing:'꼼꼼상세',vibe:'재미몰입',volume:'상',beginner:'상'}, tags:['유기적스토리텔링','52강꼼꼼내신완성','통합사회겸임'], caution:'52강 대볼륨으로 학기 중 완강 부담 주의. 학교 교과서 본문 대조 병행 필수', summary:'메가스터디 한국사 대표. 52강 확실한 한국사 내신완성과 부록으로 인과관계 완성.', winter:{base:'이다지도 확실한 한국사 내신완성(한국사1)',std:'이다지도 확실한 한국사 내신완성',adv:'확실한 내신완성 1·2 전범위'}, roadmap:['확실한 한국사 내신완성 한국사1','본책·부록 복습+교과서 대조','확실한 한국사 내신완성 한국사2','한국사2 마무리+통합사회 연계'], synergy:'his_soc' },
+      { id:'his_ds_01', platform:'대성마이맥', subject:'한국사', name:'권용기', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun'], style:{approach:'내신압축',pacing:'컴팩트',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['독창적약자암기법','내신포식컴팩트'], caution:'정통 학술 서술 선호 학생에겐 가볍게 느껴질 수 있음. 교과서 서술형 보충 필수', summary:'대성마이맥 한국사 대표. [22개정] 용기백배 내신포식으로 개념·문풀 압축 정리.', winter:{base:'[22개정] 용기백배 내신포식(한국사1)',std:'[2027] 용기백배 내신포식 한국사',adv:'용기백배 내신포식+한능검/수능 연계'}, roadmap:['내신포식 한국사1+약자 암기 체화','내신포식 문풀+교과서 대조','내신포식 한국사2 선행 완강','2학기 마무리+수능 감각 유지'], synergy:'' },
+      { id:'his_et_01', platform:'이투스', subject:'한국사', name:'김준창', ver:'verified', purposes:['개념기본','내신집중','내신+수능'], tbMode:'none', textbooks:[], levels:['base','std','adv'], schools:['gen','hakgun','jasago'], style:{approach:'내신압축',pacing:'보통',vibe:'재미몰입',volume:'중',beginner:'상'}, tags:['판서완비교재필기제로','대단원별모듈수강','통합사회겸임'], caution:'구 2015 개정(씬스틸러) 혼재 주의 — 반드시 [22개정] New 원탑 강좌 선택', summary:'판서 완비 교재로 필기 부담 제거, 전 교과서 빈출 자료 통합 + 대단원별 우리 학교 문제풀이 모듈.', winter:{base:'New 원탑 내신 한국사 개념완성(한국사1)',std:'New 원탑 내신 한국사 개념완성(1,2)',adv:'원탑 개념완성+대단원 최종점검·문풀'}, roadmap:['New 원탑 한국사1 개념·자료 선행','대단원별 우리학교 문풀+초압축 점검','원탑 한국사2 근현대사 완강','[22개정 한국사2] 우리학교 문풀'], synergy:'his_soc' }
+    ];
+
+    // 기존 study-jindan.html 기본 샘플 (localStorage가 완전히 비어있을 때만 사용)
+    const DEFAULT_STUDENTS = [
+      {
+        id: 'stu-1', name: '김민준', grade: '예비고1', school: '다올고등학교',
+        goal: '공통수학1·통합과학 내신 1등급 도약 및 국어 비문학 구조화', date: '2026-12-16', counselor: '정영주 원장',
+        uiType: '탐구형', ebsi_thought: 4, ebsi_motive: 2, ebsi_action: 3,
+        answers: { r1:2, r2:3, r3:2, r4:2, r5:2, s6:3, s7:4, s8:2, s9:2, s10:4, s11:2, s12:2, s13:2, s14:2, s15:3 },
+        actionPlans: [], comment: ''
+      },
+      {
+        id: 'stu-2', name: '이서연', grade: '예비고1', school: '안성여자고등학교',
+        goal: '시험 불안 극복 및 고1 내신 안정 안착', date: '2026-12-16', counselor: '정영주 원장',
+        uiType: '규범형', ebsi_thought: 2, ebsi_motive: 4, ebsi_action: 2,
+        answers: { r1:2, r2:5, r3:4, r4:4, r5:2, s6:4, s7:4, s8:3, s9:3, s10:3, s11:4, s12:2, s13:3, s14:2, s15:2 },
+        actionPlans: [], comment: ''
+      },
+      {
+        id: 'stu-3', name: '박지훈', grade: '예비고1', school: '안성고등학교',
+        goal: '고등 진학 전 인강 완강 습관 및 학원 병행 내신 관리', date: '2026-12-16', counselor: '정영주 원장',
+        uiType: '행동형', ebsi_thought: 3, ebsi_motive: 4, ebsi_action: 1,
+        answers: { r1:3, r2:2, r3:3, r4:2, r5:3, s6:1, s7:1, s8:3, s9:2, s10:2, s11:2, s12:3, s13:2, s14:2, s15:3 },
+        actionPlans: [], comment: ''
+      }
+    ];
+
+    const STYLE_QS = [
+      { id:'ebsi_thought', label:'성향 2 (사고유형)', text:'새 단원 공부 시 선호 방식은?', left:'1: 분석(나무·세부)', right:'5: 총체(숲·흐름)' },
+      { id:'ebsi_motive', label:'성향 3 (학습성격)', text:'공부를 지속하게 만드는 원동력은?', left:'1: 자기지향(흥미)', right:'5: 사회지향(인정)' },
+      { id:'ebsi_action', label:'성향 4 (행동조절)', text:'계획 실행 시 나의 스타일은?', left:'1: 감성적(기분)', right:'5: 이성적(원칙)' }
+    ];
+    const P1_QS = [
+      { key:'r1', num:1, domain:'동기 부족', text:'공부를 왜 해야 하는지 뚜렷한 목표나 이유를 모르겠다.' },
+      { key:'r2', num:2, domain:'시험 불안/완벽주의', text:'시험 볼 때 아는 문제도 틀릴까 봐 심하게 불안하거나 긴장한다.' },
+      { key:'r3', num:3, domain:'무기력/회피', text:'계획을 세워도 다 못 지킬 것 같아 시작조차 하기 싫을 때가 많다.' },
+      { key:'r4', num:4, domain:'낮은 효능감', text:'모르는 게 나오면 내 능력이 부족해서라고 자책하며 우울해진다.' },
+      { key:'r5', num:5, domain:'외적 통제 거부', text:'부모님이나 선생님의 간섭이 심하게 느껴져 반항심이 생긴다.' }
+    ];
+    const P2_QS = [
+      { key:'s6', num:6, domain:'시간관리', text:'책상에 앉기 전에 오늘 과목·시간 계획을 구체적으로 세운다.' },
+      { key:'s7', num:7, domain:'환경통제', text:'공부할 때 스마트폰·게임 등 방해 요소를 스스로 차단한다.' },
+      { key:'s8', num:8, domain:'메타인지(구분)', text:'인강/해설로 이해한 것과 내가 직접 풀 수 있는 것을 구분한다.' },
+      { key:'s9', num:9, domain:'메타인지(오답)', text:'틀린 문제는 정답만 보지 않고 왜 틀렸는지 원인을 분석한다.' },
+      { key:'s10', num:10, domain:'집중력', text:'공부를 시작하면 최소 40~50분은 딴짓 없이 집중을 유지한다.' },
+      { key:'s11', num:11, domain:'조직화(필기)', text:'수업·인강 시 핵심 내용과 부연 설명을 구분해 필기한다.' },
+      { key:'s12', num:12, domain:'총체적사고', text:'새 단원 진입 시 세부 내용보다 목차와 전체 흐름부터 파악한다.' },
+      { key:'s13', num:13, domain:'기억전략', text:'암기 내용이 많을 때 나만의 표·마인드맵으로 묶어 정리한다.' },
+      { key:'s14', num:14, domain:'과제집착력', text:'모르는 문제가 생기면 해설지 없이 최소 10분 이상 고민한다.' },
+      { key:'s15', num:15, domain:'자원활용', text:'끝까지 모르는 내용은 선생님·친구 등을 활용해 반드시 알아낸다.' }
+    ];
+
+    // =========================================================================
+    // 2. 앱 상태 & 강사 DB 로더
+    // =========================================================================
+    let TEACHERS_DB = [];
+    let dbSourceMode = 'fallback'; // 'external' | 'custom_json' | 'fallback'
+
+    let state = {
+      students: [],
+      selectedStudentId: null,
+      activeMainTab: 'consult',
+      activeSubject: '공통수학',
+      printStyle: 'editorial',
+      darkMode: false,
+      surveyDraft: { uiType:'', ebsi_thought:null, ebsi_motive:null, ebsi_action:null, answers:{} }
+    };
+
+    function initTeacherDB() {
+      const extArrays = [window.GO1_DB_KOR, window.GO1_DB_MATH, window.GO1_DB_ENG, window.GO1_DB_SOC, window.GO1_DB_SCI, window.GO1_DB_HIS];
+      const loadedExt = extArrays.filter(a => Array.isArray(a) && a.length > 0).flat();
+
+      if (loadedExt.length >= 30) {
+        TEACHERS_DB = loadedExt;
+        dbSourceMode = 'external';
+      } else {
+        try {
+          const customRaw = localStorage.getItem(CUSTOM_TEACHER_KEY);
+          if (customRaw) {
+            const parsed = JSON.parse(customRaw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              TEACHERS_DB = parsed;
+              dbSourceMode = 'custom_json';
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (TEACHERS_DB.length === 0) {
+        TEACHERS_DB = JSON.parse(JSON.stringify(FALLBACK_TEACHERS));
+        dbSourceMode = 'fallback';
+      }
+
+      updateDbStatusUI();
+    }
+
+    function updateDbStatusUI() {
+      const pill = document.getElementById('db-status-pill');
+      const banner = document.getElementById('fallback-db-banner');
+      const syncText = document.getElementById('sync-teacher-status');
+
+      if (dbSourceMode === 'external') {
+        pill.textContent = `외부 data/*.js 6과목 ${TEACHERS_DB.length}건 연동 ✓`;
+        pill.className = 'text-[11px] font-semibold text-emerald-400';
+        banner.classList.add('hidden');
+        syncText.innerHTML = `<strong>외부 파일 연동 완료:</strong> <code>desktop/go1hub/data/teachers_*.js</code>에서 총 <strong>${TEACHERS_DB.length}건</strong>의 강사 프로필이 정상 로드되었습니다.`;
+      } else if (dbSourceMode === 'custom_json') {
+        pill.textContent = `커스텀 JSON ${TEACHERS_DB.length}건 로드됨 ✓`;
+        pill.className = 'text-[11px] font-semibold text-cyan-300';
+        banner.classList.add('hidden');
+        syncText.innerHTML = `<strong>업로드 JSON 적용 중:</strong> 브라우저에 저장된 <strong>${TEACHERS_DB.length}건</strong>의 통합 강사 DB로 매칭 엔진이 작동 중입니다.`;
+      } else {
+        pill.textContent = `내장 샘플 ${TEACHERS_DB.length}건 (data/*.js 대기)`;
+        pill.className = 'text-[11px] font-semibold text-amber-300';
+        banner.classList.remove('hidden');
+        syncText.innerHTML = `현재 <code>go1hub/data/teachers_*.js</code> 파일이 감지되지 않아 <strong>내장 대표 샘플 ${TEACHERS_DB.length}건</strong>으로 동작 중입니다. Step 02에서 내려받은 <code>teachers_g1_all.json</code>을 아래 버튼으로 올리면 즉시 160건 전체가 적용됩니다.`;
+      }
+    }
+
+    function createDefaultGo1Profile() {
+      const subjects = {};
+      SUBJECTS.forEach(s => {
+        subjects[s] = {
+          mode: (s === '공통수학' || s === '공통영어') ? 'sub' : 'main',
+          level: 'std',
+          hours: (s === '공통수학' || s === '공통영어') ? 'low' : 'mid',
+          publisher: '',
+          pinnedTeacherId: ''
+        };
+      });
+      return {
+        passes: ['ALL'],
+        schoolType: 'gen',
+        tbStatus: 'before',
+        avoidLong: false,
+        avoidFun: false,
+        avoidFast: false,
+        subjects,
+        counselorMemo: ''
+      };
+    }
+
+    function ensureStudentProfile(stu) {
+      if (!stu.go1Profile) {
+        stu.go1Profile = createDefaultGo1Profile();
+      } else {
+        if (!stu.go1Profile.subjects) stu.go1Profile.subjects = createDefaultGo1Profile().subjects;
+        SUBJECTS.forEach(s => {
+          if (!stu.go1Profile.subjects[s]) {
+            stu.go1Profile.subjects[s] = { mode:'main', level:'std', hours:'mid', publisher:'', pinnedTeacherId:'' };
+          }
+        });
+      }
+      return stu.go1Profile;
+    }
+
+    function loadStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.students = parsed;
+            state.students.forEach(ensureStudentProfile);
+            state.selectedStudentId = state.students[0].id;
+            return;
+          }
+        }
+      } catch (_) {}
+      state.students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      state.students.forEach(ensureStudentProfile);
+      state.selectedStudentId = state.students[0].id;
+      saveStudents();
+    }
+
+    function saveStudents() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.students)); } catch (_) {}
+    }
+
+    function getCurrentStudent() {
+      const s = state.students.find(x => x.id === state.selectedStudentId) || state.students[0];
+      if (s) ensureStudentProfile(s);
+      return s;
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const color = type === 'warn' ? 'bg-amber-600 border-amber-400' : (type === 'error' ? 'bg-rose-700 border-rose-500' : 'bg-slate-900 border-slate-700');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-white shadow-xl text-xs font-bold flex items-center gap-2 ${color}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'warn' ? 'fa-triangle-exclamation' : 'fa-circle-check text-emerald-400'}"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function copyToClipboard(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (_) { showToast('복사 실패', 'error'); }
+      ta.remove();
+    }
+
+    // =========================================================================
+    // 3. 19문항 학습역량 분석 & 코어 인강 매칭 엔진
+    // =========================================================================
+    function analyzeCompetency(stu) {
+      const a = stu.answers || {};
+      const rVals = [a.r1||1, a.r2||1, a.r3||1, a.r4||1, a.r5||1];
+      const riskTotal = rVals.reduce((x,y) => x+y, 0);
+      const highRiskCnt = rVals.filter(v => v >= 4).length;
+      const isRebel = (a.r5 || 1) >= 4;
+
+      const sVals = [a.s6||3, a.s7||3, a.s8||3, a.s9||3, a.s10||3, a.s11||3, a.s12||3, a.s13||3, a.s14||3, a.s15||3];
+      const skill100 = Math.round((sVals.reduce((x,y) => x+y, 0) / 50) * 100);
+      const focusAvg = Number((((a.s6||3) + (a.s7||3) + (a.s10||3)) / 3).toFixed(2));
+      const orgAvg = Number((((a.s6||3) + (a.s8||3) + (a.s11||3) + (a.s12||3)) / 4).toFixed(2));
+
+      let zone = { type: 'GREEN', label: 'Green Zone (자기주도형)', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      if (highRiskCnt >= 2 || riskTotal >= 18) {
+        zone = { type: 'RED', label: 'Red Zone (심리 리스크)', badge: 'bg-rose-100 text-rose-800 border-rose-200' };
+      } else if (focusAvg <= 2.5) {
+        zone = { type: 'YELLOW_B', label: 'Yellow B (전략부재·행동통제)', badge: 'bg-amber-100 text-amber-900 border-amber-200' };
+      } else if (orgAvg <= 2.75 || skill100 <= 60) {
+        zone = { type: 'YELLOW_A', label: 'Yellow A (고군분투형)', badge: 'bg-amber-100 text-amber-900 border-amber-200' };
+      }
+
+      return {
+        zone, riskTotal, highRiskCnt, isRebel, skill100, focusAvg, orgAvg,
+        uiType: stu.uiType || '탐구형',
+        thought: stu.ebsi_thought || 3
+      };
+    }
+
+    function scoreTeacherForStudent(t, stu, comp, subj) {
+      const prof = stu.go1Profile;
+      const sc = prof.subjects[subj];
+      const notes = [];
+      let eligible = true;
+
+      const allowAll = prof.passes.includes('ALL');
+      if (!allowAll && t.platform !== 'EBSi' && !prof.passes.includes(t.platform)) return null;
+      if (!allowAll && prof.passes.length === 1 && prof.passes[0] === 'EBSi' && t.platform !== 'EBSi') return null;
+
+      if (t.ver === 'pending') { eligible = false; notes.push('22개정 확인 필요(자동추천 제외)'); }
+
+      // 축 1: 수준·선행·고교 (30)
+      let s1 = 0;
+      if (t.levels.includes(sc.level)) s1 += 20;
+      else if (sc.level === 'base' && !t.levels.includes('base')) { s1 -= 25; notes.push('노베→상위권(-25)'); }
+      else if (sc.level === 'adv' && t.levels.length === 1 && t.levels[0] === 'base') { s1 -= 15; notes.push('심화→기초전용(-15)'); }
+      else s1 += 6;
+      s1 += t.schools.includes(prof.schoolType) ? 10 : 4;
+      s1 = Math.max(-25, Math.min(30, s1));
+
+      // 축 2: 19문항 학습역량 (25)
+      let s2 = 8;
+      if (comp.uiType === '규범형' && (t.style.vibe === '차분체계' || t.style.pacing === '꼼꼼상세')) s2 += 7;
+      else if (comp.uiType === '탐구형' && t.style.approach === '원리구조') s2 += 8;
+      else if (comp.uiType === '행동형' && (t.style.pacing === '컴팩트' || t.style.vibe === '재미몰입')) s2 += 8;
+      else if (comp.uiType === '이상형' && (t.style.approach === '친절기초' || t.style.vibe === '열정동기부여' || t.style.vibe === '재미몰입')) s2 += 8;
+      else s2 += 3;
+
+      if (comp.thought >= 4 && t.style.approach === '원리구조') s2 += 4;
+      if (comp.thought <= 2 && t.style.pacing === '꼼꼼상세') s2 += 4;
+
+      if (comp.zone.type === 'RED') {
+        if (t.style.beginner === '상') s2 += 6;
+        if (t.style.beginner === '하') { s2 -= 12; notes.push('Red×입문난도 하(-12)'); }
+      } else if (comp.zone.type === 'YELLOW_A') {
+        if (t.style.approach === '원리구조' || t.style.pacing === '꼼꼼상세') s2 += 5;
+      } else if (comp.zone.type === 'YELLOW_B') {
+        if (t.style.vibe === '재미몰입' || t.style.beginner === '상') s2 += 5;
+      } else if (comp.zone.type === 'GREEN') {
+        if (t.purposes.includes('내신+수능') || t.style.approach === '원리구조') s2 += 5;
+      }
+      if (comp.isRebel && t.style.vibe === '열정동기부여' && t.style.approach === '내신압축') s2 -= 3;
+      s2 = Math.max(-10, Math.min(25, s2));
+
+      // 축 3: 수강형태·볼륨·소화력 (25)
+      let s3 = 12;
+      if (sc.mode === 'main') {
+        if (t.purposes.includes('개념기본')) s3 += 8;
+        else { s3 -= 8; notes.push('메인×개념기본 부재(-8)'); }
+        if (t.style.volume === '중') s3 += 5;
+        else if (t.style.volume === '상' && sc.hours === 'high' && comp.focusAvg >= 3.5) s3 += 5;
+        else if (t.style.volume === '하') s3 += 2;
+      } else if (sc.mode === 'sub') {
+        if (t.style.volume === '하') s3 += 13;
+        else if (t.style.volume === '중') s3 += 7;
+        else if (t.style.volume === '상') { s3 -= 15; notes.push('학원보조×대볼륨(-15)'); }
+        if (t.style.approach === '내신압축' || t.purposes.includes('내신집중')) s3 += 5;
+      }
+      if ((sc.hours === 'low' || comp.focusAvg <= 2.0) && t.style.volume === '상') { s3 -= 10; notes.push('시간/집중부족×대볼륨(-10)'); }
+      if (prof.avoidLong && t.style.volume === '상') { s3 -= 15; notes.push('기피:대볼륨(-15)'); }
+      if (prof.avoidFun && t.style.vibe === '재미몰입') { s3 -= 15; notes.push('기피:예능톤(-15)'); }
+      if (prof.avoidFast && t.style.pacing === '컴팩트') { s3 -= 12; notes.push('기피:압축호흡(-12)'); }
+      s3 = Math.max(-25, Math.min(25, s3));
+
+      // 축 4: 교과서·검증 신뢰도 (20)
+      let s4 = 0;
+      if (prof.tbStatus === 'before') {
+        s4 += (t.purposes.includes('개념기본') || t.purposes.includes('기초보완')) ? 13 : 8;
+        if (t.tbMode === 'all') s4 += 2;
+      } else {
+        if (t.tbMode === 'all' || (sc.publisher && t.textbooks.includes(sc.publisher))) {
+          s4 += 15;
+          notes.push(`출판사 일치(${sc.publisher || '전종'})`);
+        } else if (t.tbMode === 'none') s4 += 8;
+        else { s4 += 2; notes.push('출판사 미일치'); }
+      }
+      if (t.ver === 'verified') s4 += 5;
+      else if (t.ver === 'partial') { s4 += 1; notes.push('일부미공개(OT확인)'); }
+      else s4 -= 20;
+      s4 = Math.max(-20, Math.min(20, s4));
+
+      const total = Math.max(0, Math.min(100, s1 + s2 + s3 + s4));
+      const lvlTxt = sc.level === 'base' ? '기초·노베이스' : (sc.level === 'std' ? '공통1 표준' : '심화·1등급');
+      const reasons = [];
+      if (t.levels.includes(sc.level)) reasons.push(`${lvlTxt} 단계 적합`);
+      reasons.push(`${comp.uiType}·${comp.zone.label.split('(')[0].trim()} 맞춤 [${t.style.approach}/${t.style.vibe}]`);
+      if (sc.mode === 'sub' && t.style.volume !== '상') reasons.push(`학원 병행 부담 줄인 [${t.style.volume}] 볼륨`);
+      if (prof.tbStatus === 'after' && (t.tbMode === 'all' || (sc.publisher && t.textbooks.includes(sc.publisher)))) reasons.push(`배정 교과서(${sc.publisher || '전종'}) 대응`);
+      if (t.synergy === 'his_soc') reasons.push('한국사+통합사회 겸임 시너지');
+
+      return { teacher: t, eligible, total, breakdown: { s1, s2, s3, s4 }, notes, reasons };
+    }
+
+    function runSubjectMatching(stu, comp, subj) {
+      const sc = stu.go1Profile.subjects[subj];
+      if (sc.mode === 'none') return { skipped: true, ranked: [], top1: null, top2: null, ebsiAlt: null, pinned: null };
+
+      const pool = TEACHERS_DB.filter(t => t.subject === subj);
+      const ranked = pool.map(t => scoreTeacherForStudent(t, stu, comp, subj)).filter(Boolean);
+      ranked.sort((a, b) => (a.eligible !== b.eligible ? (a.eligible ? -1 : 1) : b.total - a.total));
+
+      const autoList = ranked.filter(x => x.eligible);
+      const top1 = autoList[0] || null;
+      const top2 = autoList.find((x, i) => i > 0 && top1 && (x.teacher.style.approach !== top1.teacher.style.approach || x.teacher.platform !== top1.teacher.platform)) || autoList[1] || null;
+
+      // EBSi 무료안 별도 산출
+      const ebsiPool = pool.filter(t => t.platform === 'EBSi' && t.ver !== 'pending');
+      const mockStu = { ...stu, go1Profile: { ...stu.go1Profile, passes: ['EBSi'] } };
+      const ebsiAlt = ebsiPool.map(t => scoreTeacherForStudent(t, mockStu, comp, subj)).filter(Boolean).sort((a,b) => b.total - a.total)[0] || null;
+
+      let pinned = null;
+      if (sc.pinnedTeacherId) {
+        const found = ranked.find(x => x.teacher.id === sc.pinnedTeacherId);
+        if (found) pinned = found;
+        else {
+          const rawT = TEACHERS_DB.find(t => t.id === sc.pinnedTeacherId);
+          if (rawT) pinned = { teacher: rawT, eligible: true, total: 85, breakdown:{s1:25,s2:20,s3:20,s4:20}, notes:['수동 확정'], reasons:['컨설턴트 수동 확정 강사'] };
+        }
+      }
+
+      return { skipped: false, ranked, top1, top2, ebsiAlt, pinned };
+    }
+
+    function getEffectiveChoice(matchRes) {
+      if (matchRes.skipped) return null;
+      return matchRes.pinned || matchRes.top1 || matchRes.ebsiAlt || null;
+    }
+
+    // =========================================================================
+    // 4. 메인 대시보드 렌더링
+    // =========================================================================
+    function platformBadgeClass(plat) {
+      if (plat === 'EBSi') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (plat === '메가스터디') return 'bg-blue-100 text-blue-800 border-blue-200';
+      if (plat === '대성마이맥') return 'bg-violet-100 text-violet-800 border-violet-200';
+      return 'bg-cyan-100 text-cyan-800 border-cyan-200';
+    }
+
+    function renderStudentBar() {
+      const stu = getCurrentStudent();
+      const comp = analyzeCompetency(stu);
+
+      const sel = document.getElementById('student-select');
+      sel.innerHTML = state.students.map(s => {
+        const c = analyzeCompetency(s);
+        return `<option value="${s.id}" ${s.id === stu.id ? 'selected' : ''}>[${s.grade}] ${s.name} (${s.school || '학교미입력'}) — ${c.uiType} · 전략 ${c.skill100}점</option>`;
+      }).join('');
+
+      document.getElementById('student-diag-pills').innerHTML = `
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${comp.zone.badge}">${comp.zone.label}</span>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">${comp.uiType} · ${comp.thought >= 4 ? '숲(전체)' : (comp.thought <= 2 ? '나무(세부)' : '균형')}</span>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">전략 ${comp.skill100}점</span>
+      `;
+    }
+
+    function renderConfigPanel() {
+      const stu = getCurrentStudent();
+      const p = stu.go1Profile;
+
+      document.querySelectorAll('.cfg-pass').forEach(chk => { chk.checked = p.passes.includes(chk.value); });
+      document.getElementById('cfg-school').value = p.schoolType;
+      document.getElementById('cfg-tb-status').value = p.tbStatus;
+      document.getElementById('cfg-avoid-long').checked = !!p.avoidLong;
+      document.getElementById('cfg-avoid-fun').checked = !!p.avoidFun;
+      document.getElementById('cfg-avoid-fast').checked = !!p.avoidFast;
+
+      const panel = document.getElementById('subject-matrix-panel');
+      panel.innerHTML = SUBJECTS.map(subj => {
+        const sc = p.subjects[subj];
+        const pubs = SUBJECT_PUBLISHERS[subj] || [];
+        return `
+          <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/80 space-y-1.5 text-[11px]">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-slate-900">${subj}</span>
+              <div class="inline-flex bg-white p-0.5 rounded-lg border border-slate-200 gap-0.5">
+                ${[['main','메인'],['sub','학원보조'],['none','미수강']].map(([k, lbl]) => `
+                  <button type="button" data-sm-subj="${subj}" data-sm-mode="${k}" class="sm-mode-btn px-2 py-0.5 rounded-md font-bold transition ${sc.mode === k ? 'pill-active' : 'text-slate-500 hover:bg-slate-100'}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+            ${sc.mode !== 'none' ? `
+              <div class="grid grid-cols-3 gap-1.5">
+                <select data-sm-subj="${subj}" data-sm-field="level" class="sm-field-sel px-1.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold">
+                  <option value="base" ${sc.level==='base'?'selected':''}>기초/노베</option>
+                  <option value="std" ${sc.level==='std'?'selected':''}>공통1표준</option>
+                  <option value="adv" ${sc.level==='adv'?'selected':''}>심화/1등급</option>
+                </select>
+                <select data-sm-subj="${subj}" data-sm-field="hours" class="sm-field-sel px-1.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold">
+                  <option value="high" ${sc.hours==='high'?'selected':''}>여유(5h+)</option>
+                  <option value="mid" ${sc.hours==='mid'?'selected':''}>보통(3~4h)</option>
+                  <option value="low" ${sc.hours==='low'?'selected':''}>부족(≤2h)</option>
+                </select>
+                <select data-sm-subj="${subj}" data-sm-field="publisher" class="sm-field-sel px-1.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold" ${p.tbStatus==='before'?'disabled':''}>
+                  <option value="">출판사(무관)</option>
+                  ${pubs.map(pb => `<option value="${pb}" ${sc.publisher===pb?'selected':''}>${pb}</option>`).join('')}
+                </select>
+              </div>
+            ` : '<div class="text-[10px] text-slate-400">오프라인 학원 · 자습 전담 과목으로 설정됨</div>'}
+          </div>
+        `;
+      }).join('');
+
+      panel.querySelectorAll('.sm-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = btn.getAttribute('data-sm-subj');
+          const m = btn.getAttribute('data-sm-mode');
+          stu.go1Profile.subjects[s].mode = m;
+          saveStudents();
+          renderConfigPanel();
+          renderDashboardResults();
+        });
+      });
+      panel.querySelectorAll('.sm-field-sel').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const s = sel.getAttribute('data-sm-subj');
+          const f = sel.getAttribute('data-sm-field');
+          stu.go1Profile.subjects[s][f] = sel.value;
+          saveStudents();
+          renderDashboardResults();
+        });
+      });
+    }
+
+    function buildRecommendationCardHtml(roleLabel, roleBadge, item, subj, levelKey, pinnedId) {
+      if (!item) return '';
+      const t = item.teacher;
+      const isPinned = pinnedId === t.id;
+      const startCourse = (t.winter && (t.winter[levelKey] || t.winter.std)) || '강사 홈 확인 필요';
+      const b = item.breakdown;
+
+      return `
+        <div class="rounded-2xl border p-4 transition space-y-3 ${isPinned ? 'border-2 border-indigo-500 bg-indigo-50/20 shadow-sm' : 'border-slate-200 bg-white'}">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${roleBadge}">${roleLabel}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border ${platformBadgeClass(t.platform)}">${t.platform}</span>
+                ${t.ver === 'partial' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">일부 미공개(OT확인)</span>' : ''}
+                ${t.synergy === 'his_soc' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900"><i class="fa-solid fa-link mr-0.5"></i>한국사·통사 겸임</span>' : ''}
+              </div>
+              <div class="text-base font-black text-slate-900 flex flex-wrap items-center gap-2">
+                <span>${t.name} 선생님</span>
+                <span class="text-[11px] font-semibold text-slate-500">${t.style.approach} · ${t.style.pacing} · 볼륨:${t.style.volume}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="text-right">
+                <div class="text-[10px] font-bold text-slate-400">적합도</div>
+                <div class="text-lg font-black text-indigo-700 leading-none">${item.total}<span class="text-[11px] text-slate-400">/100</span></div>
+              </div>
+              <button type="button" data-pin-subj="${subj}" data-pin-id="${t.id}" class="pin-teacher-btn px-3 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1 ${isPinned ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-300'}">
+                <i class="fa-solid fa-thumbtack"></i><span>${isPinned ? '확정됨 ✓' : '상담안 확정'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
+            <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="flex justify-between font-bold"><span>수준·선행</span><span>${b.s1}/30</span></div><div class="h-1 bg-slate-200 rounded-full mt-1"><div class="h-full bg-indigo-600 rounded-full" style="width:${Math.max(0,Math.round(b.s1/30*100))}%"></div></div></div>
+            <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="flex justify-between font-bold"><span>학습역량</span><span>${b.s2}/25</span></div><div class="h-1 bg-slate-200 rounded-full mt-1"><div class="h-full bg-blue-600 rounded-full" style="width:${Math.max(0,Math.round(b.s2/25*100))}%"></div></div></div>
+            <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="flex justify-between font-bold"><span>수강·볼륨</span><span>${b.s3}/25</span></div><div class="h-1 bg-slate-200 rounded-full mt-1"><div class="h-full bg-emerald-600 rounded-full" style="width:${Math.max(0,Math.round(b.s3/25*100))}%"></div></div></div>
+            <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="flex justify-between font-bold"><span>교과·신뢰</span><span>${b.s4}/20</span></div><div class="h-1 bg-slate-200 rounded-full mt-1"><div class="h-full bg-violet-600 rounded-full" style="width:${Math.max(0,Math.round(b.s4/20*100))}%"></div></div></div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 leading-relaxed">
+            <strong>추천 근거:</strong> ${item.reasons.join(' · ')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500">겨울방학 추천 첫 강좌</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${startCourse}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-50/50 border border-rose-200">
+              <div class="text-[10px] font-bold text-rose-600">주의 / 비추천 포인트</div>
+              <div class="text-slate-700 mt-0.5">${t.caution}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+            ${['1. 겨울방학','2. 1학기 내신','3. 여름방학','4. 2학기·고2'].map((lbl, idx) => `
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-indigo-700 block text-[10px]">${lbl}</strong>${(t.roadmap && t.roadmap[idx]) || '-'}</div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildAntiProcrastinationGuide(stu, comp) {
+      const lines = [];
+      if (comp.zone.type === 'RED') {
+        lines.push('• <strong>[심리 리스크 보호]</strong> 겨울방학 첫 4주는 20강 이내 입문/단원 모듈 강좌 1개 완강으로 성공 경험 확보를 최우선으로 둡니다.');
+      } else if (comp.zone.type === 'YELLOW_B') {
+        lines.push('• <strong>[행동·환경 통제]</strong> 스마트폰 차단 및 센터 고정 자습 블록에서 1일 1강(40분 이하) 정량 수강 후 퇴원 전 수강 진도 검사를 실시합니다.');
+      } else if (comp.zone.type === 'YELLOW_A') {
+        lines.push('• <strong>[메타인지·조직화 보강]</strong> 인강 1강 시청 직후 15분간 교재를 덮고 핵심 개념 백지 인출 및 오답 원인 1줄 기록을 필수화합니다.');
+      } else {
+        lines.push('• <strong>[상위권 심화 루틴]</strong> 인강 시청 시간 대비 자습 문제풀이 시간을 1 : 2 비율로 유지하고 고난도 변형·학평 기출로 확장합니다.');
+      }
+      if (comp.isRebel) {
+        lines.push('• <strong>[외적 통제 거부 주의]</strong> 강압적 일일 진도 할당 대신 학생 본인이 주간 수강 요일과 과목 순서를 직접 선택하도록 합의합니다.');
+      }
+      const subCount = SUBJECTS.filter(s => stu.go1Profile.subjects[s].mode === 'sub').length;
+      if (subCount > 0) {
+        lines.push(`• <strong>[학원 병행 관리]</strong> 학원 보조 과목(${subCount}과목)은 전체 완강보다 현강 취약 단원·시험 직전 특강 위주로 발췌 수강해 과부하를 방지합니다.`);
+      }
+      return lines.join('<br/>');
+    }
+
+    function autoGenerateCounselorMemo(stu, comp, allResults) {
+      const pickedLines = SUBJECTS.map(s => {
+        const r = allResults[s];
+        if (r.skipped) return `${s}(현강·자습 전담)`;
+        const ch = getEffectiveChoice(r);
+        return ch ? `${s}(${ch.teacher.platform} ${ch.teacher.name})` : `${s}(확인필요)`;
+      }).join(', ');
+
+      return `${stu.name}(${stu.grade}) 학생은 학습역량 19문항 진단 결과 '${comp.zone.label} · ${comp.uiType}'으로 분석되었습니다. 성향과 학원 병행 일정을 종합해 [${pickedLines}] 조합을 1차 처방합니다. 겨울방학 중에는 인강을 많이 듣는 것보다 선정된 첫 강좌 1회독 완강과 강좌당 1.5배 자습 복습 루틴 정착에 집중하고, 3월 입학 후 학교 배정 출판사와 부교재가 확정되면 내신 직전 특강을 연계하겠습니다.`;
+    }
+
+    function renderDashboardResults() {
+      const stu = getCurrentStudent();
+      const comp = analyzeCompetency(stu);
+      const allResults = {};
+      SUBJECTS.forEach(s => { allResults[s] = runSubjectMatching(stu, comp, s); });
+
+      // 1) 종합 KPI 바 계산
+      const platCounts = {};
+      let mainCnt = 0, subCnt = 0, noneCnt = 0;
+      const synergyHits = [];
+
+      SUBJECTS.forEach(s => {
+        const sc = stu.go1Profile.subjects[s];
+        if (sc.mode === 'main') mainCnt++;
+        else if (sc.mode === 'sub') subCnt++;
+        else noneCnt++;
+
+        const ch = getEffectiveChoice(allResults[s]);
+        if (ch) {
+          platCounts[ch.teacher.platform] = (platCounts[ch.teacher.platform] || 0) + 1;
+          if (ch.teacher.synergy === 'his_soc') synergyHits.push(ch.teacher.name);
+        }
+      });
+
+      const paidPlats = Object.entries(platCounts).filter(([k]) => k !== 'EBSi').sort((a,b) => b[1]-a[1]);
+      const bestPassText = paidPlats.length === 0
+        ? 'EBSi 무료 단독 추천'
+        : (paidPlats.length === 1 ? `${paidPlats[0][0]} 패스 + EBSi` : `${paidPlats[0][0]} 주력 (${paidPlats[0][1]}과목) + ${paidPlats[1][0]} 검토`);
+
+      const uniqueSyn = [...new Set(synergyHits)];
+      document.getElementById('kpi-summary-bar').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500">최적 인강 패스 조합 제안</div>
+          <div class="text-sm font-black text-indigo-700 mt-1">${bestPassText}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">6과목 확정·1순위 빈도 자동 집계</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500">6과목 수강 형태 밸런스</div>
+          <div class="text-sm font-black text-slate-900 mt-1">메인 ${mainCnt} · 학원보조 ${subCnt} · 미수강 ${noneCnt}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">학원 병행 과목은 컴팩트 강좌 우선</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500">다과목 겸임 · 교과서 알림</div>
+          <div class="text-sm font-black ${uniqueSyn.length ? 'text-emerald-700' : 'text-slate-800'} mt-1">${uniqueSyn.length ? `한국사·통사 겸임 (${uniqueSyn.join(', ')})` : (stu.go1Profile.tbStatus === 'before' ? '겨울방학: 공통 입문 우선' : '3월 배정: 출판사 일치 우선')}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">한국사는 입학 후 학교 교과서 대조 필수</div>
+        </div>
+      `;
+
+      // 2) 6과목 전환 탭
+      document.getElementById('subject-result-tabs').innerHTML = SUBJECTS.map(s => {
+        const r = allResults[s];
+        const ch = getEffectiveChoice(r);
+        const isAct = state.activeSubject === s;
+        const subLbl = r.skipped ? '미수강' : (ch ? ch.teacher.name.split(' ')[0] : '-');
+        return `
+          <button type="button" data-res-subj="${s}" class="res-subj-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${isAct ? 'pill-active' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+            <span>${s}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded ${isAct ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200'}">${subLbl}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.res-subj-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSubject = btn.getAttribute('data-res-subj');
+          renderDashboardResults();
+        });
+      });
+
+      // 3) 선택 과목 추천 카드 렌더링
+      const curSubj = state.activeSubject;
+      const curRes = allResults[curSubj];
+      const sc = stu.go1Profile.subjects[curSubj];
+      const bodyEl = document.getElementById('subject-recommendation-body');
+
+      if (curRes.skipped) {
+        bodyEl.innerHTML = `<div class="p-8 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1.5"><div class="text-sm font-extrabold text-slate-800">[${curSubj}] 오프라인 학원 · 자습 전담 과목</div><p class="text-xs text-slate-500">좌측 패널에서 [메인] 또는 [학원보조]로 변경하면 즉시 맞춤 강사가 추천됩니다.</p></div>`;
+      } else {
+        const manualPinnedBlock = (curRes.pinned && curRes.top1 && curRes.pinned.teacher.id !== curRes.top1.teacher.id && (!curRes.top2 || curRes.pinned.teacher.id !== curRes.top2.teacher.id) && (!curRes.ebsiAlt || curRes.pinned.teacher.id !== curRes.ebsiAlt.teacher.id))
+          ? buildRecommendationCardHtml('컨설턴트 수동 확정 강사', 'bg-amber-500 text-slate-950', curRes.pinned, curSubj, sc.level, sc.pinnedTeacherId)
+          : '';
+
+        bodyEl.innerHTML =
+          manualPinnedBlock +
+          buildRecommendationCardHtml('1순위 · 최적 매칭', 'bg-indigo-600 text-white', curRes.top1, curSubj, sc.level, sc.pinnedTeacherId) +
+          buildRecommendationCardHtml('2순위 · 스타일 대안 (OT 비교용)', 'bg-slate-800 text-white', curRes.top2, curSubj, sc.level, sc.pinnedTeacherId) +
+          buildRecommendationCardHtml('EBSi 무료 · 병행안', 'bg-emerald-600 text-white', curRes.ebsiAlt, curSubj, sc.level, sc.pinnedTeacherId);
+
+        bodyEl.querySelectorAll('.pin-teacher-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = btn.getAttribute('data-pin-subj');
+            const tid = btn.getAttribute('data-pin-id');
+            stu.go1Profile.subjects[s].pinnedTeacherId = (stu.go1Profile.subjects[s].pinnedTeacherId === tid) ? '' : tid;
+            saveStudents();
+            renderDashboardResults();
+            showToast(stu.go1Profile.subjects[s].pinnedTeacherId ? `[${s}] 상담안 확정 강사가 고정되었습니다.` : `[${s}] 수동 확정이 해제되었습니다.`);
+          });
+        });
+      }
+
+      // 4) 인강 밀림 방지 처방 & 메모
+      document.getElementById('anti-procrastination-box').innerHTML = buildAntiProcrastinationGuide(stu, comp);
+      const memoEl = document.getElementById('counselor-memo');
+      if (!stu.go1Profile.counselorMemo) {
+        stu.go1Profile.counselorMemo = autoGenerateCounselorMemo(stu, comp, allResults);
+        saveStudents();
+      }
+      memoEl.value = stu.go1Profile.counselorMemo;
+
+      // 5) TAB 4 QA 스코어 테이블 동기화
+      document.getElementById('qa-log-meta').textContent = `${stu.name} · ${curSubj} · 후보 ${curRes.ranked.length}건`;
+      document.getElementById('qa-score-tbody').innerHTML = curRes.ranked.map((r, idx) => `
+        <tr class="${!r.eligible ? 'opacity-50' : ''}">
+          <td class="px-2 py-1.5 font-bold">${idx + 1}. [${r.teacher.platform}] ${r.teacher.name}</td>
+          <td class="px-2 py-1.5 text-center font-black text-emerald-400">${r.total}</td>
+          <td class="px-2 py-1.5 text-center">${r.breakdown.s1}</td>
+          <td class="px-2 py-1.5 text-center">${r.breakdown.s2}</td>
+          <td class="px-2 py-1.5 text-center">${r.breakdown.s3}</td>
+          <td class="px-2 py-1.5 text-center">${r.breakdown.s4}</td>
+          <td class="px-2 py-1.5 text-slate-300">${r.notes.join(', ') || '정상'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. TAB 2: 19문항 현장 바로 검사 렌더링 & 제출
+    // =========================================================================
+    function renderSurveyQuestions() {
+      document.getElementById('sv-style-list').innerHTML = STYLE_QS.map(q => `
+        <div class="p-3 rounded-xl bg-indigo-50/40 border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold mr-1">${q.label}</span><strong>${q.text}</strong></div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] text-slate-500">${q.left}</span>
+            ${[1,2,3,4,5].map(v => `<button type="button" data-sv-style="${q.id}" data-v="${v}" class="likert-btn w-8 h-8 rounded-lg border border-slate-300 bg-white font-bold">${v}</button>`).join('')}
+            <span class="text-[10px] text-slate-500">${q.right}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const buildQRow = (q, part) => `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div><span class="inline-block w-5 h-5 text-center leading-5 rounded font-extrabold text-[10px] mr-1.5 ${part==='risk'?'bg-rose-100 text-rose-700':'bg-blue-100 text-blue-700'}">${q.num}</span><strong>${q.text}</strong> <span class="text-[10px] text-slate-400">(${q.domain})</span></div>
+          <div class="flex items-center gap-1 shrink-0 self-end sm:self-center">
+            ${[1,2,3,4,5].map(v => `<button type="button" data-sv-ans="${q.key}" data-part="${part}" data-v="${v}" class="likert-btn w-8 h-8 rounded-lg border border-slate-300 bg-slate-50 font-bold">${v}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('sv-p1-list').innerHTML = P1_QS.map(q => buildQRow(q, 'risk')).join('');
+      document.getElementById('sv-p2-list').innerHTML = P2_QS.map(q => buildQRow(q, 'skill')).join('');
+
+      document.querySelectorAll('input[name="sv_ui"]').forEach(r => r.addEventListener('change', () => { state.surveyDraft.uiType = r.value; updateSurveyProgress(); }));
+      document.querySelectorAll('[data-sv-style]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-sv-style');
+          state.surveyDraft[id] = Number(btn.getAttribute('data-v'));
+          document.querySelectorAll(`[data-sv-style="${id}"]`).forEach(b => b.classList.remove('sel-style'));
+          btn.classList.add('sel-style');
+          updateSurveyProgress();
+        });
+      });
+      document.querySelectorAll('[data-sv-ans]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-sv-ans');
+          const pt = btn.getAttribute('data-part');
+          state.surveyDraft.answers[k] = Number(btn.getAttribute('data-v'));
+          document.querySelectorAll(`[data-sv-ans="${k}"]`).forEach(b => b.classList.remove('sel-risk','sel-skill'));
+          btn.classList.add(pt === 'risk' ? 'sel-risk' : 'sel-skill');
+          updateSurveyProgress();
+        });
+      });
+    }
+
+    function updateSurveyProgress() {
+      let c = 0;
+      if (state.surveyDraft.uiType) c++;
+      if (state.surveyDraft.ebsi_thought) c++;
+      if (state.surveyDraft.ebsi_motive) c++;
+      if (state.surveyDraft.ebsi_action) c++;
+      c += Object.keys(state.surveyDraft.answers).length;
+      document.getElementById('sv-progress-text').textContent = `${c} / 19`;
+    }
+
+    // =========================================================================
+    // 6. TAB 3: 강사 DB 탐색기 & 수동 Pin
+    // =========================================================================
+    function renderExplorer() {
+      const subj = document.getElementById('exp-subj').value;
+      const plat = document.getElementById('exp-plat').value;
+      const ver = document.getElementById('exp-ver').value;
+      const q = document.getElementById('exp-search').value.trim().toLowerCase();
+      const stu = getCurrentStudent();
+
+      const list = TEACHERS_DB.filter(t => {
+        if (subj !== 'ALL' && t.subject !== subj) return false;
+        if (plat !== 'ALL' && t.platform !== plat) return false;
+        if (ver !== 'ALL' && t.ver !== ver) return false;
+        if (q && !`${t.name} ${t.platform} ${t.subject} ${t.summary} ${(t.textbooks||[]).join(' ')} ${(t.tags||[]).join(' ')}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('exp-count').textContent = `${list.length}건`;
+      document.getElementById('explorer-grid').innerHTML = list.map(t => {
+        const isPinned = stu.go1Profile.subjects[t.subject] && stu.go1Profile.subjects[t.subject].pinnedTeacherId === t.id;
+        const vBadge = t.ver === 'verified' ? 'bg-emerald-100 text-emerald-800' : (t.ver === 'partial' ? 'bg-amber-100 text-amber-900' : 'bg-rose-100 text-rose-800');
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2.5 text-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-indigo-700">${t.subject} · ${t.platform}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${vBadge}">${t.ver==='verified'?'확인됨':(t.ver==='partial'?'일부미공개':'확인필요')}</span>
+              </div>
+              <div class="text-sm font-black text-slate-900">${t.name}</div>
+              <div class="flex flex-wrap gap-1 text-[10px]">
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 font-bold">${t.style.approach}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 font-bold">볼륨:${t.style.volume}</span>
+                ${t.textbooks && t.textbooks.length ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${t.textbooks.slice(0,3).join(',')}${t.textbooks.length>3?' 외':''}</span>` : ''}
+              </div>
+              <p class="text-slate-600 leading-relaxed">${t.summary}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-700 truncate">${(t.winter && t.winter.std) || '확인 필요'}</span>
+              <button type="button" data-exp-pin-subj="${t.subject}" data-exp-pin-id="${t.id}" class="exp-pin-btn px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${isPinned ? 'bg-indigo-600 text-white' : 'bg-slate-900 text-white hover:bg-indigo-600'}">
+                ${isPinned ? '확정됨 ✓' : '+ 상담안 확정'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.exp-pin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = btn.getAttribute('data-exp-pin-subj');
+          const id = btn.getAttribute('data-exp-pin-id');
+          stu.go1Profile.subjects[s].mode = stu.go1Profile.subjects[s].mode === 'none' ? 'main' : stu.go1Profile.subjects[s].mode;
+          stu.go1Profile.subjects[s].pinnedTeacherId = id;
+          saveStudents();
+          renderExplorer();
+          showToast(`[${s}] 상담안 확정 강사로 반영되었습니다!`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. A4 3페이지 인쇄 리포트 & 카톡 요약 빌더
+    // =========================================================================
+    function buildKakaoSummary(stu, comp) {
+      const lines = SUBJECTS.map(s => {
+        const r = runSubjectMatching(stu, comp, s);
+        const sc = stu.go1Profile.subjects[s];
+        if (r.skipped) return `• ${s}: 오프라인 학원·자습 전담`;
+        const ch = getEffectiveChoice(r);
+        if (!ch) return `• ${s}: 강사 확인 필요`;
+        const startC = (ch.teacher.winter && (ch.teacher.winter[sc.level] || ch.teacher.winter.std)) || '';
+        return `• ${s} [${sc.mode==='main'?'메인':'학원보조'}]: ${ch.teacher.platform} ${ch.teacher.name}T — 시작강좌: ${startC}`;
+      }).join('\n');
+
+      return `[GO1 HUB 예비고1 맞춤 인강 처방 요약]
+■ 학생: ${stu.name} (${stu.grade} · ${stu.school || '진학예정'})
+■ 학습역량 19문항: ${comp.zone.label} / ${comp.uiType} (전략 ${comp.skill100}점)
+
+1. 6과목 맞춤 인강 & 겨울방학 시작 강좌
+${lines}
+
+2. 담당 컨설턴트 종합 소견
+${stu.go1Profile.counselorMemo || ''}`;
+    }
+
+    function buildA4SubjectBox(subj, stu, res) {
+      const sc = stu.go1Profile.subjects[subj];
+      if (res.skipped) {
+        return `<div class="a4-box a4-avoid-break" style="padding:10px 12px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:12px;">${subj}</strong>
+            <span style="font-size:10px; padding:2px 7px; border-radius:999px; background:#e2e8f0; font-weight:700;">오프라인 학원 · 자습 전담</span>
+          </div>
+          <p style="font-size:10px; color:#64748b; margin:5px 0 0 0;">현재 학원/자습 중심으로 운영하여 인강 중복 부담을 배제했습니다. 필요 시 시험 직전 단기 특강만 선별 보완합니다.</p>
+        </div>`;
+      }
+      const ch = getEffectiveChoice(res);
+      if (!ch) return '';
+      const t = ch.teacher;
+      const startC = (t.winter && (t.winter[sc.level] || t.winter.std)) || '강사 홈 확인';
+      const alt2 = res.top2 && res.top2.teacher.id !== t.id ? `${res.top2.teacher.platform} ${res.top2.teacher.name}` : '-';
+      const ebsiTxt = res.ebsiAlt && res.ebsiAlt.teacher.id !== t.id ? `${res.ebsiAlt.teacher.name}` : '해당';
+
+      return `
+        <div class="a4-box a4-avoid-break" style="padding:11px 13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:5px; margin-bottom:6px;">
+            <div>
+              <span style="background:#0f172a; color:#fff; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:800; margin-right:6px;">${subj}</span>
+              <strong style="font-size:13px;">[${t.platform}] ${t.name} 선생님</strong>
+              <span style="font-size:10px; color:#4f46e5; font-weight:700; margin-left:6px;">(${sc.mode==='main'?'메인 수강':'학원 보조'} · 적합도 ${ch.total}점)</span>
+            </div>
+            <span style="font-size:9.5px; color:#475569;">대안: ${alt2} / EBSi: ${ebsiTxt}</span>
+          </div>
+          <div class="a4-box-subtle" style="padding:6px 9px; font-size:10px; margin-bottom:6px; line-height:1.48;">
+            <strong>• 추천 근거:</strong> ${ch.reasons.join(' · ')}
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:10px; margin-bottom:6px;">
+            <div style="padding:5px 8px; border:1px solid #e2e8f0; border-radius:6px;"><strong>겨울방학 첫 강좌:</strong> ${startC}</div>
+            <div style="padding:5px 8px; border:1px solid #fecdd3; background:#fff1f2; border-radius:6px; color:#881337;"><strong>주의/호불호:</strong> ${t.caution}</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:5px; font-size:9.3px; line-height:1.4;">
+            ${['겨울방학','1학기 내신','여름방학','2학기·고2'].map((lbl,i) => `<div style="padding:4px 6px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:5px;"><strong style="color:#4338ca; display:block;">${lbl}</strong>${(t.roadmap&&t.roadmap[i])||'-'}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildA4ReportHtml() {
+      const stu = getCurrentStudent();
+      const comp = analyzeCompetency(stu);
+      const themeCls = state.printStyle === 'brochure' ? 'a4-theme-brochure' : 'a4-theme-editorial';
+      const allRes = {};
+      SUBJECTS.forEach(s => { allRes[s] = runSubjectMatching(stu, comp, s); });
+
+      const summaryRows = SUBJECTS.map(s => {
+        const sc = stu.go1Profile.subjects[s];
+        const r = allRes[s];
+        const ch = getEffectiveChoice(r);
+        const startC = ch && ch.teacher.winter ? (ch.teacher.winter[sc.level] || ch.teacher.winter.std) : '-';
+        return `<tr>
+          <td style="font-weight:800;">${s}</td>
+          <td>${sc.mode==='main'?'메인 수강':(sc.mode==='sub'?'학원 보조':'미수강')}</td>
+          <td style="font-weight:800; color:#1e1b4b;">${r.skipped ? '현강·자습 전담' : (ch ? `[${ch.teacher.platform}] ${ch.teacher.name}` : '-')}</td>
+          <td>${r.skipped ? '-' : startC}</td>
+        </tr>`;
+      }).join('');
+
+      return `
+      <div class="${themeCls}">
+        <!-- PAGE 1 -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div class="a4-doc-header" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <div class="a4-muted" style="font-size:9.5px; font-weight:700;">GO1 HUB · 2022 개정 예비고1 학습역량 연동 인강 처방 리포트</div>
+                <h1 style="font-size:18px; font-weight:800; margin:3px 0 2px 0;">${stu.name} (${stu.grade}) 맞춤 인강 &amp; 연간 커리큘럼 처방전</h1>
+                <div class="a4-muted" style="font-size:10px;">진단일: ${stu.date || '2026-12-16'} | 진학예정: ${stu.school || '고교'} | 담당: ${stu.counselor || '입시컨설턴트 영주님'}</div>
+              </div>
+              <div class="a4-zone-pill" style="padding:7px 11px; border-radius:8px; text-align:right;">
+                <div style="font-size:9px; font-weight:700;">학습역량 19문항 판정</div>
+                <div style="font-size:12px; font-weight:800;">${comp.zone.label}</div>
+                <div style="font-size:9.5px;">${comp.uiType} · 전략 ${comp.skill100}점</div>
+              </div>
+            </div>
+
+            <div class="a4-section-bar"><strong style="font-size:11.5px;">1. 6과목 최종 확정 인강 &amp; 겨울방학 시작 강좌 요약표</strong></div>
+            <table class="a4-table" style="margin-bottom:12px;">
+              <thead><tr><th style="width:14%;">과목</th><th style="width:14%;">수강 형태</th><th style="width:26%;">최종 추천 · 확정 강사</th><th>겨울방학 시작 강좌</th></tr></thead>
+              <tbody>${summaryRows}</tbody>
+            </table>
+
+            <div class="a4-box" style="padding:10px 12px; margin-bottom:12px;">
+              <div class="a4-section-bar"><strong style="font-size:11.5px;">2. 학습역량 19문항 기반 인강 밀림 방지 &amp; 복습 관리 처방</strong></div>
+              <div style="font-size:10.3px; line-height:1.6;">${buildAntiProcrastinationGuide(stu, comp)}</div>
+            </div>
+
+            <div class="a4-box" style="padding:10px 12px;">
+              <div class="a4-section-bar"><strong style="font-size:11.5px;">3. 담당 컨설턴트 종합 상담 소견</strong></div>
+              <p style="font-size:10.5px; line-height:1.65; margin:0; white-space:pre-line;">${stu.go1Profile.counselorMemo || ''}</p>
+            </div>
+          </div>
+          <div class="a4-footer"><span>GO1 HUB 예비고1 인강 처방 리포트 — ${stu.name}</span><strong>PAGE 1 / 3 — 종합 요약 &amp; 관리 처방</strong></div>
+        </section>
+
+        <!-- PAGE 2: 주요 3과목 -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div style="border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:flex-end;">
+              <div>
+                <div style="font-size:9.5px; font-weight:700; color:#4f46e5;">PART 2 · CORE SUBJECTS PRESCRIPTION</div>
+                <h2 style="font-size:15px; font-weight:800; margin:2px 0 0 0;">주요 교과 상세 인강 처방 (공통국어 · 공통수학 · 공통영어)</h2>
+              </div>
+              <span style="font-size:10px; font-weight:700;">${stu.name} (${stu.grade})</span>
+            </div>
+            ${['공통국어','공통수학','공통영어'].map(s => buildA4SubjectBox(s, stu, allRes[s])).join('')}
+          </div>
+          <div class="a4-footer"><span>GO1 HUB 예비고1 인강 처방 리포트 — ${stu.name}</span><strong>PAGE 2 / 3 — 국어 · 수학 · 영어 상세 로드맵</strong></div>
+        </section>
+
+        <!-- PAGE 3: 탐구 · 한국사 3과목 -->
+        <section class="a4-page">
+          <div class="a4-page-body">
+            <div style="border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:flex-end;">
+              <div>
+                <div style="font-size:9.5px; font-weight:700; color:#4f46e5;">PART 3 · INTEGRATED &amp; HISTORY PRESCRIPTION</div>
+                <h2 style="font-size:15px; font-weight:800; margin:2px 0 0 0;">탐구 · 한국사 상세 인강 처방 (통합사회 · 통합과학 · 한국사)</h2>
+              </div>
+              <span style="font-size:10px; font-weight:700;">${stu.name} (${stu.grade})</span>
+            </div>
+            ${['통합사회','통합과학','한국사'].map(s => buildA4SubjectBox(s, stu, allRes[s])).join('')}
+            <div class="a4-box-subtle" style="padding:9px 11px; font-size:9.8px; line-height:1.5; margin-top:6px;">
+              <strong>※ 3월 입학 직후 필수 확인 체크리스트:</strong> ① 학교 배정 교과서 출판사·저자(국어 비상 강/박·천재 김수/김종, 영어 능률 민/오) 확정 대조 ② 학교 부교재(올림포스·수특Light·완자 등) 확인 ③ 한국사 9종 교과서 서술 표현 본문 대조
+            </div>
+          </div>
+          <div class="a4-footer"><span>GO1 HUB 예비고1 인강 처방 리포트 — ${stu.name}</span><strong>PAGE 3 / 3 — 사회 · 과학 · 한국사 상세 로드맵</strong></div>
+        </section>
+      </div>`;
+    }
+
+    function syncPrintSheet() {
+      const html = buildA4ReportHtml();
+      document.getElementById('print-report-sheet').innerHTML = html;
+      return html;
+    }
+
+    // =========================================================================
+    // 8. 초기화 및 이벤트 바인딩
+    // =========================================================================
+    function switchMainTab(tab) {
+      state.activeMainTab = tab;
+      ['consult','survey','explorer','sync'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== tab));
+      document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.toggle('pill-active', b.getAttribute('data-main-tab') === tab));
+      if (tab === 'consult') { renderStudentBar(); renderConfigPanel(); renderDashboardResults(); }
+      if (tab === 'explorer') renderExplorer();
+    }
+
+    function importTeacherJsonFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || '[]'));
+          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].subject && parsed[0].name) {
+            TEACHERS_DB = parsed;
+            dbSourceMode = 'custom_json';
+            localStorage.setItem(CUSTOM_TEACHER_KEY, JSON.stringify(parsed));
+            updateDbStatusUI();
+            renderDashboardResults();
+            renderExplorer();
+            showToast(`강사 통합 DB ${parsed.length}건이 즉시 적용되었습니다!`);
+          } else {
+            showToast('올바른 강사 DB JSON 형식이 아닙니다.', 'error');
+          }
+        } catch (_) { showToast('JSON 파싱 오류가 발생했습니다.', 'error'); }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTeacherDB();
+      loadStudents();
+      renderSurveyQuestions();
+      renderStudentBar();
+      renderConfigPanel();
+      renderDashboardResults();
+
+      // 메인 탭
+      document.querySelectorAll('.main-tab-btn').forEach(b => b.addEventListener('click', () => switchMainTab(b.getAttribute('data-main-tab'))));
+
+      // 테마 토글
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        document.body.classList.toggle('dark-theme', state.darkMode);
+        document.getElementById('theme-icon').className = state.darkMode ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-amber-300';
+      });
+
+      // 학생 선택
+      document.getElementById('student-select').addEventListener('change', (e) => {
+        state.selectedStudentId = e.target.value;
+        renderStudentBar();
+        renderConfigPanel();
+        renderDashboardResults();
+      });
+
+      // 현실 조건 변경
+      document.querySelectorAll('.cfg-pass').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const stu = getCurrentStudent();
+          if (chk.value === 'ALL' && chk.checked) {
+            document.querySelectorAll('.cfg-pass').forEach(c => { if (c.value !== 'ALL') c.checked = false; });
+          } else if (chk.value !== 'ALL' && chk.checked) {
+            document.querySelector('.cfg-pass[value="ALL"]').checked = false;
+          }
+          const vals = Array.from(document.querySelectorAll('.cfg-pass:checked')).map(c => c.value);
+          stu.go1Profile.passes = vals.length ? vals : ['EBSi'];
+          saveStudents();
+          renderDashboardResults();
+        });
+      });
+
+      ['cfg-school','cfg-tb-status','cfg-avoid-long','cfg-avoid-fun','cfg-avoid-fast'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          const stu = getCurrentStudent();
+          stu.go1Profile.schoolType = document.getElementById('cfg-school').value;
+          stu.go1Profile.tbStatus = document.getElementById('cfg-tb-status').value;
+          stu.go1Profile.avoidLong = document.getElementById('cfg-avoid-long').checked;
+          stu.go1Profile.avoidFun = document.getElementById('cfg-avoid-fun').checked;
+          stu.go1Profile.avoidFast = document.getElementById('cfg-avoid-fast').checked;
+          saveStudents();
+          renderConfigPanel();
+          renderDashboardResults();
+        });
+      });
+
+      document.getElementById('btn-reset-profile').addEventListener('click', () => {
+        const stu = getCurrentStudent();
+        stu.go1Profile = createDefaultGo1Profile();
+        saveStudents();
+        renderConfigPanel();
+        renderDashboardResults();
+        showToast('현실 조건이 기본값으로 초기화되었습니다.');
+      });
+
+      // 전 과목 1순위 일괄 확정
+      document.getElementById('btn-auto-pin-all').addEventListener('click', () => {
+        const stu = getCurrentStudent();
+        const comp = analyzeCompetency(stu);
+        SUBJECTS.forEach(s => {
+          const r = runSubjectMatching(stu, comp, s);
+          if (!r.skipped && r.top1) stu.go1Profile.subjects[s].pinnedTeacherId = r.top1.teacher.id;
+        });
+        saveStudents();
+        renderDashboardResults();
+        showToast('수강 중인 전 과목의 1순위 강사가 상담안으로 일괄 확정되었습니다!');
+      });
+
+      // 상담 메모 저장 및 자동 생성
+      document.getElementById('counselor-memo').addEventListener('input', (e) => {
+        getCurrentStudent().go1Profile.counselorMemo = e.target.value;
+        saveStudents();
+        document.getElementById('memo-saved-badge').textContent = '저장 완료 ✓';
+      });
+      document.getElementById('btn-regen-memo').addEventListener('click', () => {
+        const stu = getCurrentStudent();
+        const comp = analyzeCompetency(stu);
+        const allRes = {};
+        SUBJECTS.forEach(s => { allRes[s] = runSubjectMatching(stu, comp, s); });
+        stu.go1Profile.counselorMemo = autoGenerateCounselorMemo(stu, comp, allRes);
+        saveStudents();
+        document.getElementById('counselor-memo').value = stu.go1Profile.counselorMemo;
+        showToast('확정 강사와 학습역량 기반 상담 소견이 갱신되었습니다.');
+      });
+
+      // 카톡 요약 & A4 미리보기/인쇄
+      document.getElementById('btn-copy-kakao').addEventListener('click', () => {
+        const stu = getCurrentStudent();
+        copyToClipboard(buildKakaoSummary(stu, analyzeCompetency(stu)), `${stu.name} 학생 학부모 카톡 요약이 복사되었습니다!`);
+      });
+      document.getElementById('print-style-select').addEventListener('change', (e) => {
+        state.printStyle = e.target.value;
+      });
+      document.getElementById('btn-preview-a4').addEventListener('click', () => {
+        document.getElementById('print-preview-body').innerHTML = syncPrintSheet();
+        document.getElementById('print-preview-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-print-a4').addEventListener('click', () => { syncPrintSheet(); window.print(); });
+      document.getElementById('btn-modal-print').addEventListener('click', () => { syncPrintSheet(); window.print(); });
+      document.getElementById('btn-modal-close').addEventListener('click', () => document.getElementById('print-preview-modal').classList.add('hidden'));
+      document.getElementById('modal-ed-btn').addEventListener('click', () => {
+        state.printStyle = 'editorial';
+        document.getElementById('print-style-select').value = 'editorial';
+        document.getElementById('modal-ed-btn').className = 'px-3 py-1 rounded-lg bg-white text-slate-900';
+        document.getElementById('modal-br-btn').className = 'px-3 py-1 rounded-lg text-slate-300';
+        document.getElementById('print-preview-body').innerHTML = syncPrintSheet();
+      });
+      document.getElementById('modal-br-btn').addEventListener('click', () => {
+        state.printStyle = 'brochure';
+        document.getElementById('print-style-select').value = 'brochure';
+        document.getElementById('modal-br-btn').className = 'px-3 py-1 rounded-lg bg-indigo-500 text-white';
+        document.getElementById('modal-ed-btn').className = 'px-3 py-1 rounded-lg text-slate-300';
+        document.getElementById('print-preview-body').innerHTML = syncPrintSheet();
+      });
+      window.addEventListener('beforeprint', syncPrintSheet);
+
+      // TAB 2 설문 자동 채우기 및 제출
+      document.getElementById('btn-sv-sample').addEventListener('click', () => {
+        if (!document.getElementById('sv-name').value.trim()) {
+          document.getElementById('sv-name').value = '신규예비고1';
+          document.getElementById('sv-school').value = '안성고등학교';
+          document.getElementById('sv-goal').value = '고1 공통과목 내신 1등급 안착';
+        }
+        const r = document.querySelector('input[name="sv_ui"][value="탐구형"]');
+        if (r) { r.checked = true; state.surveyDraft.uiType = '탐구형'; }
+        STYLE_QS.forEach(q => { const b = document.querySelector(`[data-sv-style="${q.id}"][data-v="4"]`); if (b) b.click(); });
+        P1_QS.forEach(q => { const b = document.querySelector(`[data-sv-ans="${q.key}"][data-v="2"]`); if (b) b.click(); });
+        P2_QS.forEach(q => { const b = document.querySelector(`[data-sv-ans="${q.key}"][data-v="3"]`); if (b) b.click(); });
+        showToast('테스트용 19문항이 자동 입력되었습니다.');
+      });
+
+      document.getElementById('go1-survey-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sv-name').value.trim();
+        if (!name) { showToast('학생 이름을 입력하세요.', 'warn'); return; }
+        if (!state.surveyDraft.uiType || Object.keys(state.surveyDraft.answers).length < 15) {
+          showToast('19문항을 모두 선택해 주세요.', 'warn');
+          return;
+        }
+        const newStu = {
+          id: 'stu-' + Date.now(),
+          name,
+          grade: document.getElementById('sv-grade').value,
+          school: document.getElementById('sv-school').value.trim() || '진학예정고',
+          goal: document.getElementById('sv-goal').value.trim() || '고1 내신 안착',
+          date: new Date().toISOString().slice(0, 10),
+          counselor: '정영주 원장',
+          uiType: state.surveyDraft.uiType,
+          ebsi_thought: state.surveyDraft.ebsi_thought || 3,
+          ebsi_motive: state.surveyDraft.ebsi_motive || 3,
+          ebsi_action: state.surveyDraft.ebsi_action || 3,
+          answers: { ...state.surveyDraft.answers },
+          actionPlans: [],
+          comment: '',
+          go1Profile: createDefaultGo1Profile()
+        };
+        state.students.unshift(newStu);
+        state.selectedStudentId = newStu.id;
+        saveStudents();
+        switchMainTab('consult');
+        showToast(`${name} 학생의 19문항 진단이 저장되고 인강 처방이 생성되었습니다!`);
+      });
+
+      // TAB 3 탐색기 필터
+      ['exp-subj','exp-plat','exp-ver','exp-search'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderExplorer);
+        document.getElementById(id).addEventListener('change', renderExplorer);
+      });
+
+      // TAB 4 JSON 백업/복원 & 강사 DB 업로드
+      document.getElementById('btn-export-students').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.students, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `go1hub_counseling_db_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('학생 진단·인강 상담 통합 JSON 백업 완료!');
+      });
+
+      document.getElementById('input-import-students').addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || '[]'));
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              state.students = parsed;
+              state.students.forEach(ensureStudentProfile);
+              state.selectedStudentId = state.students[0].id;
+              saveStudents();
+              switchMainTab('consult');
+              showToast(`학생 DB ${parsed.length}건 복원 완료!`);
+            }
+          } catch (_) { showToast('유효한 학생 JSON 파일이 아닙니다.', 'error'); }
+        };
+        rd.readAsText(f, 'UTF-8');
+        e.target.value = '';
+      });
+
+      document.getElementById('input-import-teachers').addEventListener('change', (e) => { importTeacherJsonFile(e.target.files[0]); e.target.value = ''; });
+      document.getElementById('input-quick-teacher-json').addEventListener('change', (e) => { importTeacherJsonFile(e.target.files[0]); e.target.value = ''; });
+      document.getElementById('btn-clear-custom-teachers').addEventListener('click', () => {
+        localStorage.removeItem(CUSTOM_TEACHER_KEY);
+        initTeacherDB();
+        renderDashboardResults();
+        showToast('커스텀 업로드 DB가 초기화되었습니다.');
+      });
+    });
+  </script>
+</body>
+</html>
