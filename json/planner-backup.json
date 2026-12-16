@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-16T04:37:24.337Z",
-  "updatedAt": 1797395844337,
+  "exportedAt": "2026-12-16T09:46:51.249Z",
+  "updatedAt": 1797414411249,
   "daily": {
     "categories": [
       {
@@ -1136,7 +1136,7 @@
         "id": "todo_1796495830660_12qxl",
         "title": "정인아 12/20일 일정에 대한 의견 확인",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-17",
+        "date": "2026-12-16",
         "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
