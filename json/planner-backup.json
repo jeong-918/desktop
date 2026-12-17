@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-17T08:10:01.040Z",
-  "updatedAt": 1797495001040,
+  "exportedAt": "2026-12-17T12:22:20.353Z",
+  "updatedAt": 1797510140353,
   "daily": {
     "categories": [
       {
@@ -1087,7 +1087,7 @@
         "title": "윤지원 소통 결과 일정 반영 (교육기획실 전달)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-17",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796482072173
@@ -1371,6 +1371,26 @@
         "memo": "",
         "time": "",
         "createdAt": 1797445918585
+      },
+      {
+        "id": "todo_1797495011073_v9gjc",
+        "title": "정인아 소통 결과 일정 반영 (교육기획실 전달)",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-17",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797495011073
+      },
+      {
+        "id": "todo_1797495025445_qkste",
+        "title": "박우진 소통 결과 일정 반영 (교육기획실 전달)",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-17",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797495025445
       }
     ]
   },
