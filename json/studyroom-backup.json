@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-17T05:38:48.101Z",
+  "exportedAt": "2026-12-17T05:39:01.785Z",
   "version": 3,
   "data": {
     "students": [
@@ -14636,6 +14636,18 @@
         "eval": "학습완료",
         "start": "18:00",
         "end": "19:50",
+        "minutes": 110,
+        "note": ""
+      },
+      {
+        "id": "log_mxr4psq72z65",
+        "studentId": "stu_mx34qo4fkfyg",
+        "date": "2026-12-15",
+        "subject": "수학",
+        "type": "인강+문풀",
+        "eval": "미완료",
+        "start": "20:00",
+        "end": "21:50",
         "minutes": 110,
         "note": ""
       }
