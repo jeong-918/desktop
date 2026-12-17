@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:22:55.968Z",
+  "exportedAt": "2026-12-17T10:24:11.286Z",
   "students": [
     {
       "id": "STU-00188",
@@ -793,12 +793,14 @@
         },
         "subjects": {
           "공통국어": {
-            "grade": 3,
+            "grade": 4,
             "goal": 1,
             "weaknesses": [
-              "독서·구조독해"
+              "독서·구조독해",
+              "시간부족·실전풀이",
+              "개념·입문부족"
             ],
-            "approach": "균형형",
+            "approach": "원리정석형",
             "pacing": "보통",
             "vibe": "무관",
             "time": "보통",
