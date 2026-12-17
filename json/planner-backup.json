@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-17T07:28:07.043Z",
-  "updatedAt": 1797492487043,
+  "exportedAt": "2026-12-17T08:10:01.040Z",
+  "updatedAt": 1797495001040,
   "daily": {
     "categories": [
       {
@@ -1084,10 +1084,10 @@
       },
       {
         "id": "todo_1796482072173_2x8rb",
-        "title": "정인아, 윤지원 소통 결과 일정 반영 (교육기획실 전달)",
+        "title": "윤지원 소통 결과 일정 반영 (교육기획실 전달)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-17",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796482072173
