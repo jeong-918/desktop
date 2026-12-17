@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-17T05:37:33.748Z",
+  "exportedAt": "2026-12-17T05:37:55.332Z",
   "version": 3,
   "data": {
     "students": [
@@ -14590,6 +14590,18 @@
         "end": "20:00",
         "minutes": 120,
         "note": "10월모고진행"
+      },
+      {
+        "id": "log_mxr4odad6ciw",
+        "studentId": "stu_mwxe4w4ofagj",
+        "date": "2026-12-15",
+        "subject": "사회",
+        "type": "기타학습",
+        "eval": "보완필요",
+        "start": "20:00",
+        "end": "21:50",
+        "minutes": 110,
+        "note": ""
       }
     ],
     "counseling": [
