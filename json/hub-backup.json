@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:32:10.957Z",
+  "exportedAt": "2026-12-17T10:34:19.151Z",
   "students": [
     {
       "id": "STU-00188",
@@ -830,18 +830,19 @@
             "weaknesses": [
               "구문·긴문장해석",
               "어휘부족",
-              "듣기실수"
+              "듣기실수",
+              "논리독해·빈순삽"
             ],
             "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "에너지몰입형",
             "time": "보통",
-            "dropout": false,
-            "includePending": false,
+            "dropout": true,
+            "includePending": true,
             "teamPref": "무관"
           },
           "통합사회": {
-            "grade": 3,
+            "grade": 5,
             "goal": 1,
             "weaknesses": [
               "기출패턴·실전스킬"
@@ -849,7 +850,7 @@
             "approach": "균형형",
             "pacing": "보통",
             "vibe": "무관",
-            "time": "보통",
+            "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
