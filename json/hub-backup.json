@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:29:38.084Z",
+  "exportedAt": "2026-12-17T10:30:45.895Z",
   "students": [
     {
       "id": "STU-00188",
@@ -813,14 +813,15 @@
             "goal": 1,
             "weaknesses": [
               "4점·준킬러돌파",
-              "시간단축·압축"
+              "시간단축·압축",
+              "기출적용·태도"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
+            "approach": "무관",
+            "pacing": "꼼꼼상세형",
             "vibe": "무관",
             "time": "여유",
-            "dropout": false,
-            "includePending": false,
+            "dropout": true,
+            "includePending": true,
             "teamPref": "무관"
           },
           "영어": {
