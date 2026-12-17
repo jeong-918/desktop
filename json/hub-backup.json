@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T12:32:14.466Z",
+  "exportedAt": "2026-12-17T12:36:41.080Z",
   "students": [
     {
       "id": "STU-00188",
@@ -2029,6 +2029,18 @@
       "memo": "[정밀진단 자동연동] 변별력 벽형 (상위 정체) · 정답 17/30 (49%) · 최우선보완: 대수 · Ⅱ. 삼각함수(-31점)",
       "sourceSagaId": "DIAG-1797510734465",
       "isPartial": false
+    },
+    {
+      "id": "MOGO-DIAG-1797511001080",
+      "studentId": "STU-49070",
+      "date": "2026-12-17",
+      "examType": "진단(기출)",
+      "examTitle": "[진단] 2026년 6월 고2",
+      "subject": "통합사회",
+      "score": 34,
+      "memo": "[정밀진단 자동연동] 기초 누수형 (실수·구멍) · 정답 17/25 (68%) · 최우선보완: Ⅱ. 사회 정의와 불평등(-4.5점)",
+      "sourceSagaId": "DIAG-1797511001080",
+      "isPartial": false
     }
   ],
   "sagaRecords": [
@@ -2715,6 +2727,148 @@
       "correctCount": 17,
       "attemptedCount": 30,
       "totalCount": 30,
+      "isPartial": false
+    },
+    {
+      "id": "DIAG-1797511001080",
+      "studentId": "STU-49070",
+      "subject": "통합사회",
+      "examCode": "2026-G2-06",
+      "examLabel": "2026년 6월 고2",
+      "date": "2026-12-17",
+      "mode": "ox",
+      "answers": {
+        "1": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "2": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "3": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "4": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "5": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "6": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "7": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "8": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "9": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "10": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "11": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "12": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "13": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "14": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "15": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "16": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "17": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "18": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "19": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "20": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "21": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "22": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "23": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "24": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "25": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        }
+      },
+      "totalScore": 34,
+      "attemptedMaxScore": 50,
+      "correctCount": 17,
+      "attemptedCount": 25,
+      "totalCount": 25,
       "isPartial": false
     }
   ],
