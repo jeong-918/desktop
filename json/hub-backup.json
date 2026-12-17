@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:34:19.151Z",
+  "exportedAt": "2026-12-17T10:36:58.651Z",
   "students": [
     {
       "id": "STU-00188",
@@ -845,18 +845,18 @@
             "grade": 5,
             "goal": 1,
             "weaknesses": [
-              "기출패턴·실전스킬"
+              "기초개념·암기부담"
             ],
-            "approach": "균형형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "approach": "무관",
+            "pacing": "꼼꼼상세형",
+            "vibe": "에너지몰입형",
             "time": "부족",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
           },
           "통합과학": {
-            "grade": 3,
+            "grade": 4,
             "goal": 1,
             "weaknesses": [
               "물화·역학화학취약"
@@ -864,7 +864,7 @@
             "approach": "균형형",
             "pacing": "보통",
             "vibe": "무관",
-            "time": "보통",
+            "time": "여유",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
