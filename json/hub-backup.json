@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-15T17:55:04.028Z",
+  "exportedAt": "2026-12-17T10:22:55.968Z",
   "students": [
     {
       "id": "STU-00188",
@@ -789,7 +789,7 @@
             "메가스터디",
             "EBSi"
           ],
-          "recommendPass": true
+          "recommendPass": false
         },
         "subjects": {
           "공통국어": {
