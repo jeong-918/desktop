@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:24:11.286Z",
+  "exportedAt": "2026-12-17T10:29:38.084Z",
   "students": [
     {
       "id": "STU-00188",
@@ -801,23 +801,24 @@
               "개념·입문부족"
             ],
             "approach": "원리정석형",
-            "pacing": "보통",
-            "vibe": "무관",
+            "pacing": "컴팩트압축형",
+            "vibe": "직설동기부여형",
             "time": "보통",
-            "dropout": false,
-            "includePending": false,
+            "dropout": true,
+            "includePending": true,
             "teamPref": "무관"
           },
           "공통수학": {
-            "grade": 3,
+            "grade": 4,
             "goal": 1,
             "weaknesses": [
-              "실전개념정립"
+              "4점·준킬러돌파",
+              "시간단축·압축"
             ],
             "approach": "균형형",
             "pacing": "보통",
             "vibe": "무관",
-            "time": "보통",
+            "time": "여유",
             "dropout": false,
             "includePending": false,
             "teamPref": "무관"
