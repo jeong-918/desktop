@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-16T18:32:24.571Z",
-  "updatedAt": 1797445944571,
+  "exportedAt": "2026-12-17T05:29:14.010Z",
+  "updatedAt": 1797485354010,
   "daily": {
     "categories": [
       {
@@ -1327,7 +1327,7 @@
         "title": "신민정 인수인계마치고 → 바로 세미 공지 (특징/시작날짜/인터뷰등)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-17",
-        "status": "IN_PROGRESS",
+        "status": "TODO",
         "memo": "",
         "time": "",
         "createdAt": 1797073863156
@@ -1337,7 +1337,7 @@
         "title": "우진_ 이번주 일요일 수업 여부 결정 (학교 생활 체크 후 결정)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-17",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797150329923
