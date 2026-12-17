@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:38:39.909Z",
+  "exportedAt": "2026-12-17T10:38:54.193Z",
   "students": [
     {
       "id": "STU-00188",
@@ -877,11 +877,11 @@
               "노베기초·흐름정리",
               "스토리·재미몰입"
             ],
-            "approach": "무관",
+            "approach": "균형형",
             "pacing": "컴팩트압축형",
-            "vibe": "무관",
+            "vibe": "에너지몰입형",
             "time": "부족",
-            "dropout": false,
+            "dropout": true,
             "includePending": false,
             "teamPref": "무관"
           }
