@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-17T10:30:45.895Z",
+  "exportedAt": "2026-12-17T10:32:10.957Z",
   "students": [
     {
       "id": "STU-00188",
@@ -828,7 +828,9 @@
             "grade": 3,
             "goal": 1,
             "weaknesses": [
-              "구문·긴문장해석"
+              "구문·긴문장해석",
+              "어휘부족",
+              "듣기실수"
             ],
             "approach": "균형형",
             "pacing": "보통",
