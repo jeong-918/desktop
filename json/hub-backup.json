@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-18T09:17:28.232Z",
+  "exportedAt": "2026-12-18T09:24:15.797Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1713,13 +1713,25 @@
     {
       "id": "MOGO-DIAG-1797585448232",
       "studentId": "STU-63564",
-      "date": "2026-12-18",
+      "date": "2026-12-17",
       "examType": "진단(기출)",
       "examTitle": "[진단] 2026년 6월 고2",
       "subject": "영어",
       "score": 68,
       "memo": "[정밀진단 자동연동] 기초 구축형 · 정답 32/45 (68%) · 최우선보완: Ⅳ. 쓰기와 논리 구조(-13점)",
       "sourceSagaId": "DIAG-1797585448232",
+      "isPartial": false
+    },
+    {
+      "id": "MOGO-DIAG-1797585855797",
+      "studentId": "STU-63564",
+      "date": "2026-12-17",
+      "examType": "진단(기출)",
+      "examTitle": "[진단] 2026년 6월 고2",
+      "subject": "수학",
+      "score": 41,
+      "memo": "[정밀진단 자동연동] 기초 구축형 · 정답 14/30 (41%) · 최우선보완: 대수 · Ⅱ. 삼각함수(-30점)",
+      "sourceSagaId": "DIAG-1797585855796",
       "isPartial": false
     }
   ],
@@ -2281,7 +2293,7 @@
       "subject": "영어",
       "examCode": "2026-G2-06",
       "examLabel": "2026년 6월 고2",
-      "date": "2026-12-18",
+      "date": "2026-12-17",
       "mode": "ox",
       "answers": {
         "1": {
@@ -2515,6 +2527,173 @@
       "correctCount": 32,
       "attemptedCount": 45,
       "totalCount": 45,
+      "isPartial": false
+    },
+    {
+      "id": "DIAG-1797585855796",
+      "studentId": "STU-63564",
+      "subject": "수학",
+      "examCode": "2026-G2-06",
+      "examLabel": "2026년 6월 고2",
+      "date": "2026-12-17",
+      "mode": "ox",
+      "answers": {
+        "1": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "2": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "3": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "4": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "5": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "6": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "7": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "8": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "9": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "10": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "11": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "12": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "13": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "14": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "15": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "16": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "17": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "18": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "19": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "20": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "21": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "22": {
+          "selectedChoice": 49,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "23": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "24": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "25": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "26": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "27": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "28": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "29": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "30": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        }
+      },
+      "totalScore": 41,
+      "attemptedMaxScore": 100,
+      "correctCount": 14,
+      "attemptedCount": 30,
+      "totalCount": 30,
       "isPartial": false
     }
   ],
