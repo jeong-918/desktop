@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-18T12:14:47.805Z",
-  "updatedAt": 1797596087805,
+  "exportedAt": "2026-12-18T12:15:05.138Z",
+  "updatedAt": 1797596105138,
   "daily": {
     "categories": [
       {
@@ -634,7 +634,7 @@
       },
       {
         "id": "todo_1795401312247_hlqo8",
-        "title": "구입여부 결정 : 몰입의 방",
+        "title": "구입여부 결정 : 몰입의 방 + 문상도",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-31",
         "status": "TODO",
