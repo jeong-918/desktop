@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-18T08:26:28.064Z",
+  "exportedAt": "2026-12-18T08:43:38.755Z",
   "version": 3,
   "data": {
     "students": [
@@ -14954,6 +14954,18 @@
         "end": "21:50",
         "minutes": 190,
         "note": "플래너 불량벌점처리"
+      },
+      {
+        "id": "log_mxsqr2kubtae",
+        "studentId": "stu_mvxa0yyv2w6o",
+        "date": "2026-12-17",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "19:00",
+        "minutes": 60,
+        "note": ""
       }
     ],
     "counseling": [
