@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-18T17:25:16.343Z",
-  "updatedAt": 1797614716343,
+  "exportedAt": "2026-12-18T17:26:01.479Z",
+  "updatedAt": 1797614761479,
   "daily": {
     "categories": [
       {
@@ -1401,6 +1401,36 @@
         "memo": "",
         "time": "",
         "createdAt": 1797614716342
+      },
+      {
+        "id": "todo_1797614736415_9uu88",
+        "title": "정예원 세미 대비 스케쥴 체크 시킬 것",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-29",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797614736415
+      },
+      {
+        "id": "todo_1797614748831_jtz2j",
+        "title": "신민정 첫 근무",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-06",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797614748831
+      },
+      {
+        "id": "todo_1797614761479_1onlf",
+        "title": "신민정 첫 근무 전 체크사항 전달할 것",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-05",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797614761479
       }
     ]
   },
