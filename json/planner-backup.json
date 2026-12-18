@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-18T08:28:54.266Z",
-  "updatedAt": 1797582534266,
+  "exportedAt": "2026-12-18T12:14:47.805Z",
+  "updatedAt": 1797596087805,
   "daily": {
     "categories": [
       {
@@ -873,16 +873,6 @@
         "createdAt": 1795892095672
       },
       {
-        "id": "todo_1795927964514_cwkl0",
-        "title": "예비고3 통사통과 진단 희망자 공지",
-        "categoryId": "cat_1792046767402",
-        "date": "2026-12-18",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1795927964514
-      },
-      {
         "id": "todo_1795927979505_7xyl8",
         "title": "미사고 휴식",
         "categoryId": "cat_1792046767402",
@@ -1137,7 +1127,7 @@
         "title": "정인아 12/20일 일정에 대한 의견 확인",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-18",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796495830660
@@ -1216,7 +1206,7 @@
         "id": "todo_1796497632626_ff4f6",
         "title": "중3_직장맘을 위한 \"스스로공부 및 학습기록 자동 관리\" 시스템 설계 준비",
         "categoryId": "cat_1792046741546",
-        "date": "2026-12-20",
+        "date": "2026-12-25",
         "status": "TODO",
         "memo": "설계 개요표 작성 준비",
         "time": "",
@@ -1237,7 +1227,7 @@
         "title": "윤지원 독서 자료 전달 완료할 것",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-18",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796901094191
@@ -1323,21 +1313,11 @@
         "createdAt": 1797073556362
       },
       {
-        "id": "todo_1797073863156_ygpxq",
-        "title": "신민정 인수인계마치고 → 바로 세미 공지 (특징/시작날짜/인터뷰등)",
-        "categoryId": "cat_1792046767402",
-        "date": "2026-12-18",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1797073863156
-      },
-      {
         "id": "todo_1797150329923_weff0",
         "title": "우진_ 이번주 일요일 수업 여부 결정 (학교 생활 체크 후 결정)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-18",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797150329923
@@ -1367,7 +1347,7 @@
         "title": "정인아 미적분1 전달",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-18",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797445918585
@@ -1377,7 +1357,7 @@
         "title": "정인아 소통 결과 일정 반영 (교육기획실 전달)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-18",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797495011073
@@ -1387,7 +1367,7 @@
         "title": "박우진 소통 결과 일정 반영 (교육기획실 전달)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-18",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797495025445
