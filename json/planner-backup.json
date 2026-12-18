@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-18T12:15:05.138Z",
-  "updatedAt": 1797596105138,
+  "exportedAt": "2026-12-18T17:24:13.270Z",
+  "updatedAt": 1797614653270,
   "daily": {
     "categories": [
       {
@@ -1027,7 +1027,7 @@
         "title": "휴일고려 (수능 근무 대차 휴일)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-19",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796301976728
@@ -1057,7 +1057,7 @@
         "title": "현숙, 윤희 모잇! (파주)",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-19",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796481925981
