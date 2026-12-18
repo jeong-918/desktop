@@ -1,6 +1,6 @@
 {
   "app": "fineman2-1",
-  "exportedAt": "2026-12-18T17:22:43.913Z",
+  "exportedAt": "2026-12-18T17:23:45.611Z",
   "version": 5,
   "data": {
     "students": [
@@ -76,6 +76,21 @@
       "온라인점검"
     ],
     "interviews": [
+      {
+        "id": "int_1797614620126",
+        "studentId": "s_1791460481655",
+        "date": "2026-12-18",
+        "type": "교내활동",
+        "contents": [
+          "교내활동(자율활동/진로활동)  학생부 기재건 검토 및 의견제시"
+        ],
+        "followUp": {
+          "task": "",
+          "date": "",
+          "done": false
+        },
+        "createdAt": "2026-12-18T17:23:40.126Z"
+      },
       {
         "id": "int_1797614207178",
         "studentId": "s_1791459907288",
