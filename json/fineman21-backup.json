@@ -1,6 +1,6 @@
 {
   "app": "fineman2-1",
-  "exportedAt": "2026-12-20T05:12:46.994Z",
+  "exportedAt": "2026-12-20T05:18:15.625Z",
   "version": 5,
   "data": {
     "students": [
@@ -149,7 +149,7 @@
         "followUp": {
           "task": "화법과 언어 수행평가 관련 가이드 체크 및 시행준비",
           "date": "2026-12-21",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-12-18T17:16:47.178Z"
       },
