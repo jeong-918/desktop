@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-20T05:33:49.477Z",
-  "updatedAt": 1797744829477,
+  "exportedAt": "2026-12-20T11:31:50.563Z",
+  "updatedAt": 1797766310563,
   "daily": {
     "categories": [
       {
@@ -1147,7 +1147,7 @@
         "title": "윤지원, 정인아 시험종료 후 인터뷰 수업 진행",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-20",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796495860116
