@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-18T17:26:01.479Z",
-  "updatedAt": 1797614761479,
+  "exportedAt": "2026-12-20T05:33:49.477Z",
+  "updatedAt": 1797744829477,
   "daily": {
     "categories": [
       {
@@ -1147,7 +1147,7 @@
         "title": "윤지원, 정인아 시험종료 후 인터뷰 수업 진행",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-20",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1796495860116
@@ -1376,7 +1376,7 @@
         "id": "todo_1797614668087_gkfa1",
         "title": "(모임후) 지원 미디어영어 진행할 것",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-19",
+        "date": "2026-12-20",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -1386,7 +1386,7 @@
         "id": "todo_1797614685791_htr4o",
         "title": "(모임후) 인아 화법과 언어 수행평가 체크해볼 것",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-19",
+        "date": "2026-12-20",
         "status": "TODO",
         "memo": "",
         "time": "",
