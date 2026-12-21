@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-21T06:02:05.605Z",
+  "exportedAt": "2026-12-21T06:03:12.212Z",
   "version": 3,
   "data": {
     "students": [
@@ -16316,6 +16316,13 @@
         "studentId": "stu_mvx9zz365o7j",
         "date": "2026-12-19",
         "content": "지각 벌점 1점 (누적 2점)",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxwvcaev9zr3",
+        "studentId": "stu_mx34qo4fkfyg",
+        "date": "2026-12-19",
+        "content": "12/16 벌점 2점 (누적3점) : 태블릿 미체크 입실 및 플래너 작성 불성실 (이전 경고 종료 및 벌점 부여)",
         "scope": "week"
       }
     ],
