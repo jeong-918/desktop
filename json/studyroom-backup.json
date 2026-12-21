@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-21T07:03:54.913Z",
+  "exportedAt": "2026-12-21T07:04:09.144Z",
   "version": 3,
   "data": {
     "students": [
@@ -15500,6 +15500,18 @@
         "eval": "학습완료",
         "start": "18:00",
         "end": "20:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_mxwxiocst4o2",
+        "studentId": "stu_mvx9zz365o7j",
+        "date": "2026-12-19",
+        "subject": "영어",
+        "type": "인강+문풀",
+        "eval": "학습완료",
+        "start": "20:00",
+        "end": "22:00",
         "minutes": 120,
         "note": ""
       }
