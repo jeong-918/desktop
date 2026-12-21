@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-21T06:01:44.836Z",
+  "exportedAt": "2026-12-21T06:02:05.605Z",
   "version": 3,
   "data": {
     "students": [
@@ -16309,6 +16309,13 @@
         "studentId": "stu_mvx9zk6negj6",
         "date": "2026-12-19",
         "content": "12/19 벌점 1점 (누적3점) - 병결로 2시 이후 입실이나, 병결 발생시 학원에 사전 연락이 없었던만큼 지각처리로 벌점 부여",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxwvauqdb2eh",
+        "studentId": "stu_mvx9zz365o7j",
+        "date": "2026-12-19",
+        "content": "지각 벌점 1점 (누적 2점)",
         "scope": "week"
       }
     ],
