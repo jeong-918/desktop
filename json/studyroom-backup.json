@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-21T05:59:11.427Z",
+  "exportedAt": "2026-12-21T06:00:27.601Z",
   "version": 3,
   "data": {
     "students": [
@@ -16295,6 +16295,13 @@
         "studentId": "stu_mvx9zcrv16m5",
         "date": "2026-12-19",
         "content": "벌점1점 (누적1점) : 12/19 오후일정 담임선생님과 사전 미협의 (학습 일정 미협의 변경)",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxwv8rirrtxb",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-12-19",
+        "content": "기말고사 직후 담임선생님과 학습일정에 대한 협의 없이 당일 통보 방식으로 학습일정을 마음대로 변경하는 경우가 있습니다. 모두 벌점처리가 되는만큼 사전에 꼭 담임선생님과 협의 후 일정 변경을 진행하기 바랍니다.",
         "scope": "week"
       }
     ],
