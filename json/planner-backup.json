@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-21T09:28:08.254Z",
-  "updatedAt": 1797845288254,
+  "exportedAt": "2026-12-21T10:01:03.525Z",
+  "updatedAt": 1797847263525,
   "daily": {
     "categories": [
       {
@@ -1437,7 +1437,7 @@
         "title": "자습관 세미윈터 신청자 - 세미인원 업로드 요청",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-21",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797766392240
@@ -1447,7 +1447,7 @@
         "title": "정시컨설팅 관련 김준일, 신민정 픽스",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-21",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797767099801
