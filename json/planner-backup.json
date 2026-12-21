@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-21T09:03:29.254Z",
-  "updatedAt": 1797843809254,
+  "exportedAt": "2026-12-21T09:28:08.254Z",
+  "updatedAt": 1797845288254,
   "daily": {
     "categories": [
       {
@@ -1451,6 +1451,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797767099801
+      },
+      {
+        "id": "todo_1797845288253_xyhsb",
+        "title": "우송대 작업치료학과 문서등록 완료 여부 전화 확인",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-22",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797845288253
       }
     ]
   },
