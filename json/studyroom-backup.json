@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-21T06:05:39.689Z",
+  "exportedAt": "2026-12-21T06:06:19.022Z",
   "version": 3,
   "data": {
     "students": [
@@ -16337,6 +16337,13 @@
         "studentId": "stu_mvxa0b80pl0k",
         "date": "2026-12-19",
         "content": "지각 벌점 1점 (누적2점 [벌점 기준 : 태블릿 시간 체크 기입 기준])",
+        "scope": "week"
+      },
+      {
+        "id": "cn_mxwvgae15dcq",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-12-19",
+        "content": "벌점 지각1점 (누적1점)",
         "scope": "week"
       }
     ],
