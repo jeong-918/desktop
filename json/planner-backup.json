@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-21T10:01:03.525Z",
-  "updatedAt": 1797847263525,
+  "exportedAt": "2026-12-21T12:05:25.108Z",
+  "updatedAt": 1797854725108,
   "daily": {
     "categories": [
       {
@@ -1377,7 +1377,7 @@
         "title": "(모임후) 지원 미디어영어 진행할 것",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-21",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797614668087
@@ -1461,6 +1461,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797845288253
+      },
+      {
+        "id": "todo_1797854719676_f3597",
+        "title": "지원 현사윤 신규 보고서(개별심화)",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-21",
+        "status": "DONE",
+        "memo": "",
+        "time": "",
+        "createdAt": 1797854719676
       }
     ]
   },
