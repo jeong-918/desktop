@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-20T11:44:59.801Z",
-  "updatedAt": 1797767099801,
+  "exportedAt": "2026-12-21T07:01:46.743Z",
+  "updatedAt": 1797836506743,
   "daily": {
     "categories": [
       {
@@ -1376,7 +1376,7 @@
         "id": "todo_1797614668087_gkfa1",
         "title": "(모임후) 지원 미디어영어 진행할 것",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -1386,7 +1386,7 @@
         "id": "todo_1797614685791_htr4o",
         "title": "(모임후) 인아 화법과 언어 수행평가 체크해볼 것",
         "categoryId": "cat_1792046758202",
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "TODO",
         "memo": "",
         "time": "",
@@ -1427,7 +1427,7 @@
         "title": "자습관 세미인원 신청자 소통 - 이효은, 이도영, 신은서",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-21",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797766363793
