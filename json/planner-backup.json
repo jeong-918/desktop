@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-21T07:01:46.743Z",
-  "updatedAt": 1797836506743,
+  "exportedAt": "2026-12-21T07:50:29.537Z",
+  "updatedAt": 1797839429537,
   "daily": {
     "categories": [
       {
@@ -1437,7 +1437,7 @@
         "title": "자습관 세미윈터 신청자 - 세미인원 업로드 요청",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-21",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797766392240
