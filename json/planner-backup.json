@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-21T07:50:29.537Z",
-  "updatedAt": 1797839429537,
+  "exportedAt": "2026-12-21T08:56:52.075Z",
+  "updatedAt": 1797843412075,
   "daily": {
     "categories": [
       {
@@ -1377,7 +1377,7 @@
         "title": "(모임후) 지원 미디어영어 진행할 것",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-21",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797614668087
@@ -1387,7 +1387,7 @@
         "title": "(모임후) 인아 화법과 언어 수행평가 체크해볼 것",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-21",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1797614685791
