@@ -1,6 +1,6 @@
 {
   "app": "fineman2-1",
-  "exportedAt": "2026-12-20T05:18:15.625Z",
+  "exportedAt": "2026-12-21T17:15:29.022Z",
   "version": 5,
   "data": {
     "students": [
@@ -88,7 +88,7 @@
         "followUp": {
           "task": "현사윤/미디어윤리 같이 준비",
           "date": "2026-12-21",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-12-20T05:12:41.358Z"
       },
@@ -103,7 +103,7 @@
         "followUp": {
           "task": "화법과 언어 독립신문+독립선언서 소재로 탐구보고서 진행",
           "date": "2026-12-22",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-12-20T04:59:35.456Z"
       },
@@ -118,7 +118,7 @@
         "followUp": {
           "task": "중국어 회화2 추가 탐구 보고서",
           "date": "2026-12-20",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-12-19T12:38:31.518Z"
       },
@@ -164,7 +164,7 @@
         "followUp": {
           "task": "미디어영어 수행평가 (12/28)",
           "date": "2026-12-25",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-12-18T11:55:51.364Z"
       },
