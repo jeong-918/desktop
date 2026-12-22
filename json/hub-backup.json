@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-21T11:32:30.268Z",
+  "exportedAt": "2026-12-21T11:32:58.779Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1773,7 +1773,7 @@
     {
       "id": "MOGO-DIAG-1797852750268",
       "studentId": "STU-98314",
-      "date": "2026-12-16",
+      "date": "2026-12-21",
       "examType": "진단(기출)",
       "examTitle": "[진단] 2026년 6월 고2",
       "subject": "영어",
@@ -3476,7 +3476,7 @@
       "subject": "영어",
       "examCode": "2026-G2-06",
       "examLabel": "2026년 6월 고2",
-      "date": "2026-12-16",
+      "date": "2026-12-21",
       "mode": "ox",
       "answers": {
         "1": {
