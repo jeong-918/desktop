@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2026-12-22T10:23:07.776Z",
+  "exportedAt": "2026-12-22T10:24:04.255Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1792,6 +1792,18 @@
       "score": 39,
       "memo": "[정밀진단 자동연동] 변별력 벽형 (상위 정체) · 정답 20/25 (78%) · 최우선보완: 물리학(-4.5점)",
       "sourceSagaId": "DIAG-1797932357166",
+      "isPartial": false
+    },
+    {
+      "id": "MOGO-DIAG-1797935044255",
+      "studentId": "STU-98314",
+      "date": "2026-12-22",
+      "examType": "진단(기출)",
+      "examTitle": "[진단] 2026년 6월 고2",
+      "subject": "통합사회",
+      "score": 43.5,
+      "memo": "[정밀진단 자동연동] 기초 구축형 · 정답 22/25 (87%) · 최우선보완: Ⅳ. 문화와 다양성(-4점)",
+      "sourceSagaId": "DIAG-1797935044254",
       "isPartial": false
     }
   ],
@@ -3862,6 +3874,148 @@
       "totalScore": 39,
       "attemptedMaxScore": 50,
       "correctCount": 20,
+      "attemptedCount": 25,
+      "totalCount": 25,
+      "isPartial": false
+    },
+    {
+      "id": "DIAG-1797935044254",
+      "studentId": "STU-98314",
+      "subject": "통합사회",
+      "examCode": "2026-G2-06",
+      "examLabel": "2026년 6월 고2",
+      "date": "2026-12-22",
+      "mode": "ox",
+      "answers": {
+        "1": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "2": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "3": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "4": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "5": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "6": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "7": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "8": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "9": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "10": {
+          "selectedChoice": 4,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "11": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "12": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "13": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "14": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "15": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "16": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "17": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "18": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "19": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "20": {
+          "selectedChoice": 2,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "21": {
+          "selectedChoice": 5,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "22": {
+          "selectedChoice": 1,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "23": {
+          "selectedChoice": null,
+          "isCorrect": false,
+          "wrongReason": ""
+        },
+        "24": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        },
+        "25": {
+          "selectedChoice": 3,
+          "isCorrect": true,
+          "wrongReason": ""
+        }
+      },
+      "totalScore": 43.5,
+      "attemptedMaxScore": 50,
+      "correctCount": 22,
       "attemptedCount": 25,
       "totalCount": 25,
       "isPartial": false
