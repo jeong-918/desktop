@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-22T06:01:09.872Z",
+  "exportedAt": "2026-12-22T06:01:31.860Z",
   "version": 3,
   "data": {
     "students": [
@@ -16445,6 +16445,18 @@
         "start": "21:30",
         "end": "21:55",
         "minutes": 25,
+        "note": ""
+      },
+      {
+        "id": "log_mxyapzjph1xs",
+        "studentId": "stu_mx4zn53d8hy7",
+        "date": "2026-12-21",
+        "subject": "한국사",
+        "type": "인강+문풀",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "19:30",
+        "minutes": 90,
         "note": ""
       }
     ],
