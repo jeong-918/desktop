@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-22T05:10:41.360Z",
-  "updatedAt": 1797916241360,
+  "exportedAt": "2026-12-22T05:52:24.732Z",
+  "updatedAt": 1797918744732,
   "daily": {
     "categories": [
       {
@@ -1444,10 +1444,10 @@
       },
       {
         "id": "todo_1797767099801_l655n",
-        "title": "정시컨설팅 관련 김준일, 신민정 픽스",
+        "title": "정시컨설팅 관련 김준일 연락",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-22",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797767099801
@@ -1457,7 +1457,7 @@
         "title": "우송대 작업치료학과 문서등록 완료 여부 전화 확인",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-22",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1797845288253
