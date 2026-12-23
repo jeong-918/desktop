@@ -1,6 +1,6 @@
 {
   "app": "fineman2-1",
-  "exportedAt": "2026-12-23T16:25:02.736Z",
+  "exportedAt": "2026-12-23T16:32:45.043Z",
   "version": 5,
   "data": {
     "students": [
@@ -87,7 +87,7 @@
         "followUp": {
           "task": "미적분1 탐구보고서 기반 학생부 참고자료 작성 요청",
           "date": "2026-12-24",
-          "done": false
+          "done": true
         },
         "createdAt": "2026-12-23T16:23:56.789Z"
       },
