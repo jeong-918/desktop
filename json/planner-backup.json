@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-24T05:48:06.225Z",
-  "updatedAt": 1798091286225,
+  "exportedAt": "2026-12-24T09:56:00.581Z",
+  "updatedAt": 1798106160581,
   "daily": {
     "categories": [
       {
@@ -794,7 +794,7 @@
       },
       {
         "id": "todo_1795891764633_a2haj",
-        "title": "휴일고려 (기말휴일 2/2차)",
+        "title": "개인별 윈터 스케쥴 수정 1",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-28",
         "status": "TODO",
@@ -1461,6 +1461,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1797854719676
+      },
+      {
+        "id": "todo_1798106160581_g6er8",
+        "title": "개인별 윈터 스케쥴 수정 2",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-29",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106160581
       }
     ]
   },
