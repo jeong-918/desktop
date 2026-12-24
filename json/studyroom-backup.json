@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-24T06:07:50.845Z",
+  "exportedAt": "2026-12-24T06:08:03.681Z",
   "version": 3,
   "data": {
     "students": [
@@ -17037,6 +17037,18 @@
         "start": "17:20",
         "end": "17:40",
         "minutes": 20,
+        "note": ""
+      },
+      {
+        "id": "log_my15u33kaheq",
+        "studentId": "stu_mvxa16hosf8g",
+        "date": "2026-12-22",
+        "subject": "과학",
+        "type": "인강+문풀",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "19:00",
+        "minutes": 60,
         "note": ""
       }
     ],
