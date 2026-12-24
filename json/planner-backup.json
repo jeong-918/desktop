@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-24T09:56:53.444Z",
-  "updatedAt": 1798106213444,
+  "exportedAt": "2026-12-24T09:57:51.027Z",
+  "updatedAt": 1798106271027,
   "daily": {
     "categories": [
       {
@@ -1521,6 +1521,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1798106213443
+      },
+      {
+        "id": "todo_1798106271026_bpez1",
+        "title": "이효은, 정예원, 이도영 연락해서 일정잡을 것",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-26",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106271027
       }
     ]
   },
