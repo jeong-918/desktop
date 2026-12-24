@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-22T05:52:24.732Z",
-  "updatedAt": 1797918744732,
+  "exportedAt": "2026-12-24T05:48:06.225Z",
+  "updatedAt": 1798091286225,
   "daily": {
     "categories": [
       {
@@ -1151,16 +1151,6 @@
         "memo": "",
         "time": "",
         "createdAt": 1796495860116
-      },
-      {
-        "id": "todo_1796495889477_lcxvh",
-        "title": "휴일고려 (기말휴일 1/2차)",
-        "categoryId": "cat_1792046767402",
-        "date": "2026-12-25",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1796495889477
       },
       {
         "id": "todo_1796496007292_1eylr",
