@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-24T09:56:00.581Z",
-  "updatedAt": 1798106160581,
+  "exportedAt": "2026-12-24T09:56:53.444Z",
+  "updatedAt": 1798106213444,
   "daily": {
     "categories": [
       {
@@ -1471,6 +1471,56 @@
         "memo": "",
         "time": "",
         "createdAt": 1798106160581
+      },
+      {
+        "id": "todo_1798106167365_wo022",
+        "title": "개인별 윈터 스케쥴 수정 3",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-31",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106167365
+      },
+      {
+        "id": "todo_1798106174024_yld6o",
+        "title": "개인별 윈터 스케쥴 수정 4",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106174024
+      },
+      {
+        "id": "todo_1798106193573_qy8s0",
+        "title": "각 인원 리포트 최종 단계 작성 (컨텐츠정리)",
+        "categoryId": "cat_1792046758202",
+        "date": "2026-12-25",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106193573
+      },
+      {
+        "id": "todo_1798106204527_d3max",
+        "title": "3시 김준일 정시컨설팅",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-26",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106204527
+      },
+      {
+        "id": "todo_1798106213443_hvbi3",
+        "title": "8시 남선주 정시컨설팅",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-28",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106213443
       }
     ]
   },
