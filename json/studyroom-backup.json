@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-25T05:49:16.220Z",
+  "exportedAt": "2026-12-25T05:49:35.918Z",
   "version": 3,
   "data": {
     "students": [
@@ -17676,6 +17676,18 @@
         "eval": "학습완료",
         "start": "20:00",
         "end": "22:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_my2km71c03q3",
+        "studentId": "stu_mvxa0yyv2w6o",
+        "date": "2026-12-24",
+        "subject": "사회",
+        "type": "인강",
+        "eval": "학습완료",
+        "start": "18:00",
+        "end": "20:00",
         "minutes": 120,
         "note": ""
       }
