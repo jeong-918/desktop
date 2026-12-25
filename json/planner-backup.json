@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-24T09:58:52.834Z",
-  "updatedAt": 1798106332834,
+  "exportedAt": "2026-12-25T06:42:04.373Z",
+  "updatedAt": 1798180924373,
   "daily": {
     "categories": [
       {
@@ -1487,7 +1487,7 @@
         "title": "각 인원 리포트 최종 단계 작성 (컨텐츠정리)",
         "categoryId": "cat_1792046758202",
         "date": "2026-12-25",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798106193573
