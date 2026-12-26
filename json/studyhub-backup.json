@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-26T15:52:48.233Z",
+  "exportedAt": "2026-12-26T15:55:21.751Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798300362767",
@@ -607,7 +607,28 @@
         }
       }
     },
-    "weeklyTodos": {},
+    "weeklyTodos": {
+      "std_1798300362767": {
+        "2026-11-22": {
+          "1": [
+            {
+              "id": "wt_1798300398483",
+              "subject": "영어",
+              "type": "영단어",
+              "goal": "영단어 20개 끝내기",
+              "color": "#fef3c7"
+            },
+            {
+              "id": "wt_1798300516479",
+              "subject": "수학",
+              "type": "학원수업",
+              "goal": "2시부터 4시까지 학원",
+              "color": "#dbeafe"
+            }
+          ]
+        }
+      }
+    },
     "monthlyTodos": {}
   }
 }
