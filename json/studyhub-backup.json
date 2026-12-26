@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-26T15:58:43.721Z",
+  "exportedAt": "2026-12-26T16:02:23.683Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798300362767",
@@ -640,6 +640,13 @@
               "type": "문제풀이",
               "goal": "1단원 문제 20문제 풀어내기",
               "color": "#e6cef3"
+            },
+            {
+              "id": "wt_1798300737051",
+              "subject": "영단어",
+              "type": "영단어",
+              "goal": "30개.어제 20개 중 틀린거 포함하기.",
+              "color": "#e0c19e"
             }
           ]
         }
