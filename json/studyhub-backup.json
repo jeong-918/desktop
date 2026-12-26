@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-26T16:02:23.683Z",
+  "exportedAt": "2026-12-26T16:04:42.931Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798300362767",
@@ -647,6 +647,15 @@
               "type": "영단어",
               "goal": "30개.어제 20개 중 틀린거 포함하기.",
               "color": "#e0c19e"
+            }
+          ],
+          "3": [
+            {
+              "id": "wt_1798301077639",
+              "subject": "수학",
+              "type": "학원수업",
+              "goal": "학원 수업 5시-8시",
+              "color": "#dbeafe"
             }
           ]
         }
