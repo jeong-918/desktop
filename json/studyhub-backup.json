@@ -1,9 +1,9 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-22T10:20:44.926Z",
+  "exportedAt": "2026-12-26T15:52:48.233Z",
   "state": {
     "schemaVersion": 2,
-    "activeStudentId": "test",
+    "activeStudentId": "std_1798300362767",
     "currentDateKey": "2026-11-23",
     "currentMonthKey": "2026-11",
     "subjects": [
@@ -84,6 +84,13 @@
         "grade": "중3/수의학",
         "defaultMode": "timetable",
         "note": "지금부터 수의사가 되기 위한 3년의 시간 :)"
+      },
+      {
+        "id": "std_1798300362767",
+        "name": "정영주 테스트2",
+        "grade": "중3",
+        "defaultMode": "weekly_todo",
+        "note": "1월 테스트"
       }
     ],
     "schedules": {
