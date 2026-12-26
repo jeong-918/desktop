@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-26T15:55:21.751Z",
+  "exportedAt": "2026-12-26T15:58:43.721Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798300362767",
@@ -624,6 +624,22 @@
               "type": "학원수업",
               "goal": "2시부터 4시까지 학원",
               "color": "#dbeafe"
+            },
+            {
+              "id": "wt_1798300561871",
+              "subject": "한국사",
+              "type": "복습",
+              "goal": "고려시대 초기 - 광종까지 읽고 정리하기",
+              "color": "#b1edbb"
+            }
+          ],
+          "2": [
+            {
+              "id": "wt_1798300718415",
+              "subject": "통합과학",
+              "type": "문제풀이",
+              "goal": "1단원 문제 20문제 풀어내기",
+              "color": "#e6cef3"
             }
           ]
         }
