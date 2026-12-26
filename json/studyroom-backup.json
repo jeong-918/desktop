@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-26T16:09:09.102Z",
+  "exportedAt": "2026-12-26T16:09:25.024Z",
   "version": 3,
   "data": {
     "students": [
@@ -16657,7 +16657,7 @@
         "start": "20:00",
         "end": "21:30",
         "minutes": 90,
-        "note": ""
+        "note": "숙제 안하고, 넘겨서 다음날 좀 하자~"
       },
       {
         "id": "log_mxyam530nnml",
