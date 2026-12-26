@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-26T16:09:33.535Z",
+  "exportedAt": "2026-12-26T16:09:48.238Z",
   "version": 3,
   "data": {
     "students": [
@@ -17401,7 +17401,7 @@
         "start": "21:30",
         "end": "21:50",
         "minutes": 20,
-        "note": ""
+        "note": "영단어 영주님이 제일 민감하니까 제발"
       },
       {
         "id": "log_my16yx53sqxt",
