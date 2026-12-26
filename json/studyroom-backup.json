@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-26T16:09:25.024Z",
+  "exportedAt": "2026-12-26T16:09:33.535Z",
   "version": 3,
   "data": {
     "students": [
@@ -17605,7 +17605,7 @@
         "start": "20:50",
         "end": "21:30",
         "minutes": 40,
-        "note": ""
+        "note": "주말에 국어 보강 해야함. 놓치면 안됨."
       },
       {
         "id": "log_my2kjm68jcx0",
