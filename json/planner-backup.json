@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-28T15:11:19.938Z",
-  "updatedAt": 1798470679938,
+  "exportedAt": "2026-12-28T15:12:37.859Z",
+  "updatedAt": 1798470757859,
   "daily": {
     "categories": [
       {
@@ -797,7 +797,7 @@
         "title": "개인별 윈터 스케쥴 수정 1",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-29",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1795891764633
@@ -1318,7 +1318,7 @@
         "categoryId": "cat_1792046767402",
         "date": "2026-12-29",
         "status": "IN_PROGRESS",
-        "memo": "미사고 : 1/4,1/5 낮 2시부터 가동 -> 1/6일부터 오전 10시\n미강고 : 1/7부터 오전 10시\n중딩 : 1/7일부터 오전10시 (한번 더 확인 필요)",
+        "memo": "미사고 : 1/4,1/5 낮 3시부터 가동 -> 1/6일부터 오전 10시\n미강고 : 1/7부터 오전 10시\n중딩 : 1/8일부터 오전10시 (한번 더 확인 필요)",
         "time": "",
         "createdAt": 1797246405918
       },
@@ -1457,7 +1457,7 @@
         "title": "개인별 윈터 스케쥴 수정 2",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-29",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1798106160581
@@ -1507,20 +1507,30 @@
         "title": "8시 남선주 정시컨설팅",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-29",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798106213443
       },
       {
         "id": "todo_1798106271026_bpez1",
-        "title": "정예원, 이도영 연락해서 일정잡을 것",
+        "title": "이도영 연락해서 일정잡을 것",
+        "categoryId": "cat_1792046767402",
+        "date": "2026-12-29",
+        "status": "IN_PROGRESS",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798106271027
+      },
+      {
+        "id": "todo_1798470757859_a4xms",
+        "title": "하남중3 이윤서 학부모 (대기2) 연락해서 상황 전달 (대기1번 학생이 1/2입실여부 정해져야하며, 미입실시 인터뷰 진행 예정)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-29",
         "status": "TODO",
         "memo": "",
         "time": "",
-        "createdAt": 1798106271027
+        "createdAt": 1798470757859
       }
     ]
   },
