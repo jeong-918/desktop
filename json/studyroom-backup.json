@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-28T05:41:23.790Z",
+  "exportedAt": "2026-12-28T05:41:47.401Z",
   "version": 3,
   "data": {
     "students": [
@@ -18465,6 +18465,30 @@
         "start": "18:00",
         "end": "18:30",
         "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_my6unlxnanw1",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-12-26",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "10:00",
+        "end": "12:00",
+        "minutes": 120,
+        "note": ""
+      },
+      {
+        "id": "log_my6unp7w72r6",
+        "studentId": "stu_mvx9zcrv16m5",
+        "date": "2026-12-26",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "13:00",
+        "end": "14:00",
+        "minutes": 60,
         "note": ""
       }
     ],
