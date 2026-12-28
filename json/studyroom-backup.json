@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-28T06:01:06.929Z",
+  "exportedAt": "2026-12-28T06:01:21.739Z",
   "version": 3,
   "data": {
     "students": [
@@ -19936,11 +19936,11 @@
         "scope": "week"
       },
       {
-        "id": "cn_my6vckljswgh",
+        "id": "cn_my6vcw4jgnmn",
         "studentId": "stu_mvx9zcrv16m5",
         "date": "2026-12-26",
         "content": "1월부터는 입시자습관 주간 리포트가 학원 시스템 통합 리포트 방식으로 전달됩니다. \n신년일정과 윈터 일정 안내드립니다.\n1/1(금) : 신정 휴일 | 1/7(목) : 미강고 윈터 기간 (10-10) 시작",
-        "scope": "month"
+        "scope": "week"
       }
     ],
     "requests": [],
