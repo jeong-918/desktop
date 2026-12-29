@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-29T08:13:13.774Z",
+  "exportedAt": "2026-12-29T08:14:36.629Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798531988233",
@@ -612,7 +612,8 @@
           "goal": "",
           "color": "#e6cef3"
         }
-      }
+      },
+      "std_1798531988233": {}
     },
     "weeklyTodos": {
       "std_1798300362767": {
