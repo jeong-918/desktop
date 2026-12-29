@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-29T08:21:01.014Z",
+  "exportedAt": "2026-12-29T08:25:00.798Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798531988233",
@@ -724,8 +724,8 @@
         },
         "2-14": {
           "subject": "영어",
-          "type": "복습",
-          "goal": "2개 단원",
+          "type": "문제풀이",
+          "goal": "모의고사",
           "color": "#fef3c7"
         },
         "3-13": {
@@ -742,14 +742,14 @@
         },
         "4-13": {
           "subject": "영어",
-          "type": "복습",
-          "goal": "2개 단원",
+          "type": "문제풀이",
+          "goal": "모의고사",
           "color": "#fef3c7"
         },
         "4-14": {
           "subject": "영어",
-          "type": "복습",
-          "goal": "2개 단원",
+          "type": "문제풀이",
+          "goal": "모의고사",
           "color": "#fef3c7"
         },
         "5-13": {
@@ -819,66 +819,6 @@
           "color": "#dbeafe"
         },
         "5-16": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "1-18": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "1-19": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "2-18": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "2-19": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "3-18": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "3-19": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "4-18": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "4-19": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "5-18": {
-          "subject": "수학",
-          "type": "복습",
-          "goal": "2개 단원",
-          "color": "#dbeafe"
-        },
-        "5-19": {
           "subject": "수학",
           "type": "복습",
           "goal": "2개 단원",
