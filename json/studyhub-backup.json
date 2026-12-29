@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-29T08:17:05.751Z",
+  "exportedAt": "2026-12-29T08:21:01.014Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798531988233",
@@ -718,8 +718,8 @@
         },
         "2-13": {
           "subject": "영어",
-          "type": "복습",
-          "goal": "2개 단원",
+          "type": "문제풀이",
+          "goal": "모의고사",
           "color": "#fef3c7"
         },
         "2-14": {
@@ -919,6 +919,30 @@
           "type": "복습",
           "goal": "1개 단원 + 기타",
           "color": "#d4f2d4"
+        },
+        "2-20": {
+          "subject": "통합과학",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#e6cef3"
+        },
+        "2-21": {
+          "subject": "통합과학",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#e6cef3"
+        },
+        "4-20": {
+          "subject": "통합과학",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#e6cef3"
+        },
+        "4-21": {
+          "subject": "통합과학",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#e6cef3"
         }
       }
     },
