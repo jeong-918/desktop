@@ -1,6 +1,6 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-29T08:14:36.629Z",
+  "exportedAt": "2026-12-29T08:15:43.071Z",
   "state": {
     "schemaVersion": 2,
     "activeStudentId": "std_1798531988233",
@@ -613,7 +613,158 @@
           "color": "#e6cef3"
         }
       },
-      "std_1798531988233": {}
+      "std_1798531988233": {
+        "1-9": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "1-10": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "2-9": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "2-10": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "3-9": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "3-10": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "4-9": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "4-10": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "5-9": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "5-10": {
+          "subject": "국어",
+          "type": "복습",
+          "goal": "하루 1~2개 단원",
+          "color": "#fee2e2"
+        },
+        "1-11": {
+          "subject": "영어",
+          "type": "영단어",
+          "goal": "Day 3개씩",
+          "color": "#fef3c7"
+        },
+        "2-11": {
+          "subject": "영어",
+          "type": "영단어",
+          "goal": "Day 3개씩",
+          "color": "#fef3c7"
+        },
+        "3-11": {
+          "subject": "영어",
+          "type": "영단어",
+          "goal": "Day 3개씩",
+          "color": "#fef3c7"
+        },
+        "4-11": {
+          "subject": "영어",
+          "type": "영단어",
+          "goal": "Day 3개씩",
+          "color": "#fef3c7"
+        },
+        "5-11": {
+          "subject": "영어",
+          "type": "영단어",
+          "goal": "Day 3개씩",
+          "color": "#fef3c7"
+        },
+        "1-13": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "1-14": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "2-13": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "2-14": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "3-13": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "3-14": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "4-13": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "4-14": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "5-13": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        },
+        "5-14": {
+          "subject": "영어",
+          "type": "복습",
+          "goal": "2개 단원",
+          "color": "#fef3c7"
+        }
+      }
     },
     "weeklyTodos": {
       "std_1798300362767": {
