@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-29T05:52:15.308Z",
-  "updatedAt": 1798523535308,
+  "exportedAt": "2026-12-29T06:39:54.528Z",
+  "updatedAt": 1798526394528,
   "daily": {
     "categories": [
       {
@@ -1527,7 +1527,7 @@
         "title": "하남중3 이윤서 학부모 (대기2) 연락해서 상황 전달 (대기1번 학생이 1/2입실여부 정해져야하며, 미입실시 인터뷰 진행 예정)",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-29",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798470757859
