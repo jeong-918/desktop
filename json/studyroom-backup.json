@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-30T10:14:27.636Z",
+  "exportedAt": "2026-12-30T10:15:05.932Z",
   "version": 3,
   "data": {
     "students": [
@@ -4109,7 +4109,7 @@
           "time": ""
         },
         "2026-12-29": {
-          "status": "미입실(학원)",
+          "status": "입실",
           "time": ""
         }
       },
