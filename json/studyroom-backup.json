@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2026-12-30T10:18:29.295Z",
+  "exportedAt": "2026-12-30T10:20:20.201Z",
   "version": 3,
   "data": {
     "students": [
@@ -19521,6 +19521,18 @@
         "start": "21:30",
         "end": "22:00",
         "minutes": 30,
+        "note": ""
+      },
+      {
+        "id": "log_my9zhmzaf5ga",
+        "studentId": "stu_mvxa1ckuj8o0",
+        "date": "2026-12-29",
+        "subject": "국어",
+        "type": "복습",
+        "eval": "학습완료",
+        "start": "19:25",
+        "end": "20:30",
+        "minutes": 65,
         "note": ""
       }
     ],
