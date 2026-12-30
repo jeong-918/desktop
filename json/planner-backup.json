@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-30T05:04:33.899Z",
-  "updatedAt": 1798607073899,
+  "exportedAt": "2026-12-30T05:05:21.234Z",
+  "updatedAt": 1798607121234,
   "daily": {
     "categories": [
       {
@@ -633,16 +633,6 @@
         "createdAt": 1795401293111
       },
       {
-        "id": "todo_1795401312247_hlqo8",
-        "title": "구입여부 결정 : 몰입의 방 + 문상도",
-        "categoryId": "cat_1792046741546",
-        "date": "2026-12-31",
-        "status": "TODO",
-        "memo": "",
-        "time": "",
-        "createdAt": 1795401312247
-      },
-      {
         "id": "todo_1795401330007_8nikm",
         "title": "정시컨설팅 가이드 픽스",
         "categoryId": "cat_1792046767402",
@@ -1197,7 +1187,7 @@
         "title": "중3_직장맘을 위한 \"스스로공부 및 학습기록 자동 관리\" 시스템 설계 준비",
         "categoryId": "cat_1792046741546",
         "date": "2026-12-31",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "설계 개요표 작성 준비",
         "time": "",
         "createdAt": 1796497632626
@@ -1457,7 +1447,7 @@
         "title": "개인별 윈터 스케쥴 수정 3",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-31",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1798106167365
@@ -1547,7 +1537,7 @@
         "title": "이선호 연락(1월 등원 여부 확인을 데스크에 요청) -> 1월 등록 여부 최종 결정 확인 후 이윤서 연락 및 일정 체크 시도",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-31",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1798607073899
