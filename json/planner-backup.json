@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-31T08:27:04.933Z",
-  "updatedAt": 1798705624933,
+  "exportedAt": "2026-12-31T11:41:46.135Z",
+  "updatedAt": 1798717306135,
   "daily": {
     "categories": [
       {
@@ -1571,6 +1571,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1798705624933
+      },
+      {
+        "id": "todo_1798717306135_7y4ec",
+        "title": "코엔자임Q10",
+        "categoryId": "cat_1792046741546",
+        "date": "2026-12-31",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798717306135
       }
     ]
   },
