@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-30T11:08:45.089Z",
-  "updatedAt": 1798628925089,
+  "exportedAt": "2026-12-31T07:35:08.332Z",
+  "updatedAt": 1798702508332,
   "daily": {
     "categories": [
       {
@@ -1497,7 +1497,7 @@
         "title": "세미) 이도영 연락해서 일정잡을 것",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-31",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798106271027
@@ -1527,7 +1527,7 @@
         "title": "이선호 연락(1월 등원 여부 확인을 데스크에 요청) -> 1월 등록 여부 최종 결정 확인 후 이윤서 연락 및 일정 체크 시도",
         "categoryId": "cat_1792046767402",
         "date": "2026-12-31",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798607073899
