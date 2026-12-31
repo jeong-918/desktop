@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-31T08:05:04.665Z",
-  "updatedAt": 1798704304665,
+  "exportedAt": "2026-12-31T08:27:04.933Z",
+  "updatedAt": 1798705624933,
   "daily": {
     "categories": [
       {
@@ -1541,6 +1541,36 @@
         "memo": "",
         "time": "",
         "createdAt": 1798704304665
+      },
+      {
+        "id": "todo_1798704315443_6h5m1",
+        "title": "윤지원 최종면담",
+        "categoryId": "cat_1792046758202",
+        "date": "2027-01-10",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798704315443
+      },
+      {
+        "id": "todo_1798704322184_jdh04",
+        "title": "박우진 최종면담",
+        "categoryId": "cat_1792046758202",
+        "date": "2027-01-24",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798704322184
+      },
+      {
+        "id": "todo_1798705624933_00qfa",
+        "title": "4시 이도영 인터뷰",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798705624933
       }
     ]
   },
