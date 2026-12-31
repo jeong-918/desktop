@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-31T07:35:08.332Z",
-  "updatedAt": 1798702508332,
+  "exportedAt": "2026-12-31T08:05:04.665Z",
+  "updatedAt": 1798704304665,
   "daily": {
     "categories": [
       {
@@ -1531,6 +1531,16 @@
         "memo": "",
         "time": "",
         "createdAt": 1798607073899
+      },
+      {
+        "id": "todo_1798704304665_7srvh",
+        "title": "3시 이윤서(하남중3) 인터뷰",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "createdAt": 1798704304665
       }
     ]
   },
