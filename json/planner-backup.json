@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2027-01-01T17:03:00.445Z",
-  "updatedAt": 1798822980445,
+  "exportedAt": "2027-01-01T17:22:00.639Z",
+  "updatedAt": 1798824120639,
   "daily": {
     "categories": [
       {
@@ -1582,7 +1582,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798106174024,
-        "order": 3
+        "order": 1
       },
       {
         "id": "todo_1798106193573_qy8s0",
@@ -1670,7 +1670,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798704304665,
-        "order": 1
+        "order": 2
       },
       {
         "id": "todo_1798704315443_6h5m1",
@@ -1703,7 +1703,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798705624933,
-        "order": 2
+        "order": 3
       },
       {
         "id": "todo_1798717306135_7y4ec",
