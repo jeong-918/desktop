@@ -2,330 +2,950 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>통합 일정 관리</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>통합 일정 관리 · Ethereal Planner</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
   <style>
     :root {
-      --primary: #5b4be5;
-      --bg: #f5f6fa;
-      --line: #e8eaf1;
-      --text: #192033;
-      --muted: #778198;
+      --bg-deep: #0b0c22;
+      --bg-indigo: #17143b;
+      --bg-purple: #26174a;
+      --glass-bg: rgba(255, 255, 255, 0.068);
+      --glass-bg-strong: rgba(24, 21, 56, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-strong: rgba(196, 181, 253, 0.34);
+      --text-primary: rgba(255, 255, 255, 0.94);
+      --text-secondary: rgba(226, 222, 255, 0.74);
+      --text-muted: rgba(190, 184, 232, 0.54);
+      --lavender: #c4b5fd;
+      --mint: #6ee7b7;
+      --gold: #fde68a;
+      --rose: #fda4af;
+      --sky: #7dd3fc;
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
-    button, input, select, textarea { font: inherit; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--text-primary);
+      font-family: "Inter", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at 15% 15%, #2b1d61 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, #1c2f5c 0%, transparent 42%),
+                  radial-gradient(circle at 75% 85%, #371c5c 0%, transparent 48%),
+                  linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-indigo) 46%, var(--bg-purple) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
-    .app-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 4px 18px rgba(34, 42, 72, 0.035); }
-    .nav-btn, .filter-btn, .view-btn, .board-btn { color: #68748a; border: 1px solid transparent; transition: 0.2s ease; }
-    .nav-btn:hover, .filter-btn:hover, .view-btn:hover, .board-btn:hover { background: #f4f3ff; color: var(--primary); }
-    .filter-btn.active, .view-btn.active, .board-btn.active { color: var(--primary); background: #eeecff; border-color: #ddd9ff; font-weight: 700; }
-    .input-base { width: 100%; border: 1px solid #dfe3ec; border-radius: 12px; background: #fff; outline: none; transition: 0.2s ease; }
-    .input-base:focus { border-color: #887df0; box-shadow: 0 0 0 4px rgba(91, 75, 229, 0.11); }
-    .task-card { position: relative; overflow: hidden; border: 1px solid #e4e7ef; border-radius: 18px; background: #fff; transition: 0.2s ease; }
-    .task-card:hover { transform: translateY(-2px); border-color: #cfcaff; box-shadow: 0 12px 26px rgba(55, 54, 110, 0.08); }
-    .task-card.overdue { border-left: 5px solid #ef4444; }
-    .task-card.due-soon { border-left: 5px solid #f59e0b; }
-    .task-card.followup-due { border-left: 5px solid #7c3aed; }
-    .task-card.completed { opacity: 0.78; }
-    .task-card.completed .task-title, .task-card.completed .task-note { text-decoration: line-through; color: #8a93a5; }
-    .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .status-before { color: #657084; background: #eef1f5; border: 1px solid #dce1e9; }
-    .status-progress { color: #a16207; background: #fff6df; border: 1px solid #fde6ae; }
-    .status-complete { color: #047857; background: #e7f9f1; border: 1px solid #bcefd9; }
-    .priority-low { color: #64748b; background: #f1f5f9; }
-    .priority-normal { color: #2563eb; background: #eff6ff; }
-    .priority-high { color: #c2410c; background: #fff1e8; }
-    .priority-urgent { color: #be123c; background: #fff0f3; }
-    .modal-backdrop { position: fixed; z-index: 50; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 29, 47, 0.47); backdrop-filter: blur(3px); }
+
+    /* Ambient floating cosmic orbs */
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cosmic-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.38;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 460px; height: 460px;
+      top: -120px; left: -100px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.55), rgba(91, 75, 229, 0.1));
+    }
+    .orb-2 {
+      width: 420px; height: 420px;
+      top: 22%; right: -120px;
+      background: radial-gradient(circle, rgba(110, 231, 183, 0.35), rgba(56, 189, 248, 0.08));
+      animation-duration: 24s;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 500px; height: 500px;
+      bottom: -160px; left: 30%;
+      background: radial-gradient(circle, rgba(253, 230, 138, 0.22), rgba(168, 85, 247, 0.14));
+      animation-duration: 28s;
+      animation-delay: -11s;
+    }
+    .cosmic-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.2px 1.2px at 14% 24%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 36% 12%, rgba(196,181,253,0.4), transparent),
+        radial-gradient(1.4px 1.4px at 62% 31%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 84% 18%, rgba(110,231,183,0.4), transparent),
+        radial-gradient(1.2px 1.2px at 22% 72%, rgba(253,230,138,0.35), transparent),
+        radial-gradient(1px 1px at 74% 68%, rgba(255,255,255,0.38), transparent),
+        radial-gradient(1.3px 1.3px at 91% 82%, rgba(196,181,253,0.35), transparent);
+      opacity: 0.7;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(32px, -24px, 0) scale(1.08); }
+    }
+
+    .app-shell { position: relative; z-index: 1; }
+
+    /* Frosted glass panels */
+    .glass-header {
+      background: rgba(14, 13, 38, 0.68);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(4, 3, 18, 0.35);
+    }
+
+    .app-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow:
+        0 14px 40px rgba(5, 4, 22, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-subcard {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+    }
+
+    .nav-btn, .filter-btn, .view-btn, .board-btn, .urgency-filter {
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+    }
+    .nav-btn:hover, .filter-btn:hover, .view-btn:hover, .board-btn:hover, .urgency-filter:hover {
+      background: rgba(196, 181, 253, 0.13);
+      color: #fff;
+      border-color: rgba(196, 181, 253, 0.24);
+    }
+    .filter-btn.active, .view-btn.active, .board-btn.active, .urgency-filter.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.32), rgba(110, 231, 183, 0.18));
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 0 18px rgba(167, 139, 250, 0.22);
+      font-weight: 700;
+    }
+
+    .input-base {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      background: rgba(13, 12, 34, 0.48);
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.22s ease;
+    }
+    .input-base::placeholder { color: var(--text-muted); }
+    .input-base:focus {
+      border-color: rgba(196, 181, 253, 0.65);
+      background: rgba(18, 16, 46, 0.72);
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18), 0 0 18px rgba(167, 139, 250, 0.16);
+    }
+    select.input-base option {
+      background: #1b173d;
+      color: #f3f1ff;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.88) sepia(0.2) saturate(2) hue-rotate(210deg);
+      cursor: pointer;
+    }
+
+    .btn-aurora {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 55%, #38bdf8 100%);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.38);
+      transition: all 0.22s ease;
+    }
+    .btn-aurora:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.52), 0 0 18px rgba(110, 231, 183, 0.25);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(196, 181, 253, 0.36);
+      color: #fff;
+    }
+
+    /* Task cards with glassmorphism & drag-and-drop */
+    .task-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(196, 181, 253, 0.38);
+      box-shadow: 0 14px 32px rgba(5, 4, 24, 0.45), 0 0 22px rgba(167, 139, 250, 0.12);
+    }
+    .task-card.overdue { border-left: 4px solid #fb7185; }
+    .task-card.due-soon { border-left: 4px solid #fde68a; }
+    .task-card.followup-due { border-left: 4px solid #c4b5fd; }
+    .task-card.completed { opacity: 0.68; }
+    .task-card.completed .task-title,
+    .task-card.completed .task-note {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Drag & drop states */
+    .task-card.dragging {
+      opacity: 0.42;
+      transform: scale(0.985);
+      border-color: rgba(110, 231, 183, 0.65);
+      box-shadow: 0 0 28px rgba(110, 231, 183, 0.28);
+    }
+    .task-card.drag-over-top {
+      box-shadow: 0 -3px 0 0 #6ee7b7, 0 0 24px rgba(110, 231, 183, 0.25);
+      border-top-color: #6ee7b7;
+    }
+    .task-card.drag-over-bottom {
+      box-shadow: 0 3px 0 0 #c4b5fd, 0 0 24px rgba(196, 181, 253, 0.25);
+      border-bottom-color: #c4b5fd;
+    }
+    .drag-handle {
+      cursor: grab;
+      color: rgba(196, 181, 253, 0.45);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .drag-handle:hover { color: var(--lavender); }
+    .drag-handle:active { cursor: grabbing; }
+
+    /* Glowing interactive checkbox */
+    .glow-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      border: 1.8px solid rgba(196, 181, 253, 0.45);
+      background: rgba(255, 255, 255, 0.04);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+      color: transparent;
+    }
+    .glow-check:hover {
+      border-color: var(--mint);
+      box-shadow: 0 0 14px rgba(110, 231, 183, 0.38);
+    }
+    .glow-check.is-progress {
+      border-color: var(--gold);
+      background: rgba(253, 230, 138, 0.16);
+      color: var(--gold);
+      box-shadow: 0 0 16px rgba(253, 230, 138, 0.36);
+    }
+    .glow-check.is-done {
+      border-color: var(--mint);
+      background: linear-gradient(135deg, #34d399, #6ee7b7);
+      color: #0b1628;
+      box-shadow: 0 0 18px rgba(110, 231, 183, 0.6);
+    }
+
+    /* Iridescent tags & badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .status-before {
+      color: #ddd6fe;
+      background: rgba(196, 181, 253, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+    }
+    .status-progress {
+      color: #fef08a;
+      background: rgba(253, 230, 138, 0.15);
+      border: 1px solid rgba(253, 230, 138, 0.34);
+    }
+    .status-complete {
+      color: #a7f3d0;
+      background: rgba(110, 231, 183, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.36);
+    }
+    .priority-low {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .priority-normal {
+      color: #bae6fd;
+      background: rgba(125, 211, 252, 0.15);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+    }
+    .priority-high {
+      color: #fde68a;
+      background: rgba(253, 230, 138, 0.16);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+    .priority-urgent {
+      color: #fecdd3;
+      background: rgba(251, 113, 133, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      box-shadow: 0 0 12px rgba(251, 113, 133, 0.2);
+    }
+
+    /* Progress ring aurora shimmer */
+    .ring-glow {
+      filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.55)) drop-shadow(0 0 20px rgba(110, 231, 183, 0.28));
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Calendar */
+    .cal-cell {
+      min-height: 44px;
+      transition: all 0.18s ease;
+    }
+    .cal-cell:not(:disabled):hover {
+      background: rgba(196, 181, 253, 0.16);
+    }
+    .cal-cell.selected {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(99, 102, 241, 0.85));
+      color: #fff !important;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+    }
+    .cal-cell.today:not(.selected) {
+      box-shadow: inset 0 0 0 1.5px rgba(110, 231, 183, 0.8);
+      background: rgba(110, 231, 183, 0.1);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 6, 22, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
     .modal-backdrop.show { display: flex; }
-    .modal-panel { width: min(680px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; border-radius: 22px; background: #fff; box-shadow: 0 22px 70px rgba(12, 16, 33, 0.28); }
-    .toast { position: fixed; z-index: 70; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 10px; max-width: min(420px, calc(100vw - 32px)); border-radius: 14px; padding: 13px 16px; color: #fff; background: #28244d; box-shadow: 0 14px 34px rgba(24, 20, 62, 0.24); transform: translateY(120px); opacity: 0; transition: 0.3s ease; }
+    .modal-panel {
+      width: min(680px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(28, 24, 66, 0.95), rgba(16, 15, 42, 0.96));
+      border: 1px solid rgba(196, 181, 253, 0.24);
+      box-shadow: 0 24px 80px rgba(3, 2, 16, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      z-index: 80;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(420px, calc(100vw - 32px));
+      border-radius: 16px;
+      padding: 13px 18px;
+      color: #fff;
+      background: rgba(25, 21, 60, 0.92);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(4, 3, 20, 0.55), 0 0 20px rgba(139, 92, 246, 0.22);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: 0.3s ease;
+    }
     .toast.show { transform: translateY(0); opacity: 1; }
-    .cal-cell { min-height: 46px; }
-    .cal-cell.selected { background: #5b4be5; color: #fff; }
-    .cal-cell.today:not(.selected) { box-shadow: inset 0 0 0 1.5px #5b4be5; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(196, 181, 253, 0.26); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(196, 181, 253, 0.45); }
+
+    button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .drag-handle { touch-action: none; }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+    .mobile-nav-btn {
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .mobile-nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.28), rgba(110, 231, 183, 0.16));
+      box-shadow: 0 0 14px rgba(167, 139, 250, 0.22);
+    }
+
     @media (max-width: 1023px) {
       .sidebar-layout { grid-template-columns: 1fr !important; }
       .desktop-label { display: none; }
     }
+
+    @media (max-width: 767px) {
+      .app-shell { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+      .app-card { border-radius: 20px; }
+      input.input-base, select.input-base, textarea.input-base { font-size: 16px !important; }
+      .desktop-board-switch { display: none !important; }
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(14, 13, 38, 0.86);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-top: 1px solid rgba(196, 181, 253, 0.18);
+        box-shadow: 0 -10px 30px rgba(4, 3, 18, 0.5);
+      }
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-panel {
+        width: 100% !important;
+        max-height: 90dvh;
+        border-radius: 26px 26px 0 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-7">
-    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
-      <div class="flex min-w-0 items-center gap-3">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
-          <i class="fa-solid fa-calendar-check"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="truncate text-base font-extrabold text-slate-900 md:text-lg">통합 일정 관리</h1>
-          <p id="headerDesc" class="truncate text-xs text-slate-500">하루 일정과 소통 이행을 한곳에서 관리합니다</p>
-        </div>
-      </div>
-      <div class="flex rounded-xl bg-slate-100 p-1">
-        <button type="button" class="board-btn rounded-lg px-3 py-2 text-sm" data-board="daily">하루 일정</button>
-        <button type="button" class="board-btn rounded-lg px-3 py-2 text-sm" data-board="action">이행 기록</button>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="backupBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-download mr-1"></i><span class="desktop-label">백업</span></button>
-        <label class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold">
-          <i class="fa-solid fa-upload mr-1"></i><span class="desktop-label">복원</span>
-          <input id="restoreInput" type="file" accept="application/json,.json" class="hidden" />
-        </label>
-        <button id="syncPullBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-cloud-arrow-down mr-1"></i><span class="desktop-label">동기화</span></button>
-        <button id="syncPushBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i><span class="desktop-label">업로드</span></button>
-        <button id="syncSettingsBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-gear mr-1"></i><span class="desktop-label">동기화 설정</span></button>
-      </div>
-    </div>
-  </header>
+  <div class="cosmic-bg" aria-hidden="true">
+    <div class="cosmic-orb orb-1"></div>
+    <div class="cosmic-orb orb-2"></div>
+    <div class="cosmic-orb orb-3"></div>
+    <div class="cosmic-stars"></div>
+  </div>
 
-  <main class="mx-auto max-w-[1600px] p-4 md:p-7">
-    <section id="boardDaily">
-      <div id="rolloverBar" class="mb-4 hidden items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-        <p>이전 날짜에 완료하지 못한 <strong id="rolloverCount">0</strong>개의 할 일이 있습니다. 오늘 일정으로 옮겨올까요?</p>
-        <div class="flex shrink-0 gap-2">
-          <button id="carryOverBtn" type="button" class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white">오늘로 가져오기</button>
-          <button id="dismissRolloverBtn" type="button" class="rounded-lg px-2 py-1.5 text-xs font-bold text-amber-700">닫기</button>
+  <div class="app-shell">
+    <header class="glass-header sticky top-0 z-40 px-4 py-3 md:px-7">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-400 via-indigo-500 to-emerald-300 text-slate-950 shadow-[0_0_24px_rgba(167,139,250,0.45)]">
+            <i class="fa-solid fa-calendar-check text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="truncate text-base font-extrabold tracking-tight text-white md:text-lg">통합 일정 관리</h1>
+            <p id="headerDesc" class="truncate text-xs text-violet-200/70">하루 일정과 소통 이행을 한곳에서 관리합니다</p>
+          </div>
+        </div>
+
+        <div class="desktop-board-switch flex rounded-2xl border border-white/15 bg-white/5 p-1 backdrop-blur-md">
+          <button type="button" class="board-btn rounded-xl px-4 py-2 text-sm" data-board="daily">
+            <i class="fa-regular fa-calendar-check mr-1.5"></i>하루 일정
+          </button>
+          <button type="button" class="board-btn rounded-xl px-4 py-2 text-sm" data-board="action">
+            <i class="fa-solid fa-bolt mr-1.5"></i>이행 기록
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="backupBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-download mr-1 text-violet-300"></i><span class="desktop-label">백업</span></button>
+          <label class="nav-btn cursor-pointer rounded-xl px-3 py-2 text-sm font-semibold">
+            <i class="fa-solid fa-upload mr-1 text-emerald-300"></i><span class="desktop-label">복원</span>
+            <input id="restoreInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+          <button id="syncPullBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-cloud-arrow-down mr-1 text-sky-300"></i><span class="desktop-label">동기화</span></button>
+          <button id="syncPushBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-cloud-arrow-up mr-1 text-amber-200"></i><span class="desktop-label">업로드</span></button>
+          <button id="syncSettingsBtn" type="button" class="nav-btn rounded-xl px-3 py-2 text-sm font-semibold"><i class="fa-solid fa-gear mr-1 text-violet-200"></i><span class="desktop-label">동기화 설정</span></button>
         </div>
       </div>
-      <div class="sidebar-layout grid items-start gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <aside class="app-card space-y-5 p-4 lg:sticky lg:top-24">
-          <div class="flex items-center justify-between">
-            <button id="prevMonthBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100"><i class="fa-solid fa-chevron-left"></i></button>
-            <strong id="calendarTitle" class="text-sm">달력</strong>
-            <button id="nextMonthBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100"><i class="fa-solid fa-chevron-right"></i></button>
-          </div>
-          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400">
-            <span class="text-rose-400">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-blue-400">토</span>
-          </div>
-          <div id="calendarDays" class="grid grid-cols-7 gap-1"></div>
-          <button id="goTodayBtn" type="button" class="w-full rounded-xl border border-slate-200 py-2 text-sm font-bold text-slate-600 hover:bg-slate-50">오늘로 이동</button>
-          <div>
-            <div class="mb-2 flex items-center justify-between">
-              <h2 class="text-sm font-extrabold">범주</h2>
-              <button type="button" class="text-xs font-bold text-violet-600" data-category-board="daily">범주 설정</button>
-            </div>
-            <div id="dailyCategoryFilters" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </aside>
-        <section class="space-y-4">
-          <div class="app-card p-5">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p id="dailyDateText" class="text-lg font-extrabold"></p>
-                <p id="dailyRelative" class="mt-1 text-xs text-slate-500"></p>
-              </div>
-              <button id="copyIncompleteBtn" type="button" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">미완료 항목 내일로 옮기기</button>
-            </div>
-            <div class="mt-4 grid gap-3 sm:grid-cols-4">
-              <div class="rounded-2xl bg-slate-50 p-3"><p class="text-[11px] text-slate-400">달성률</p><p id="dailyRate" class="text-xl font-extrabold text-violet-600">0%</p></div>
-              <div class="rounded-2xl bg-slate-50 p-3"><p class="text-[11px] text-slate-400">전체</p><p id="dailyTotal" class="text-xl font-extrabold">0</p></div>
-              <div class="rounded-2xl bg-slate-50 p-3"><p class="text-[11px] text-slate-400">진행중</p><p id="dailyProgress" class="text-xl font-extrabold">0</p></div>
-              <div class="rounded-2xl bg-slate-50 p-3"><p class="text-[11px] text-slate-400">완료</p><p id="dailyDone" class="text-xl font-extrabold">0</p></div>
-            </div>
-            <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div id="dailyProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-violet-500 to-indigo-400"></div></div>
-            <p id="dailyCheer" class="mt-2 hidden text-xs font-bold text-emerald-600">오늘 일정을 모두 마쳤습니다.</p>
-          </div>
-          <form id="dailyForm" class="app-card space-y-3 p-4">
-            <div class="grid gap-2 md:grid-cols-[160px_minmax(0,1fr)_auto]">
-              <select id="dailyCategory" class="input-base h-11 px-3 text-sm"></select>
-              <input id="dailyTitle" class="input-base h-11 px-3 text-sm" placeholder="오늘 해야 할 일" />
-              <button class="h-11 rounded-xl bg-violet-600 px-5 text-sm font-bold text-white hover:bg-violet-700">등록</button>
-            </div>
-            <button id="dailyDetailBtn" type="button" class="text-xs font-bold text-slate-500">+ 세부 메모 및 예정 시간 적기</button>
-            <div id="dailyDetail" class="hidden grid gap-2 md:grid-cols-2">
-              <input id="dailyTime" type="time" class="input-base h-11 px-3 text-sm" />
-              <input id="dailyMemo" class="input-base h-11 px-3 text-sm" placeholder="세부 메모" />
-            </div>
-          </form>
-          <div id="dailyStatusFilters" class="flex flex-wrap gap-1.5"></div>
-          <p class="text-xs text-slate-400">상태 뱃지를 클릭하면 시작전 → 진행중 → 완료 순으로 바뀝니다.</p>
-          <div id="dailyList" class="space-y-3"></div>
-        </section>
-      </div>
-    </section>
+    </header>
 
-    <section id="boardAction" class="hidden">
-      <div class="sidebar-layout grid items-start gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <aside class="space-y-4 lg:sticky lg:top-24">
-          <div class="app-card p-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm font-extrabold">이행 현황</h2>
-              <button id="actionTodayBtn" type="button" class="text-xs font-bold text-violet-600">오늘 확인</button>
-            </div>
-            <p id="actionTodayText" class="mt-1 text-xs text-slate-400"></p>
-            <p id="actionRate" class="mt-3 text-3xl font-extrabold text-violet-600">0%</p>
-            <p id="actionTotalText" class="text-xs text-slate-400">전체 0건</p>
-            <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div id="actionProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-violet-500 to-indigo-400"></div></div>
-            <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-              <button type="button" class="filter-btn rounded-xl py-2" data-action-status="before"><b id="beforeCount">0</b><br>시작 전</button>
-              <button type="button" class="filter-btn rounded-xl py-2" data-action-status="progress"><b id="progressCount">0</b><br>진행 중</button>
-              <button type="button" class="filter-btn rounded-xl py-2" data-action-status="complete"><b id="completeCount">0</b><br>완료</button>
-            </div>
+    <main class="mx-auto max-w-[1600px] p-4 md:p-7">
+      <!-- ==================== DAILY BOARD ==================== -->
+      <section id="boardDaily">
+        <div id="rolloverBar" class="mb-4 hidden items-center justify-between gap-3 rounded-2xl border border-amber-300/35 bg-amber-400/10 px-4 py-3 text-sm text-amber-100 backdrop-blur-md">
+          <p><i class="fa-solid fa-clock-rotate-left mr-2 text-amber-300"></i>이전 날짜에 완료하지 못한 <strong id="rolloverCount" class="text-amber-200">0</strong>개의 할 일이 있습니다. 오늘 일정으로 옮겨올까요?</p>
+          <div class="flex shrink-0 gap-2">
+            <button id="carryOverBtn" type="button" class="rounded-xl bg-amber-300/90 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-200">오늘로 가져오기</button>
+            <button id="dismissRolloverBtn" type="button" class="rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-200/80 hover:text-white">닫기</button>
           </div>
-          <div class="app-card p-4">
-            <div class="mb-2 flex items-center justify-between">
-              <h2 class="text-sm font-extrabold">기한 알림</h2>
-              <button id="resetUrgencyBtn" type="button" class="text-xs font-bold text-slate-400">초기화</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <button type="button" class="urgency-filter rounded-xl border border-slate-200 px-3 py-2 text-left font-bold" data-urgency="today">오늘 마감 <b id="todayDueCount">0</b></button>
-              <button type="button" class="urgency-filter rounded-xl border border-slate-200 px-3 py-2 text-left font-bold" data-urgency="soon">3일 이내 <b id="soonDueCount">0</b></button>
-              <button type="button" class="urgency-filter rounded-xl border border-slate-200 px-3 py-2 text-left font-bold" data-urgency="overdue">마감 초과 <b id="overdueCount">0</b></button>
-              <button type="button" class="urgency-filter rounded-xl border border-slate-200 px-3 py-2 text-left font-bold" data-urgency="followup">후속 확인 <b id="followupCount">0</b></button>
-            </div>
-          </div>
-          <div class="app-card p-4">
-            <div class="mb-2 flex items-center justify-between">
-              <h2 class="text-sm font-extrabold">관계 분류</h2>
-              <button type="button" class="text-xs font-bold text-violet-600" data-category-board="action">관리</button>
-            </div>
-            <div id="actionCategoryFilters" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div class="app-card p-4">
-            <h2 class="mb-2 text-sm font-extrabold">상대방별 보기</h2>
-            <input id="personSearch" class="input-base mb-2 h-10 px-3 text-sm" placeholder="이름 검색" />
-            <div id="personFilters" class="flex max-h-52 flex-wrap gap-1.5 overflow-auto"></div>
-          </div>
-        </aside>
-        <section class="space-y-4">
-          <form id="actionForm" class="app-card space-y-3 p-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="font-extrabold">새 이행 업무 등록</h2>
-                <p class="text-xs text-slate-400">소통에서 전달받은 업무를 바로 기록하세요.</p>
+        </div>
+
+        <div class="sidebar-layout grid items-start gap-5 lg:grid-cols-[330px_minmax(0,1fr)]">
+          <!-- Left Sidebar: Calendar + Categories + Quick Focus Timer -->
+          <aside id="dailySidebar" class="order-2 space-y-4 lg:order-1 lg:sticky lg:top-24">
+            <div class="app-card space-y-4 p-5">
+              <div class="flex items-center justify-between">
+                <button id="prevMonthBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl text-violet-200/75 hover:bg-white/10 hover:text-white"><i class="fa-solid fa-chevron-left"></i></button>
+                <strong id="calendarTitle" class="text-sm font-extrabold tracking-wide text-white">달력</strong>
+                <button id="nextMonthBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl text-violet-200/75 hover:bg-white/10 hover:text-white"><i class="fa-solid fa-chevron-right"></i></button>
               </div>
-              <button id="actionDetailBtn" type="button" class="text-xs font-bold text-slate-500">상세 입력 열기</button>
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-violet-200/50">
+                <span class="text-rose-300/85">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-sky-300/85">토</span>
+              </div>
+              <div id="calendarDays" class="grid grid-cols-7 gap-1"></div>
+              <button id="goTodayBtn" type="button" class="btn-glass w-full rounded-xl py-2.5 text-xs font-bold">
+                <i class="fa-regular fa-compass mr-1.5 text-emerald-300"></i>오늘로 이동
+              </button>
+
+              <div class="border-t border-white/10 pt-4">
+                <div class="mb-2.5 flex items-center justify-between">
+                  <h2 class="text-xs font-extrabold uppercase tracking-wider text-violet-200/75">범주 필터</h2>
+                  <button type="button" class="text-xs font-bold text-violet-300 hover:text-emerald-300" data-category-board="daily">범주 설정</button>
+                </div>
+                <div id="dailyCategoryFilters" class="flex flex-wrap gap-1.5"></div>
+              </div>
             </div>
-            <div class="grid gap-2 md:grid-cols-[150px_140px_minmax(0,1fr)_auto]">
-              <select id="actionCategory" class="input-base h-11 px-3 text-sm"></select>
-              <input id="actionPerson" class="input-base h-11 px-3 text-sm" placeholder="상대방 이름" />
-              <input id="actionTitle" class="input-base h-11 px-3 text-sm" placeholder="이행해야 할 일" />
-              <button class="h-11 rounded-xl bg-violet-600 px-5 text-sm font-bold text-white hover:bg-violet-700">등록</button>
+
+            <!-- Quick Focus Timer Widget -->
+            <div class="app-card p-5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-400/15 text-emerald-300"><i class="fa-solid fa-hourglass-half text-xs"></i></span>
+                  <h2 class="text-sm font-extrabold text-white">Quick Focus Timer</h2>
+                </div>
+                <span id="focusStatePill" class="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-bold text-violet-200/80">대기</span>
+              </div>
+
+              <div class="mt-4 flex items-center gap-4">
+                <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
+                  <svg class="h-24 w-24 -rotate-90" viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="focusRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6ee7b7" />
+                        <stop offset="50%" stop-color="#c4b5fd" />
+                        <stop offset="100%" stop-color="#fde68a" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="7" />
+                    <circle id="focusRingCircle" class="ring-glow" cx="50" cy="50" r="42" fill="none" stroke="url(#focusRingGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="focusDisplay" class="text-lg font-extrabold tabular-nums text-white">25:00</span>
+                    <span class="text-[10px] text-violet-200/60">FOCUS</span>
+                  </div>
+                </div>
+
+                <div class="min-w-0 flex-1 space-y-2.5">
+                  <p id="focusTaskLabel" class="truncate text-xs text-violet-200/75">집중할 할 일을 선택하거나 바로 시작하세요</p>
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" class="focus-preset btn-glass rounded-lg px-2 py-1 text-[11px] font-bold" data-minutes="15">15분</button>
+                    <button type="button" class="focus-preset btn-glass rounded-lg px-2 py-1 text-[11px] font-bold" data-minutes="25">25분</button>
+                    <button type="button" class="focus-preset btn-glass rounded-lg px-2 py-1 text-[11px] font-bold" data-minutes="45">45분</button>
+                    <button type="button" class="focus-preset btn-glass rounded-lg px-2 py-1 text-[11px] font-bold" data-minutes="5">휴식 5분</button>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button id="focusToggleBtn" type="button" class="btn-aurora flex-1 rounded-xl px-3 py-2 text-xs font-bold"><i class="fa-solid fa-play mr-1"></i>시작</button>
+                    <button id="focusResetBtn" type="button" class="btn-glass rounded-xl px-3 py-2 text-xs font-bold" title="초기화"><i class="fa-solid fa-rotate-left"></i></button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div id="actionDetail" class="hidden grid gap-2 md:grid-cols-4">
-              <label class="text-xs font-bold text-slate-500">첫 소통일<input id="actionFirstDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-              <label class="text-xs font-bold text-slate-500">마감일<input id="actionDueDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-              <label class="text-xs font-bold text-slate-500">후속 확인일<input id="actionFollowupDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-              <label class="text-xs font-bold text-slate-500">중요도
-                <select id="actionPriority" class="input-base mt-1 h-11 px-3 text-sm">
-                  <option value="low">낮음</option><option value="normal" selected>보통</option><option value="high">높음</option><option value="urgent">긴급</option>
+
+            <!-- Upcoming Deadline Reminders Widget (synced from Action Board) -->
+            <div class="app-card p-5">
+              <div class="mb-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-300/15 text-amber-200"><i class="fa-regular fa-bell text-xs"></i></span>
+                  <h2 class="text-sm font-extrabold text-white">다가오는 마감 알림</h2>
+                </div>
+                <button id="jumpActionFromReminder" type="button" class="text-[11px] font-bold text-violet-300 hover:text-emerald-300">이행 기록 →</button>
+              </div>
+              <div id="upcomingRemindersList" class="space-y-2"></div>
+            </div>
+          </aside>
+
+          <!-- Right Main Content: Hero Dashboard + Add Form + Reorderable Checklist -->
+          <section class="order-1 min-w-0 space-y-4 lg:order-2 lg:space-y-5">
+            <!-- Mobile Quick Date Switcher -->
+            <div class="app-card flex items-center justify-between gap-2 px-3 py-2.5 lg:hidden">
+              <button id="mobilePrevDayBtn" type="button" class="btn-glass flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" title="이전 날짜"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+              <button id="mobileJumpCalBtn" type="button" class="min-w-0 flex-1 rounded-xl px-2 py-1 text-center transition hover:bg-white/5">
+                <span id="mobileDateLabel" class="block truncate text-sm font-extrabold text-white"></span>
+                <span class="text-[10px] font-semibold text-violet-200/65">눌러서 달력 · 집중 타이머 보기</span>
+              </button>
+              <button id="mobileTodayBtn" type="button" class="btn-glass shrink-0 rounded-xl px-2.5 py-2 text-[11px] font-bold text-emerald-300">오늘</button>
+              <button id="mobileNextDayBtn" type="button" class="btn-glass flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" title="다음 날짜"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+            </div>
+            <!-- Hero Ethereal Dashboard: Progress Ring + Category Workload Wave Chart -->
+            <div class="grid gap-4 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+              <!-- Daily Progress Ring Card -->
+              <div class="app-card relative overflow-hidden p-5 md:p-6">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p id="dailyDateText" class="text-xl font-extrabold tracking-tight text-white"></p>
+                    <p id="dailyRelative" class="mt-1 text-xs font-medium text-violet-200/70"></p>
+                  </div>
+                  <button id="copyIncompleteBtn" type="button" class="btn-glass rounded-xl px-3.5 py-2 text-xs font-bold">
+                    <i class="fa-solid fa-arrow-right-from-bracket mr-1.5 text-violet-300"></i>미완료 항목 내일로 옮기기
+                  </button>
+                </div>
+
+                <div class="mt-5 flex flex-col items-center gap-5 sm:flex-row">
+                  <!-- Glowing Circular Progress Ring -->
+                  <div class="relative flex h-36 w-36 shrink-0 items-center justify-center">
+                    <svg class="h-36 w-36 -rotate-90" viewBox="0 0 140 140">
+                      <defs>
+                        <linearGradient id="auroraRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#c4b5fd" />
+                          <stop offset="50%" stop-color="#6ee7b7" />
+                          <stop offset="100%" stop-color="#fde68a" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" />
+                      <circle id="dailyProgressRing" class="ring-glow" cx="70" cy="70" r="56" fill="none" stroke="url(#auroraRingGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span id="dailyRate" class="bg-gradient-to-r from-violet-200 via-emerald-200 to-amber-200 bg-clip-text text-3xl font-black text-transparent">0%</span>
+                      <span class="mt-0.5 text-[11px] font-semibold text-violet-200/65">오늘 달성률</span>
+                    </div>
+                  </div>
+
+                  <!-- Stat Pills & Subtle Bar -->
+                  <div class="w-full flex-1 space-y-3">
+                    <div class="grid grid-cols-3 gap-2.5">
+                      <div class="glass-subcard p-3.5 text-center">
+                        <p class="text-[11px] font-semibold text-violet-200/60">전체</p>
+                        <p id="dailyTotal" class="mt-1 text-2xl font-extrabold text-white">0</p>
+                      </div>
+                      <div class="glass-subcard p-3.5 text-center">
+                        <p class="text-[11px] font-semibold text-amber-200/75">진행중</p>
+                        <p id="dailyProgress" class="mt-1 text-2xl font-extrabold text-amber-200">0</p>
+                      </div>
+                      <div class="glass-subcard p-3.5 text-center">
+                        <p class="text-[11px] font-semibold text-emerald-200/80">완료</p>
+                        <p id="dailyDone" class="mt-1 text-2xl font-extrabold text-emerald-300">0</p>
+                      </div>
+                    </div>
+                    <div class="h-2 overflow-hidden rounded-full bg-white/10">
+                      <div id="dailyProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-violet-400 via-emerald-300 to-amber-200 transition-all duration-500"></div>
+                    </div>
+                    <p id="dailyCheer" class="hidden text-xs font-bold text-emerald-300">
+                      <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>오늘 일정을 모두 마쳤습니다. 고요한 휴식을 즐기세요!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category Workload Smooth Wave Chart Card -->
+              <div class="app-card flex flex-col justify-between p-5 md:p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-white">범주별 워크로드 분포</h2>
+                    <p class="mt-0.5 text-xs text-violet-200/60">선택한 날짜의 범주별 할 일 비중을 파동 그래프로 확인합니다</p>
+                  </div>
+                  <span id="waveTotalBadge" class="shrink-0 whitespace-nowrap rounded-full border border-violet-300/30 bg-violet-400/15 px-3 py-1 text-[11px] font-bold text-violet-200">0건</span>
+                </div>
+
+                <div class="relative mt-3 h-36 w-full">
+                  <svg id="categoryWaveSvg" class="h-full w-full overflow-visible" viewBox="0 0 420 130" preserveAspectRatio="none"></svg>
+                </div>
+
+                <div id="categoryWaveLegend" class="mt-2 flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Add Daily Todo Form -->
+            <form id="dailyForm" class="app-card space-y-3 p-4 md:p-5">
+              <div class="grid gap-2.5 md:grid-cols-[165px_minmax(0,1fr)_auto]">
+                <select id="dailyCategory" class="input-base h-11 px-3.5 text-sm"></select>
+                <input id="dailyTitle" class="input-base h-11 px-4 text-sm" placeholder="오늘 해야 할 일을 입력하세요..." />
+                <button class="btn-aurora h-11 rounded-xl px-6 text-sm font-bold">
+                  <i class="fa-solid fa-plus mr-1.5"></i>등록
+                </button>
+              </div>
+              <button id="dailyDetailBtn" type="button" class="text-xs font-bold text-violet-200/75 hover:text-emerald-300">+ 세부 메모 및 예정 시간 적기</button>
+              <div id="dailyDetail" class="hidden grid gap-2.5 md:grid-cols-2">
+                <input id="dailyTime" type="time" class="input-base h-11 px-3.5 text-sm" />
+                <input id="dailyMemo" class="input-base h-11 px-4 text-sm" placeholder="세부 메모" />
+              </div>
+            </form>
+
+            <!-- Status Filters + Priority Reorder Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div id="dailyStatusFilters" class="flex flex-wrap gap-1.5"></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="sortDailyByTimeBtn" type="button" class="btn-glass rounded-xl px-3 py-1.5 text-xs font-bold" title="예정 시간 기준으로 순서를 다시 정렬합니다">
+                  <i class="fa-regular fa-clock mr-1 text-sky-300"></i>시간순 정렬
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-violet-200/60">
+              <p><i class="fa-solid fa-grip-vertical mr-1.5 text-violet-300"></i>카드를 위아래로 <strong>드래그</strong>하거나 우측 <strong>▲ / ▼ 버튼</strong>으로 우선순위를 자유롭게 조정할 수 있습니다.</p>
+              <p>체크 원형 또는 상태 뱃지 클릭: 시작전 → 진행중 → 완료</p>
+            </div>
+
+            <div id="dailyList" class="space-y-3"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== ACTION BOARD ==================== -->
+      <section id="boardAction" class="hidden">
+        <div class="sidebar-layout grid items-start gap-5 lg:grid-cols-[330px_minmax(0,1fr)]">
+          <aside id="actionSidebar" class="order-2 space-y-4 lg:order-1 lg:sticky lg:top-24">
+            <div class="app-card p-5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-white">이행 현황</h2>
+                <button id="actionTodayBtn" type="button" class="text-xs font-bold text-violet-300 hover:text-emerald-300">오늘 확인</button>
+              </div>
+              <p id="actionTodayText" class="mt-1 text-xs text-violet-200/60"></p>
+              <div class="mt-4 flex items-center gap-4">
+                <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
+                  <svg class="h-24 w-24 -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="8" />
+                    <circle id="actionProgressRing" class="ring-glow" cx="50" cy="50" r="40" fill="none" stroke="url(#auroraRingGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+                  </svg>
+                  <span id="actionRate" class="absolute text-lg font-black text-white">0%</span>
+                </div>
+                <div>
+                  <p id="actionTotalText" class="text-sm font-bold text-white">전체 0건</p>
+                  <p class="mt-1 text-xs text-violet-200/65">마감과 후속 확인까지 한눈에 추적합니다</p>
+                </div>
+              </div>
+              <div class="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+                <div id="actionProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-violet-400 via-emerald-300 to-amber-200 transition-all duration-500"></div>
+              </div>
+              <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                <button type="button" class="filter-btn glass-subcard py-2.5" data-action-status="before"><b id="beforeCount" class="text-base text-white">0</b><br><span class="text-[11px]">시작 전</span></button>
+                <button type="button" class="filter-btn glass-subcard py-2.5" data-action-status="progress"><b id="progressCount" class="text-base text-amber-200">0</b><br><span class="text-[11px]">진행 중</span></button>
+                <button type="button" class="filter-btn glass-subcard py-2.5" data-action-status="complete"><b id="completeCount" class="text-base text-emerald-300">0</b><br><span class="text-[11px]">완료</span></button>
+              </div>
+            </div>
+
+            <div class="app-card p-5">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-white">기한 알림</h2>
+                <button id="resetUrgencyBtn" type="button" class="text-xs font-bold text-violet-200/60 hover:text-white">초기화</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" class="urgency-filter glass-subcard px-3 py-2.5 text-left font-bold" data-urgency="today">오늘 마감 <b id="todayDueCount" class="ml-1 text-rose-300">0</b></button>
+                <button type="button" class="urgency-filter glass-subcard px-3 py-2.5 text-left font-bold" data-urgency="soon">3일 이내 <b id="soonDueCount" class="ml-1 text-amber-200">0</b></button>
+                <button type="button" class="urgency-filter glass-subcard px-3 py-2.5 text-left font-bold" data-urgency="overdue">마감 초과 <b id="overdueCount" class="ml-1 text-rose-300">0</b></button>
+                <button type="button" class="urgency-filter glass-subcard px-3 py-2.5 text-left font-bold" data-urgency="followup">후속 확인 <b id="followupCount" class="ml-1 text-violet-300">0</b></button>
+              </div>
+            </div>
+
+            <div class="app-card p-5">
+              <div class="mb-2.5 flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-white">관계 분류</h2>
+                <button type="button" class="text-xs font-bold text-violet-300 hover:text-emerald-300" data-category-board="action">관리</button>
+              </div>
+              <div id="actionCategoryFilters" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="app-card p-5">
+              <h2 class="mb-2.5 text-sm font-extrabold text-white">상대방별 보기</h2>
+              <input id="personSearch" class="input-base mb-2.5 h-10 px-3 text-sm" placeholder="이름 검색" />
+              <div id="personFilters" class="flex max-h-52 flex-wrap gap-1.5 overflow-auto"></div>
+            </div>
+          </aside>
+
+          <section class="order-1 min-w-0 space-y-4 lg:order-2">
+            <form id="actionForm" class="app-card space-y-3 p-4 md:p-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-extrabold text-white">새 이행 업무 등록</h2>
+                  <p class="text-xs text-violet-200/60">소통에서 전달받은 업무를 바로 기록하세요.</p>
+                </div>
+                <button id="actionDetailBtn" type="button" class="text-xs font-bold text-violet-300 hover:text-emerald-300">상세 입력 열기</button>
+              </div>
+              <div class="grid gap-2.5 md:grid-cols-[150px_145px_minmax(0,1fr)_auto]">
+                <select id="actionCategory" class="input-base h-11 px-3 text-sm"></select>
+                <input id="actionPerson" class="input-base h-11 px-3 text-sm" placeholder="상대방 이름" />
+                <input id="actionTitle" class="input-base h-11 px-3.5 text-sm" placeholder="이행해야 할 일" />
+                <button class="btn-aurora h-11 rounded-xl px-6 text-sm font-bold">등록</button>
+              </div>
+              <div id="actionDetail" class="hidden grid gap-2.5 md:grid-cols-4">
+                <label class="text-xs font-bold text-violet-200/70">첫 소통일<input id="actionFirstDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+                <label class="text-xs font-bold text-violet-200/70">마감일<input id="actionDueDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+                <label class="text-xs font-bold text-violet-200/70">후속 확인일<input id="actionFollowupDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+                <label class="text-xs font-bold text-violet-200/70">중요도
+                  <select id="actionPriority" class="input-base mt-1 h-11 px-3 text-sm">
+                    <option value="low">낮음</option><option value="normal" selected>보통</option><option value="high">높음</option><option value="urgent">긴급</option>
+                  </select>
+                </label>
+                <textarea id="actionNote" class="input-base min-h-20 px-3.5 py-2.5 text-sm md:col-span-4" placeholder="기타 메모"></textarea>
+              </div>
+            </form>
+
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div id="actionViews" class="flex gap-1.5">
+                <button type="button" class="view-btn rounded-xl px-3.5 py-2 text-sm" data-view="active">진행 업무</button>
+                <button type="button" class="view-btn rounded-xl px-3.5 py-2 text-sm" data-view="all">전체 업무</button>
+                <button type="button" class="view-btn rounded-xl px-3.5 py-2 text-sm" data-view="complete">완료 보기</button>
+              </div>
+              <div class="flex w-full flex-wrap gap-2 sm:w-auto">
+                <input id="actionSearch" class="input-base h-10 min-w-0 flex-1 px-3.5 text-sm sm:w-44 sm:flex-none" placeholder="검색" />
+                <select id="actionSort" class="input-base h-10 min-w-0 flex-1 px-3 text-sm sm:w-auto sm:flex-none">
+                  <option value="dueAsc">마감일 가까운 순</option>
+                  <option value="followupAsc">후속 확인일 가까운 순</option>
+                  <option value="firstDesc">첫 소통일 최신 순</option>
+                  <option value="createdDesc">최근 등록 순</option>
+                  <option value="person">상대방 이름순</option>
+                  <option value="priority">중요도 높은 순</option>
+                  <option value="status">상태순</option>
                 </select>
-              </label>
-              <textarea id="actionNote" class="input-base min-h-20 px-3 py-2 text-sm md:col-span-4" placeholder="기타 메모"></textarea>
+              </div>
             </div>
-          </form>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div id="actionViews" class="flex gap-1.5">
-              <button type="button" class="view-btn rounded-xl px-3 py-2 text-sm" data-view="active">진행 업무</button>
-              <button type="button" class="view-btn rounded-xl px-3 py-2 text-sm" data-view="all">전체 업무</button>
-              <button type="button" class="view-btn rounded-xl px-3 py-2 text-sm" data-view="complete">완료 보기</button>
-            </div>
-            <div class="flex gap-2">
-              <input id="actionSearch" class="input-base h-10 w-40 px-3 text-sm" placeholder="검색" />
-              <select id="actionSort" class="input-base h-10 px-2 text-sm">
-                <option value="dueAsc">마감일 가까운 순</option>
-                <option value="followupAsc">후속 확인일 가까운 순</option>
-                <option value="firstDesc">첫 소통일 최신 순</option>
-                <option value="createdDesc">최근 등록 순</option>
-                <option value="person">상대방 이름순</option>
-                <option value="priority">중요도 높은 순</option>
-                <option value="status">상태순</option>
-              </select>
-            </div>
-          </div>
-          <p id="actionFilterText" class="text-xs text-slate-400"></p>
-          <div id="actionList" class="space-y-3"></div>
-        </section>
-      </div>
-    </section>
-  </main>
+            <p id="actionFilterText" class="text-xs text-violet-200/60"></p>
+            <div id="actionList" class="space-y-3"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
 
+  <!-- ==================== MODALS ==================== -->
   <div id="editDailyModal" class="modal-backdrop">
     <form id="editDailyForm" class="modal-panel">
-      <div class="flex items-center justify-between border-b px-6 py-5"><h2 class="text-lg font-extrabold">할일 수정</h2><button type="button" class="close-modal" data-close="editDailyModal"><i class="fa-solid fa-xmark"></i></button></div>
-      <div class="grid gap-3 p-6 md:grid-cols-2">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <h2 class="text-lg font-extrabold text-white">할일 수정</h2>
+        <button type="button" class="close-modal text-violet-200/70 hover:text-white" data-close="editDailyModal"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="grid gap-3.5 p-6 md:grid-cols-2">
         <input id="editDailyId" type="hidden" />
-        <label class="text-xs font-bold text-slate-500">날짜<input id="editDailyDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500">범주<select id="editDailyCategory" class="input-base mt-1 h-11 px-3 text-sm"></select></label>
-        <label class="text-xs font-bold text-slate-500 md:col-span-2">제목<input id="editDailyTitle" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500">상태
+        <label class="text-xs font-bold text-violet-200/75">날짜<input id="editDailyDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75">범주<select id="editDailyCategory" class="input-base mt-1 h-11 px-3 text-sm"></select></label>
+        <label class="text-xs font-bold text-violet-200/75 md:col-span-2">제목<input id="editDailyTitle" class="input-base mt-1 h-11 px-3.5 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75">상태
           <select id="editDailyStatus" class="input-base mt-1 h-11 px-3 text-sm"><option value="TODO">시작전</option><option value="IN_PROGRESS">진행중</option><option value="DONE">완료</option></select>
         </label>
-        <label class="text-xs font-bold text-slate-500">예정 시간<input id="editDailyTime" type="time" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500 md:col-span-2">메모<textarea id="editDailyMemo" class="input-base mt-1 min-h-20 px-3 py-2 text-sm"></textarea></label>
+        <label class="text-xs font-bold text-violet-200/75">예정 시간<input id="editDailyTime" type="time" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75 md:col-span-2">메모<textarea id="editDailyMemo" class="input-base mt-1 min-h-20 px-3.5 py-2.5 text-sm"></textarea></label>
       </div>
-      <div class="flex justify-between gap-2 border-t px-6 py-5">
-        <button id="deleteDailyBtn" type="button" class="rounded-xl px-4 py-2.5 text-sm font-bold text-rose-500">삭제</button>
-        <div class="flex gap-2"><button type="button" class="close-modal rounded-xl border px-4 py-2.5 text-sm font-bold" data-close="editDailyModal">취소</button><button class="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-bold text-white">저장</button></div>
+      <div class="flex justify-between gap-2 border-t border-white/10 px-6 py-5">
+        <button id="deleteDailyBtn" type="button" class="rounded-xl px-4 py-2.5 text-sm font-bold text-rose-300 hover:bg-rose-500/15">삭제</button>
+        <div class="flex gap-2">
+          <button type="button" class="close-modal btn-glass rounded-xl px-4 py-2.5 text-sm font-bold" data-close="editDailyModal">취소</button>
+          <button class="btn-aurora rounded-xl px-5 py-2.5 text-sm font-bold">저장</button>
+        </div>
       </div>
     </form>
   </div>
 
   <div id="editActionModal" class="modal-backdrop">
     <form id="editActionForm" class="modal-panel">
-      <div class="flex items-center justify-between border-b px-6 py-5"><div><h2 class="text-lg font-extrabold">이행 업무 수정</h2><p class="text-xs text-slate-400">소통 기록과 진행 상태를 수정합니다.</p></div><button type="button" class="close-modal" data-close="editActionModal"><i class="fa-solid fa-xmark"></i></button></div>
-      <div class="grid gap-3 p-6 md:grid-cols-2">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">이행 업무 수정</h2>
+          <p class="text-xs text-violet-200/60">소통 기록과 진행 상태를 수정합니다.</p>
+        </div>
+        <button type="button" class="close-modal text-violet-200/70 hover:text-white" data-close="editActionModal"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="grid gap-3.5 p-6 md:grid-cols-2">
         <input id="editActionId" type="hidden" />
-        <label class="text-xs font-bold text-slate-500">관계 분류<select id="editActionCategory" class="input-base mt-1 h-11 px-3 text-sm"></select></label>
-        <label class="text-xs font-bold text-slate-500">상대방<input id="editActionPerson" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500 md:col-span-2">이행해야 할 일<input id="editActionTitle" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500">첫 소통일<input id="editActionFirst" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500">마감일<input id="editActionDue" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500">후속 확인일<input id="editActionFollow" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="text-xs font-bold text-slate-500">중요도
+        <label class="text-xs font-bold text-violet-200/75">관계 분류<select id="editActionCategory" class="input-base mt-1 h-11 px-3 text-sm"></select></label>
+        <label class="text-xs font-bold text-violet-200/75">상대방<input id="editActionPerson" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75 md:col-span-2">이행해야 할 일<input id="editActionTitle" class="input-base mt-1 h-11 px-3.5 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75">첫 소통일<input id="editActionFirst" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75">마감일<input id="editActionDue" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75">후속 확인일<input id="editActionFollow" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+        <label class="text-xs font-bold text-violet-200/75">중요도
           <select id="editActionPriority" class="input-base mt-1 h-11 px-3 text-sm"><option value="low">낮음</option><option value="normal">보통</option><option value="high">높음</option><option value="urgent">긴급</option></select>
         </label>
-        <label class="text-xs font-bold text-slate-500">상태
+        <label class="text-xs font-bold text-violet-200/75">상태
           <select id="editActionStatus" class="input-base mt-1 h-11 px-3 text-sm"><option value="before">시작 전</option><option value="progress">진행 중</option><option value="complete">완료</option></select>
         </label>
-        <label class="text-xs font-bold text-slate-500 md:col-span-2">기타 메모<textarea id="editActionNote" class="input-base mt-1 min-h-20 px-3 py-2 text-sm"></textarea></label>
+        <label class="text-xs font-bold text-violet-200/75 md:col-span-2">기타 메모<textarea id="editActionNote" class="input-base mt-1 min-h-20 px-3.5 py-2.5 text-sm"></textarea></label>
       </div>
-      <div class="flex justify-between gap-2 border-t px-6 py-5">
-        <button id="deleteActionBtn" type="button" class="rounded-xl px-4 py-2.5 text-sm font-bold text-rose-500">업무 삭제</button>
-        <div class="flex gap-2"><button type="button" class="close-modal rounded-xl border px-4 py-2.5 text-sm font-bold" data-close="editActionModal">취소</button><button class="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-bold text-white">수정 저장</button></div>
+      <div class="flex justify-between gap-2 border-t border-white/10 px-6 py-5">
+        <button id="deleteActionBtn" type="button" class="rounded-xl px-4 py-2.5 text-sm font-bold text-rose-300 hover:bg-rose-500/15">업무 삭제</button>
+        <div class="flex gap-2">
+          <button type="button" class="close-modal btn-glass rounded-xl px-4 py-2.5 text-sm font-bold" data-close="editActionModal">취소</button>
+          <button class="btn-aurora rounded-xl px-5 py-2.5 text-sm font-bold">수정 저장</button>
+        </div>
       </div>
     </form>
   </div>
 
   <div id="moveModal" class="modal-backdrop">
     <form id="moveForm" class="modal-panel" style="width:min(520px,100%)">
-      <div class="border-b px-6 py-5"><h2 id="moveTitle" class="text-lg font-extrabold">다른 보드로 옮기기</h2><p class="mt-1 text-xs text-slate-400">옮기면 원래 보드에서는 빠지고 대상 보드에만 남습니다.</p></div>
-      <div class="space-y-3 p-6">
-        <label class="block text-xs font-bold text-slate-500">제목<input id="moveTitleInput" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-        <label class="block text-xs font-bold text-slate-500">대상 분류<select id="moveCategory" class="input-base mt-1 h-11 px-3 text-sm"></select></label>
+      <div class="border-b border-white/10 px-6 py-5">
+        <h2 id="moveTitle" class="text-lg font-extrabold text-white">다른 보드로 옮기기</h2>
+        <p class="mt-1 text-xs text-violet-200/60">옮기면 원래 보드에서는 빠지고 대상 보드에만 남습니다.</p>
+      </div>
+      <div class="space-y-3.5 p-6">
+        <label class="block text-xs font-bold text-violet-200/75">제목<input id="moveTitleInput" class="input-base mt-1 h-11 px-3.5 text-sm" /></label>
+        <label class="block text-xs font-bold text-violet-200/75">대상 분류<select id="moveCategory" class="input-base mt-1 h-11 px-3 text-sm"></select></label>
         <div id="moveDailyFields" class="grid gap-3 md:grid-cols-2">
-          <label class="text-xs font-bold text-slate-500">날짜<input id="moveDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-          <label class="text-xs font-bold text-slate-500">예정 시간<input id="moveTime" type="time" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-          <label class="text-xs font-bold text-slate-500 md:col-span-2">메모<textarea id="moveMemo" class="input-base mt-1 min-h-16 px-3 py-2 text-sm"></textarea></label>
+          <label class="text-xs font-bold text-violet-200/75">날짜<input id="moveDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+          <label class="text-xs font-bold text-violet-200/75">예정 시간<input id="moveTime" type="time" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+          <label class="text-xs font-bold text-violet-200/75 md:col-span-2">메모<textarea id="moveMemo" class="input-base mt-1 min-h-16 px-3.5 py-2 text-sm"></textarea></label>
         </div>
         <div id="moveActionFields" class="hidden grid gap-3 md:grid-cols-2">
-          <label class="text-xs font-bold text-slate-500">상대방 이름<input id="movePerson" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-          <label class="text-xs font-bold text-slate-500">첫 소통일<input id="moveFirstDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-          <label class="text-xs font-bold text-slate-500">마감일<input id="moveDueDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
-          <label class="text-xs font-bold text-slate-500">중요도
+          <label class="text-xs font-bold text-violet-200/75">상대방 이름<input id="movePerson" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+          <label class="text-xs font-bold text-violet-200/75">첫 소통일<input id="moveFirstDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+          <label class="text-xs font-bold text-violet-200/75">마감일<input id="moveDueDate" type="date" class="input-base mt-1 h-11 px-3 text-sm" /></label>
+          <label class="text-xs font-bold text-violet-200/75">중요도
             <select id="movePriority" class="input-base mt-1 h-11 px-3 text-sm"><option value="low">낮음</option><option value="normal" selected>보통</option><option value="high">높음</option><option value="urgent">긴급</option></select>
           </label>
-          <label class="text-xs font-bold text-slate-500 md:col-span-2">메모<textarea id="moveNote" class="input-base mt-1 min-h-16 px-3 py-2 text-sm"></textarea></label>
+          <label class="text-xs font-bold text-violet-200/75 md:col-span-2">메모<textarea id="moveNote" class="input-base mt-1 min-h-16 px-3.5 py-2 text-sm"></textarea></label>
         </div>
       </div>
-      <div class="flex justify-end gap-2 border-t px-6 py-5">
-        <button type="button" class="close-modal rounded-xl border px-4 py-2.5 text-sm font-bold" data-close="moveModal">취소</button>
-        <button class="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-bold text-white">옮기기</button>
+      <div class="flex justify-end gap-2 border-t border-white/10 px-6 py-5">
+        <button type="button" class="close-modal btn-glass rounded-xl px-4 py-2.5 text-sm font-bold" data-close="moveModal">취소</button>
+        <button class="btn-aurora rounded-xl px-5 py-2.5 text-sm font-bold">옮기기</button>
       </div>
     </form>
   </div>
 
   <div id="categoryModal" class="modal-backdrop">
     <div class="modal-panel" style="width:min(520px,100%)">
-      <div class="flex items-center justify-between border-b px-6 py-5"><div><h2 class="text-lg font-extrabold">분류 관리</h2><p class="text-xs text-slate-400">지금 보고 있는 보드의 분류만 수정됩니다.</p></div><button type="button" class="close-modal" data-close="categoryModal"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">분류 관리</h2>
+          <p class="text-xs text-violet-200/60">지금 보고 있는 보드의 분류만 수정됩니다.</p>
+        </div>
+        <button type="button" class="close-modal text-violet-200/70 hover:text-white" data-close="categoryModal"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
       <form id="addCategoryForm" class="flex gap-2 p-6">
-        <input id="newCategoryName" class="input-base h-11 px-3 text-sm" placeholder="분류명" />
-        <input id="newCategoryColor" type="color" value="#5b4be5" class="h-11 w-14 rounded-xl border border-slate-200" />
-        <button class="rounded-xl bg-violet-600 px-4 text-sm font-bold text-white">추가</button>
+        <input id="newCategoryName" class="input-base h-11 px-3.5 text-sm" placeholder="분류명" />
+        <input id="newCategoryColor" type="color" value="#a78bfa" class="h-11 w-14 cursor-pointer rounded-xl border border-white/20 bg-transparent p-1" />
+        <button class="btn-aurora shrink-0 rounded-xl px-4 text-sm font-bold">추가</button>
       </form>
       <div id="categoryManageList" class="space-y-2 px-6 pb-6"></div>
     </div>
@@ -333,45 +953,48 @@
 
   <div id="confirmModal" class="modal-backdrop">
     <div class="modal-panel" style="width:min(440px,100%)">
-      <div class="p-6"><h2 id="confirmTitle" class="text-lg font-extrabold">확인</h2><p id="confirmMessage" class="mt-2 text-sm leading-6 text-slate-500"></p></div>
-      <div class="flex justify-end gap-2 border-t px-6 py-5">
-        <button id="confirmCancelBtn" type="button" class="rounded-xl border px-4 py-2.5 text-sm font-bold">취소</button>
-        <button id="confirmActionBtn" type="button" class="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-bold text-white">확인</button>
+      <div class="p-6">
+        <h2 id="confirmTitle" class="text-lg font-extrabold text-white">확인</h2>
+        <p id="confirmMessage" class="mt-2 text-sm leading-6 text-violet-100/75"></p>
+      </div>
+      <div class="flex justify-end gap-2 border-t border-white/10 px-6 py-5">
+        <button id="confirmCancelBtn" type="button" class="btn-glass rounded-xl px-4 py-2.5 text-sm font-bold">취소</button>
+        <button id="confirmActionBtn" type="button" class="btn-aurora rounded-xl px-5 py-2.5 text-sm font-bold">확인</button>
       </div>
     </div>
   </div>
 
   <div id="syncModal" class="modal-backdrop">
     <div class="modal-panel" style="width:min(640px,100%)">
-      <div class="flex items-center justify-between border-b px-6 py-5">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
         <div>
-          <h2 class="text-lg font-extrabold">동기화 설정</h2>
-          <p class="mt-1 text-xs text-slate-500">기존 GitHub 방식은 그대로 두고, Firebase 실시간 동기화를 추가로 켤 수 있습니다.</p>
+          <h2 class="text-lg font-extrabold text-white">동기화 설정</h2>
+          <p class="mt-1 text-xs text-violet-200/65">기존 GitHub 방식은 그대로 두고, Firebase 실시간 동기화를 추가로 켤 수 있습니다.</p>
         </div>
-        <button type="button" class="close-modal" data-close="syncModal"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="close-modal text-violet-200/70 hover:text-white" data-close="syncModal"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <div class="space-y-6 p-6">
-        <section class="space-y-3 rounded-2xl border border-slate-200 p-4">
-          <h3 class="text-sm font-extrabold">GitHub 자동 동기화</h3>
-          <label class="block text-xs font-bold text-slate-500">Access Token (fine-grained)
-            <input id="syncTokenInput" type="password" class="input-base mt-1 h-11 px-3 text-sm" placeholder="github_pat_..." autocomplete="off" />
+      <div class="space-y-5 p-6">
+        <section class="glass-subcard space-y-3 p-4">
+          <h3 class="text-sm font-extrabold text-white">GitHub 자동 동기화</h3>
+          <label class="block text-xs font-bold text-violet-200/75">Access Token (fine-grained)
+            <input id="syncTokenInput" type="password" class="input-base mt-1 h-11 px-3.5 text-sm" placeholder="github_pat_..." autocomplete="off" />
           </label>
-          <p class="text-[11px] leading-5 text-slate-400">기존 desktop 저장소용 토큰을 그대로 씁니다. 업로드 파일은 json/planner-backup.json이며, 이 파일이 아직 없으면 기존 comm-backup.json과 todo-backup.json을 읽어 옵니다.</p>
-          <label class="flex items-center gap-2 rounded-xl bg-slate-50 p-3 text-sm font-semibold"><input id="syncAutoInput" type="checkbox" class="h-4 w-4 accent-violet-600" />자동 백업 켜기 (수정 후 5초 뒤 자동 업로드)</label>
-          <p id="syncStatusText" class="rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-500">마지막 업로드: 기록 없음</p>
+          <p class="text-[11px] leading-5 text-violet-200/55">기존 desktop 저장소용 토큰을 그대로 씁니다. 업로드 파일은 json/planner-backup.json이며, 이 파일이 아직 없으면 기존 comm-backup.json과 todo-backup.json을 읽어 옵니다.</p>
+          <label class="flex items-center gap-2 rounded-xl bg-white/5 p-3 text-sm font-semibold text-violet-100"><input id="syncAutoInput" type="checkbox" class="h-4 w-4 accent-violet-400" />자동 백업 켜기 (수정 후 5초 뒤 자동 업로드)</label>
+          <p id="syncStatusText" class="rounded-xl bg-white/5 px-3 py-2 text-xs text-violet-200/70">마지막 업로드: 기록 없음</p>
         </section>
-        <section class="space-y-3 rounded-2xl border border-violet-100 bg-violet-50/40 p-4">
-          <h3 class="text-sm font-extrabold">Firebase 실시간 동기화</h3>
-          <label class="flex items-center gap-2 text-sm font-semibold"><input id="firebaseEnabledInput" type="checkbox" class="h-4 w-4 accent-violet-600" />Firebase 사용 (다른 기기에 바로 반영)</label>
-          <label class="block text-xs font-bold text-slate-500">공유 암호
-            <input id="firebasePassInput" class="input-base mt-1 h-11 px-3 text-sm" placeholder="기기마다 같은 긴 암호" autocomplete="off" />
+        <section class="space-y-3 rounded-2xl border border-violet-300/25 bg-violet-400/10 p-4">
+          <h3 class="text-sm font-extrabold text-white">Firebase 실시간 동기화</h3>
+          <label class="flex items-center gap-2 text-sm font-semibold text-violet-100"><input id="firebaseEnabledInput" type="checkbox" class="h-4 w-4 accent-emerald-400" />Firebase 사용 (다른 기기에 바로 반영)</label>
+          <label class="block text-xs font-bold text-violet-200/75">공유 암호
+            <input id="firebasePassInput" class="input-base mt-1 h-11 px-3.5 text-sm" placeholder="기기마다 같은 긴 암호" autocomplete="off" />
           </label>
-          <label class="block text-xs font-bold text-slate-500">firebaseConfig 붙여넣기
-            <textarea id="firebaseConfigInput" class="input-base mt-1 min-h-28 px-3 py-2 text-xs" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, authDomain: &quot;...&quot;, projectId: &quot;...&quot;, appId: &quot;...&quot; };"></textarea>
+          <label class="block text-xs font-bold text-violet-200/75">firebaseConfig 붙여넣기
+            <textarea id="firebaseConfigInput" class="input-base mt-1 min-h-28 px-3.5 py-2.5 text-xs" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, authDomain: &quot;...&quot;, projectId: &quot;...&quot;, appId: &quot;...&quot; };"></textarea>
           </label>
-          <p id="firebaseStatusText" class="rounded-xl bg-white px-3 py-2 text-xs text-slate-500">Firebase: 아직 연결 안 함</p>
-          <details class="rounded-xl bg-white p-3 text-xs leading-6 text-slate-600">
-            <summary class="cursor-pointer font-bold text-slate-700">Firebase를 처음 만드는 순서</summary>
+          <p id="firebaseStatusText" class="rounded-xl bg-black/25 px-3 py-2 text-xs text-violet-200/75">Firebase: 아직 연결 안 함</p>
+          <details class="rounded-xl bg-black/20 p-3 text-xs leading-6 text-violet-100/75">
+            <summary class="cursor-pointer font-bold text-violet-200">Firebase를 처음 만드는 순서</summary>
             <ol class="mt-2 list-decimal space-y-1 pl-4">
               <li>Google 계정으로 console.firebase.google.com 에 가입합니다.</li>
               <li>프로젝트 추가 후 Firestore Database를 만듭니다. 위치는 asia-northeast3을 권합니다.</li>
@@ -391,14 +1014,30 @@ service cloud.firestore {
           </details>
         </section>
       </div>
-      <div class="flex justify-end gap-2 border-t px-6 py-5">
-        <button type="button" class="close-modal rounded-xl border px-4 py-2.5 text-sm font-bold" data-close="syncModal">닫기</button>
-        <button id="syncSaveBtn" type="button" class="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-bold text-white">저장</button>
+      <div class="flex justify-end gap-2 border-t border-white/10 px-6 py-5">
+        <button type="button" class="close-modal btn-glass rounded-xl px-4 py-2.5 text-sm font-bold" data-close="syncModal">닫기</button>
+        <button id="syncSaveBtn" type="button" class="btn-aurora rounded-xl px-5 py-2.5 text-sm font-bold">저장</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast"><i class="fa-solid fa-circle-check text-emerald-400"></i><span id="toastMessage" class="text-sm font-medium"></span></div>
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="모바일 하단 메뉴">
+    <button type="button" class="mobile-nav-btn board-btn flex flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] font-bold" data-board="daily">
+      <i class="fa-regular fa-calendar-check text-base"></i>
+      <span>하루 일정</span>
+    </button>
+    <button type="button" class="mobile-nav-btn board-btn flex flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] font-bold" data-board="action">
+      <i class="fa-solid fa-bolt text-base"></i>
+      <span>이행 기록</span>
+    </button>
+    <button id="mobileToolsBtn" type="button" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] font-bold">
+      <i class="fa-solid fa-sliders text-base"></i>
+      <span>달력 · 도구</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"><i class="fa-solid fa-circle-check text-emerald-300"></i><span id="toastMessage" class="text-sm font-medium"></span></div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -419,25 +1058,32 @@ service cloud.firestore {
       const FIREBASE_KEY = "sync_planner_firebase";
       const DEVICE_KEY = "sync_planner_device_id";
       const DAILY_CATEGORIES = [
-        { id: "cat_academy", name: "A학원", color: "#8b5cf6" },
-        { id: "cat_work", name: "업무/과제", color: "#3b82f6" },
-        { id: "cat_study", name: "자기계발", color: "#06b6d4" },
-        { id: "cat_workout", name: "운동/건강", color: "#10b981" },
-        { id: "cat_personal", name: "개인/생활", color: "#f59e0b" }
+        { id: "cat_academy", name: "A학원", color: "#a78bfa" },
+        { id: "cat_work", name: "업무/과제", color: "#60a5fa" },
+        { id: "cat_study", name: "자기계발", color: "#22d3ee" },
+        { id: "cat_workout", name: "운동/건강", color: "#34d399" },
+        { id: "cat_personal", name: "개인/생활", color: "#fbbf24" }
       ];
       const ACTION_CATEGORIES = [
-        { id: "student", name: "학생", color: "#5B6EE1" },
-        { id: "parent", name: "학부모", color: "#E0782E" },
-        { id: "teacher", name: "교사", color: "#0F9D76" },
-        { id: "manager", name: "관리자", color: "#A855F7" },
-        { id: "organization", name: "외부기관", color: "#0EA5E9" },
-        { id: "personal", name: "개인", color: "#64748B" }
+        { id: "student", name: "학생", color: "#818cf8" },
+        { id: "parent", name: "학부모", color: "#fb923c" },
+        { id: "teacher", name: "교사", color: "#34d399" },
+        { id: "manager", name: "관리자", color: "#c084fc" },
+        { id: "organization", name: "외부기관", color: "#38bdf8" },
+        { id: "personal", name: "개인", color: "#94a3b8" }
       ];
       const DAILY_STATUS = ["TODO", "IN_PROGRESS", "DONE"];
       const DAILY_LABEL = { TODO: ["시작전", "status-before"], IN_PROGRESS: ["진행중", "status-progress"], DONE: ["완료", "status-complete"] };
       const ACTION_STATUS = { before: ["시작 전", "status-before"], progress: ["진행 중", "status-progress"], complete: ["완료", "status-complete"] };
       const PRIORITY = { low: ["낮음", "priority-low"], normal: ["보통", "priority-normal"], high: ["높음", "priority-high"], urgent: ["긴급", "priority-urgent"] };
       const PRIORITY_WEIGHT = { urgent: 0, high: 1, normal: 2, low: 3 };
+
+      function safeGetStorage(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+      }
 
       let state = loadState();
       let ui = loadUi();
@@ -452,8 +1098,17 @@ service cloud.firestore {
       let firebaseUnsub = null;
       let firebaseBooted = false;
       let lastFirebaseSent = 0;
-      const deviceId = localStorage.getItem(DEVICE_KEY) || makeId("device");
-      localStorage.setItem(DEVICE_KEY, deviceId);
+      let draggedDailyId = null;
+
+      // Quick Focus Timer state
+      let focusTotalSec = 25 * 60;
+      let focusRemainSec = 25 * 60;
+      let focusInterval = null;
+      let focusRunning = false;
+      let focusLinkedTitle = "";
+
+      const deviceId = safeGetStorage(DEVICE_KEY) || makeId("device");
+      safeSetStorage(DEVICE_KEY, deviceId);
 
       function getTodayString() {
         const today = new Date();
@@ -474,15 +1129,52 @@ service cloud.firestore {
         return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
       }
       function readJson(key) {
-        try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (error) { return null; }
+        try { return JSON.parse(safeGetStorage(key) || "null"); } catch (error) { return null; }
       }
       function emptyDaily() { return { categories: DAILY_CATEGORIES.map((item) => ({ ...item })), todos: [] }; }
       function emptyAction() { return { categories: ACTION_CATEGORIES.map((item) => ({ ...item })), tasks: [] }; }
 
-      // 첫 실행에서만 기존 두 앱의 브라우저 저장값을 각 보드로 이관합니다. 데모 할 일은 새로 넣지 않습니다.
+      // Normalize manual priority order per date for existing/migrated todos
+      function normalizeDailyOrders(todos) {
+        if (!Array.isArray(todos)) return;
+        const byDate = {};
+        todos.forEach((item) => {
+          const d = item.date || "";
+          if (!byDate[d]) byDate[d] = [];
+          byDate[d].push(item);
+        });
+        Object.values(byDate).forEach((list) => {
+          const hasAnyOrder = list.some((t) => typeof t.order === "number" && Number.isFinite(t.order));
+          if (!hasAnyOrder) {
+            list.sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+            list.forEach((t, idx) => { t.order = idx; });
+          } else {
+            let maxOrder = Math.max(-1, ...list.filter((t) => typeof t.order === "number" && Number.isFinite(t.order)).map((t) => t.order));
+            list.forEach((t) => {
+              if (typeof t.order !== "number" || !Number.isFinite(t.order)) {
+                maxOrder += 1;
+                t.order = maxOrder;
+              }
+            });
+            list.sort((a, b) => a.order - b.order);
+            list.forEach((t, idx) => { t.order = idx; });
+          }
+        });
+      }
+
+      function nextOrderForDate(date) {
+        const list = state.daily.todos.filter((item) => item.date === date);
+        if (!list.length) return 0;
+        const maxOrder = Math.max(...list.map((item, idx) => (typeof item.order === "number" ? item.order : idx)));
+        return maxOrder + 1;
+      }
+
       function loadState() {
         const saved = readJson(STORAGE_KEY);
-        if (saved?.daily && saved?.action && Array.isArray(saved.daily.todos) && Array.isArray(saved.action.tasks)) return saved;
+        if (saved?.daily && saved?.action && Array.isArray(saved.daily.todos) && Array.isArray(saved.action.tasks)) {
+          normalizeDailyOrders(saved.daily.todos);
+          return saved;
+        }
         const legacyAction = readJson(LEGACY_ACTION);
         const legacyTodos = readJson(LEGACY_TODOS);
         const legacyCategories = readJson(LEGACY_CATEGORIES);
@@ -494,12 +1186,14 @@ service cloud.firestore {
           action.categories = legacyAction.categories;
           action.tasks = legacyAction.tasks;
         }
-        const migratedAt = Math.max(Number(localStorage.getItem("sync_comm_local_updated") || 0), Number(localStorage.getItem("sync_todo_local_updated") || 0), 0);
+        normalizeDailyOrders(daily.todos);
+        const migratedAt = Math.max(Number(safeGetStorage("sync_comm_local_updated") || 0), Number(safeGetStorage("sync_todo_local_updated") || 0), 0);
         const next = { daily, action, updatedAt: migratedAt };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        if (migratedAt) localStorage.setItem(SYNC_KEY_LOCAL, String(migratedAt));
+        safeSetStorage(STORAGE_KEY, JSON.stringify(next));
+        if (migratedAt) safeSetStorage(SYNC_KEY_LOCAL, String(migratedAt));
         return next;
       }
+
       function loadUi() {
         const saved = readJson(UI_KEY) || {};
         return {
@@ -511,17 +1205,17 @@ service cloud.firestore {
           action: saved.action || { view: "active", status: "all", category: "all", person: "all", urgency: "all", search: "", sort: "dueAsc" }
         };
       }
-      function saveUi() { localStorage.setItem(UI_KEY, JSON.stringify(ui)); }
+      function saveUi() { safeSetStorage(UI_KEY, JSON.stringify(ui)); }
       function saveState() {
         if (!suppressRemoteWrite) state.updatedAt = Date.now();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        safeSetStorage(STORAGE_KEY, JSON.stringify(state));
         if (!suppressRemoteWrite) {
-          localStorage.setItem(SYNC_KEY_LOCAL, String(state.updatedAt));
+          safeSetStorage(SYNC_KEY_LOCAL, String(state.updatedAt));
           scheduleGithubPush();
           scheduleFirebasePush();
         }
       }
-      function showToast(message, icon = "fa-circle-check", color = "text-emerald-400") {
+      function showToast(message, icon = "fa-circle-check", color = "text-emerald-300") {
         $("#toastMessage").textContent = message;
         $("#toast i").className = `fa-solid ${icon} ${color}`;
         $("#toast").classList.add("show");
@@ -545,16 +1239,18 @@ service cloud.firestore {
         const found = list.find((item) => item.name === name);
         if (found) return found.id;
         const id = makeId(board === "daily" ? "cat" : "category");
-        list.push({ id, name: name || "기타", color: color || "#64748B" });
+        list.push({ id, name: name || "기타", color: color || "#94A3B8" });
         return id;
       }
       function optionsHtml(board, selected) {
         return boardCategories(board).map((item) => `<option value="${escapeHtml(item.id)}" ${item.id === selected ? "selected" : ""}>${escapeHtml(item.name)}</option>`).join("");
       }
       function fillCategorySelects() {
-        $("#dailyCategory").innerHTML = optionsHtml("daily");
+        const prevDaily = $("#dailyCategory").value;
+        const prevAction = $("#actionCategory").value;
+        $("#dailyCategory").innerHTML = optionsHtml("daily", prevDaily || (ui.dailyCategory !== "all" ? ui.dailyCategory : ""));
         $("#editDailyCategory").innerHTML = optionsHtml("daily");
-        $("#actionCategory").innerHTML = optionsHtml("action");
+        $("#actionCategory").innerHTML = optionsHtml("action", prevAction || (ui.action.category !== "all" ? ui.action.category : ""));
         $("#editActionCategory").innerHTML = optionsHtml("action");
       }
 
@@ -564,7 +1260,7 @@ service cloud.firestore {
         $("#boardDaily").classList.toggle("hidden", board !== "daily");
         $("#boardAction").classList.toggle("hidden", board !== "action");
         document.querySelectorAll(".board-btn").forEach((button) => button.classList.toggle("active", button.dataset.board === board));
-        $("#headerDesc").textContent = board === "daily" ? "선택한 날짜의 할 일을 실행합니다" : "소통으로 생긴 이행 업무를 마감까지 관리합니다";
+        $("#headerDesc").textContent = board === "daily" ? "선택한 날짜의 할 일을 우선순위에 따라 실행합니다" : "소통으로 생긴 이행 업무를 마감까지 관리합니다";
         renderAll();
       }
 
@@ -572,6 +1268,196 @@ service cloud.firestore {
         fillCategorySelects();
         renderDaily();
         renderAction();
+        renderUpcomingReminders();
+      }
+
+      // Smooth Wave Chart for Category Workload Breakdown
+      function renderCategoryWave(selectedTodos) {
+        const svg = $("#categoryWaveSvg");
+        const legend = $("#categoryWaveLegend");
+        $("#waveTotalBadge").textContent = `${selectedTodos.length}건`;
+
+        const counts = state.daily.categories.map((cat) => ({
+          id: cat.id,
+          name: cat.name,
+          color: cat.color || "#c4b5fd",
+          count: selectedTodos.filter((t) => t.categoryId === cat.id).length,
+          done: selectedTodos.filter((t) => t.categoryId === cat.id && t.status === "DONE").length
+        }));
+
+        const dataPoints = counts.length ? counts : [{ id: "empty", name: "범주 없음", color: "#c4b5fd", count: 0, done: 0 }];
+        const maxCount = Math.max(1, ...dataPoints.map((d) => d.count));
+        const W = 420;
+        const H = 130;
+        const padX = 24;
+        const padTop = 20;
+        const padBottom = 24;
+        const usableW = W - padX * 2;
+        const usableH = H - padTop - padBottom;
+
+        const pts = dataPoints.map((d, i) => {
+          const x = dataPoints.length === 1 ? W / 2 : padX + (usableW * i) / (dataPoints.length - 1);
+          const ratio = selectedTodos.length ? d.count / maxCount : 0.14 + 0.08 * Math.sin(i * 1.4);
+          const y = padTop + usableH * (1 - ratio * 0.88);
+          return { ...d, x, y };
+        });
+
+        let lineD = "";
+        if (pts.length === 1) {
+          lineD = `M ${padX} ${pts[0].y} C ${W * 0.35} ${pts[0].y}, ${W * 0.65} ${pts[0].y}, ${W - padX} ${pts[0].y}`;
+        } else {
+          lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i += 1) {
+            const curr = pts[i];
+            const next = pts[i + 1];
+            const cpX = ((curr.x + next.x) / 2).toFixed(1);
+            lineD += ` C ${cpX} ${curr.y.toFixed(1)}, ${cpX} ${next.y.toFixed(1)}, ${next.x.toFixed(1)} ${next.y.toFixed(1)}`;
+          }
+        }
+        const firstX = pts.length === 1 ? padX : pts[0].x;
+        const lastX = pts.length === 1 ? W - padX : pts[pts.length - 1].x;
+        const areaD = `${lineD} L ${lastX.toFixed(1)} ${H - padBottom} L ${firstX.toFixed(1)} ${H - padBottom} Z`;
+
+        const gridLines = [0.25, 0.5, 0.75, 1].map((r) => {
+          const gy = (padTop + usableH * r).toFixed(1);
+          return `<line x1="${padX}" y1="${gy}" x2="${W - padX}" y2="${gy}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />`;
+        }).join("");
+
+        const dotsHtml = pts.map((p) => `
+          <g>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${escapeHtml(p.color)}" opacity="0.22" />
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${escapeHtml(p.color)}" stroke="#ffffff" stroke-width="1.3" />
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="10.5" font-weight="700">${p.count}</text>
+            <text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="rgba(216,210,255,0.68)" font-size="10">${escapeHtml(p.name.length > 6 ? p.name.slice(0, 6) + "…" : p.name)}</text>
+          </g>
+        `).join("");
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="waveAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.42" />
+              <stop offset="55%" stop-color="#6ee7b7" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.0" />
+            </linearGradient>
+            <linearGradient id="waveStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c4b5fd" />
+              <stop offset="50%" stop-color="#6ee7b7" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaD}" fill="url(#waveAreaGrad)" />
+          <path d="${lineD}" fill="none" stroke="url(#waveStrokeGrad)" stroke-width="2.6" stroke-linecap="round" />
+          ${dotsHtml}
+        `;
+
+        legend.innerHTML = dataPoints.map((d) => `
+          <button type="button" data-daily-category="${escapeHtml(d.id)}" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${ui.dailyCategory === d.id ? "border-violet-300/60 bg-violet-400/25 text-white" : "border-white/10 bg-white/5 text-violet-100/75 hover:border-white/25"}">
+            <span class="h-2 w-2 rounded-full" style="background:${escapeHtml(d.color)};box-shadow:0 0 8px ${escapeHtml(d.color)}"></span>
+            <span>${escapeHtml(d.name)}</span>
+            <span class="text-violet-200/55">${d.done}/${d.count}</span>
+          </button>
+        `).join("");
+      }
+
+      // Upcoming Deadline Reminders Widget on Daily Board
+      function renderUpcomingReminders() {
+        const container = $("#upcomingRemindersList");
+        const active = state.action.tasks.filter((t) => t.status !== "complete");
+        const reminders = active
+          .map((t) => {
+            const diff = t.dueDate ? dateDiff(getTodayString(), t.dueDate) : null;
+            const isFollow = followupNeeded(t);
+            let urgencyScore = 999;
+            let badgeText = "";
+            let badgeClass = "status-before";
+            if (diff !== null && diff < 0) {
+              urgencyScore = diff;
+              badgeText = `${Math.abs(diff)}일 초과`;
+              badgeClass = "priority-urgent";
+            } else if (diff === 0) {
+              urgencyScore = 0;
+              badgeText = "오늘 마감";
+              badgeClass = "priority-urgent";
+            } else if (diff !== null && diff <= 3) {
+              urgencyScore = diff;
+              badgeText = `D-${diff}`;
+              badgeClass = "priority-high";
+            } else if (isFollow) {
+              urgencyScore = 4;
+              badgeText = "후속 확인";
+              badgeClass = "status-before";
+            }
+            return { task: t, urgencyScore, badgeText, badgeClass };
+          })
+          .filter((item) => item.badgeText)
+          .sort((a, b) => a.urgencyScore - b.urgencyScore)
+          .slice(0, 4);
+
+        if (!reminders.length) {
+          container.innerHTML = `<div class="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-xs text-violet-200/50">임박한 마감이나 후속 확인 업무가 없습니다.</div>`;
+          return;
+        }
+
+        container.innerHTML = reminders.map(({ task, badgeText, badgeClass }) => `
+          <button type="button" data-open-action-from-daily="${escapeHtml(task.id)}" class="glass-subcard flex w-full items-center justify-between gap-2.5 p-2.5 text-left transition hover:border-violet-300/40 hover:bg-white/10">
+            <div class="min-w-0">
+              <p class="truncate text-xs font-bold text-white">${escapeHtml(task.title)}</p>
+              <p class="mt-0.5 truncate text-[11px] text-violet-200/60">${escapeHtml(task.person || "미지정")} · ${task.dueDate ? formatDate(task.dueDate) : formatDate(task.followupDate)}</p>
+            </div>
+            <span class="badge ${badgeClass} shrink-0">${badgeText}</span>
+          </button>
+        `).join("");
+      }
+
+      // Get ordered daily items for the current date/filter
+      function getFilteredDailyTodos() {
+        const selected = state.daily.todos.filter((item) => item.date === ui.selectedDate);
+        const visible = selected.filter((item) => ui.dailyCategory === "all" || item.categoryId === ui.dailyCategory);
+        const filtered = visible
+          .filter((item) => ui.dailyStatus === "ALL" || item.status === ui.dailyStatus)
+          .sort((a, b) => {
+            const oa = typeof a.order === "number" ? a.order : 999999;
+            const ob = typeof b.order === "number" ? b.order : 999999;
+            if (oa !== ob) return oa - ob;
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          });
+        return { selected, visible, filtered };
+      }
+
+      // Reorder daily item up/down or via drag-and-drop (safe even when filtered!)
+      function reorderDailyIds(fromId, toId, insertAfter = false) {
+        if (!fromId || !toId || fromId === toId) return;
+        const { filtered } = getFilteredDailyTodos();
+        const fromIdx = filtered.findIndex((t) => t.id === fromId);
+        const toIdx = filtered.findIndex((t) => t.id === toId);
+        if (fromIdx === -1 || toIdx === -1) return;
+
+        // Collect the exact order slots currently occupied by the visible filtered items
+        const slots = filtered.map((t, idx) => (typeof t.order === "number" ? t.order : idx)).sort((a, b) => a - b);
+
+        const nextList = filtered.slice();
+        const [moved] = nextList.splice(fromIdx, 1);
+        let targetIdx = nextList.findIndex((t) => t.id === toId);
+        if (insertAfter) targetIdx += 1;
+        nextList.splice(targetIdx, 0, moved);
+
+        nextList.forEach((item, idx) => {
+          item.order = slots[idx];
+        });
+
+        normalizeDailyOrders(state.daily.todos);
+        saveState();
+        renderDaily();
+      }
+
+      function moveDailyPriorityStep(id, delta) {
+        const { filtered } = getFilteredDailyTodos();
+        const idx = filtered.findIndex((t) => t.id === id);
+        const swapIdx = idx + delta;
+        if (idx === -1 || swapIdx < 0 || swapIdx >= filtered.length) return;
+        const target = filtered[swapIdx];
+        reorderDailyIds(id, target.id, delta > 0);
       }
 
       function renderDaily() {
@@ -582,46 +1468,317 @@ service cloud.firestore {
         const firstDay = new Date(year, month, 1).getDay();
         const lastDate = new Date(year, month + 1, 0).getDate();
         const cells = [];
-        for (let i = 0; i < firstDay; i += 1) cells.push(`<button type="button" class="cal-cell rounded-xl text-xs text-slate-300" disabled>${new Date(year, month, -firstDay + i + 1).getDate()}</button>`);
+        for (let i = 0; i < firstDay; i += 1) {
+          cells.push(`<button type="button" class="cal-cell rounded-xl text-xs text-white/20" disabled>${new Date(year, month, -firstDay + i + 1).getDate()}</button>`);
+        }
         for (let day = 1; day <= lastDate; day += 1) {
           const date = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
           const items = state.daily.todos.filter((item) => item.date === date);
           const done = items.filter((item) => item.status === "DONE").length;
           let dot = "bg-transparent";
-          if (items.length) dot = done === items.length ? "bg-emerald-500" : (done || items.some((item) => item.status === "IN_PROGRESS") ? "bg-amber-500" : "bg-slate-300");
+          if (items.length) {
+            dot = done === items.length
+              ? "bg-emerald-300 shadow-[0_0_8px_#6ee7b7]"
+              : (done || items.some((item) => item.status === "IN_PROGRESS")
+                ? "bg-amber-300 shadow-[0_0_8px_#fde68a]"
+                : "bg-violet-300/70");
+          }
           const weekend = new Date(year, month, day).getDay();
-          const color = weekend === 0 ? "text-rose-500" : weekend === 6 ? "text-blue-500" : "text-slate-700";
-          cells.push(`<button type="button" data-date="${date}" class="cal-cell flex flex-col items-center justify-center rounded-xl text-xs font-semibold hover:bg-violet-50 ${date === ui.selectedDate ? "selected" : color} ${date === getTodayString() ? "today" : ""}"><span>${day}</span><span class="mt-0.5 h-1.5 w-1.5 rounded-full ${date === ui.selectedDate ? "bg-white" : dot}"></span></button>`);
+          const color = weekend === 0 ? "text-rose-300" : weekend === 6 ? "text-sky-300" : "text-violet-100/85";
+          cells.push(`<button type="button" data-date="${date}" class="cal-cell flex flex-col items-center justify-center rounded-xl text-xs font-semibold ${date === ui.selectedDate ? "selected" : color} ${date === getTodayString() ? "today" : ""}"><span>${day}</span><span class="mt-0.5 h-1.5 w-1.5 rounded-full ${date === ui.selectedDate ? "bg-white" : dot}"></span></button>`);
         }
         $("#calendarDays").innerHTML = cells.join("");
-        const selected = state.daily.todos.filter((item) => item.date === ui.selectedDate);
-        const visible = selected.filter((item) => ui.dailyCategory === "all" || item.categoryId === ui.dailyCategory);
-        const filtered = visible.filter((item) => ui.dailyStatus === "ALL" || item.status === ui.dailyStatus).sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
+        const { selected, visible, filtered } = getFilteredDailyTodos();
         const done = visible.filter((item) => item.status === "DONE").length;
         const progress = visible.filter((item) => item.status === "IN_PROGRESS").length;
         const rate = visible.length ? Math.round((done / visible.length) * 100) : 0;
         const diff = dateDiff(getTodayString(), ui.selectedDate);
-        $("#dailyDateText").textContent = `${formatDate(ui.selectedDate)} ${["일", "월", "화", "수", "목", "금", "토"][localDate(ui.selectedDate).getDay()]}요일`;
-        $("#dailyRelative").textContent = diff === 0 ? "오늘" : diff > 0 ? `${diff}일 후` : `${Math.abs(diff)}일 전`;
+
+        const dateTextFormatted = `${formatDate(ui.selectedDate)} ${["일", "월", "화", "수", "목", "금", "토"][localDate(ui.selectedDate).getDay()]}요일`;
+        $("#dailyDateText").textContent = dateTextFormatted;
+        if ($("#mobileDateLabel")) $("#mobileDateLabel").textContent = dateTextFormatted;
+        $("#dailyRelative").textContent = diff === 0 ? "오늘 · Peaceful Focus" : diff > 0 ? `${diff}일 후` : `${Math.abs(diff)}일 전`;
         $("#dailyRate").textContent = `${rate}%`;
         $("#dailyTotal").textContent = visible.length;
         $("#dailyProgress").textContent = progress;
         $("#dailyDone").textContent = done;
         $("#dailyProgressBar").style.width = `${rate}%`;
+
+        // Update glowing circular progress ring (r=56 -> circumference = 351.86)
+        const ringCirc = 2 * Math.PI * 56;
+        $("#dailyProgressRing").style.strokeDashoffset = (ringCirc * (1 - rate / 100)).toFixed(2);
+
         $("#dailyCheer").classList.toggle("hidden", !(visible.length && rate === 100));
+
+        renderCategoryWave(selected);
+
         $("#dailyCategoryFilters").innerHTML = [`<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.dailyCategory === "all" ? "active" : ""}" data-daily-category="all">전체</button>`]
-          .concat(state.daily.categories.map((item) => `<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.dailyCategory === item.id ? "active" : ""}" data-daily-category="${escapeHtml(item.id)}"><i class="mr-1 inline-block h-2 w-2 rounded-full" style="background:${escapeHtml(item.color)}"></i>${escapeHtml(item.name)}</button>`)).join("");
-        $("#dailyStatusFilters").innerHTML = [["ALL", "전체"], ["TODO", "시작전"], ["IN_PROGRESS", "진행중"], ["DONE", "완료"]].map(([value, label]) => `<button type="button" class="filter-btn rounded-xl px-3 py-2 text-sm ${ui.dailyStatus === value ? "active" : ""}" data-daily-status="${value}">${label}</button>`).join("");
-        $("#dailyList").innerHTML = filtered.length ? filtered.map((item) => {
+          .concat(state.daily.categories.map((item) => `<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.dailyCategory === item.id ? "active" : ""}" data-daily-category="${escapeHtml(item.id)}"><i class="mr-1.5 inline-block h-2 w-2 rounded-full" style="background:${escapeHtml(item.color)};box-shadow:0 0 8px ${escapeHtml(item.color)}"></i>${escapeHtml(item.name)}</button>`)).join("");
+
+        $("#dailyStatusFilters").innerHTML = [["ALL", "전체"], ["TODO", "시작전"], ["IN_PROGRESS", "진행중"], ["DONE", "완료"]]
+          .map(([value, label]) => `<button type="button" class="filter-btn rounded-xl px-3.5 py-2 text-sm ${ui.dailyStatus === value ? "active" : ""}" data-daily-status="${value}">${label}</button>`).join("");
+
+        $("#dailyList").innerHTML = filtered.length ? filtered.map((item, idx) => {
           const category = categoryOf("daily", item.categoryId);
           const [label, className] = DAILY_LABEL[item.status] || DAILY_LABEL.TODO;
-          return `<article class="task-card ${item.status === "DONE" ? "completed" : ""} p-4"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><button type="button" class="badge ${className}" data-cycle-daily="${escapeHtml(item.id)}">${label}</button><h3 class="task-title mt-2 font-extrabold">${escapeHtml(item.title)}</h3><p class="mt-1 text-xs text-slate-500"><span class="mr-2 font-bold" style="color:${escapeHtml(category.color)}">${escapeHtml(category.name)}</span>${item.time ? escapeHtml(item.time) : "시간 미정"}</p>${item.memo ? `<p class="task-note mt-2 text-sm text-slate-500">${escapeHtml(item.memo)}</p>` : ""}</div><div class="flex shrink-0 gap-1"><button type="button" class="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100" data-edit-daily="${escapeHtml(item.id)}" title="수정"><i class="fa-solid fa-pen"></i></button><button type="button" class="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100" data-copy-next="${escapeHtml(item.id)}" title="내일로 옮기기"><i class="fa-solid fa-arrow-right"></i></button><button type="button" class="rounded-lg px-2 py-1 text-violet-500 hover:bg-violet-50" data-move-action="${escapeHtml(item.id)}" title="이행 기록으로 옮기기"><i class="fa-solid fa-right-left"></i></button></div></div></article>`;
-        }).join("") : `<div class="rounded-2xl border border-dashed border-slate-200 p-10 text-center text-sm text-slate-400">등록된 할 일이 없습니다.</div>`;
+          const checkClass = item.status === "DONE" ? "is-done" : item.status === "IN_PROGRESS" ? "is-progress" : "";
+          const checkIcon = item.status === "DONE" ? "fa-check" : item.status === "IN_PROGRESS" ? "fa-spinner" : "";
+          const isFirst = idx === 0;
+          const isLast = idx === filtered.length - 1;
+          return `
+            <article class="task-card ${item.status === "DONE" ? "completed" : ""} p-3.5 sm:p-4" draggable="true" data-daily-card="${escapeHtml(item.id)}">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+                <div class="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3">
+                  <div class="flex shrink-0 items-center gap-1.5 pt-0.5 sm:gap-2">
+                    <span class="drag-handle px-1 py-1.5" title="길게 눌러 드래그하여 순서 변경"><i class="fa-solid fa-grip-vertical text-sm"></i></span>
+                    <button type="button" class="glow-check ${checkClass}" data-cycle-daily="${escapeHtml(item.id)}" title="상태 전환">
+                      ${checkIcon ? `<i class="fa-solid ${checkIcon} text-[11px]"></i>` : ""}
+                    </button>
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span class="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-violet-200/80">#${idx + 1}</span>
+                      <button type="button" class="badge ${className}" data-cycle-daily="${escapeHtml(item.id)}">${label}</button>
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-violet-100/85">
+                        <span class="h-1.5 w-1.5 rounded-full" style="background:${escapeHtml(category.color)};box-shadow:0 0 6px ${escapeHtml(category.color)}"></span>
+                        ${escapeHtml(category.name)}
+                      </span>
+                      <span class="text-[11px] text-violet-200/55"><i class="fa-regular fa-clock mr-1"></i>${item.time ? escapeHtml(item.time) : "시간 미정"}</span>
+                    </div>
+                    <h3 class="task-title mt-2 break-words text-[15px] font-extrabold text-white">${escapeHtml(item.title)}</h3>
+                    ${item.memo ? `<p class="task-note mt-1.5 break-words text-xs leading-relaxed text-violet-100/70">${escapeHtml(item.memo)}</p>` : ""}
+                  </div>
+                </div>
+
+                <div class="flex shrink-0 items-center justify-between gap-1 border-t border-white/10 pt-2.5 sm:justify-end sm:gap-0.5 sm:border-t-0 sm:pt-0">
+                  <div class="flex items-center gap-1 sm:gap-0.5">
+                    <button type="button" class="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg bg-white/5 px-2 py-1.5 text-violet-200/80 transition hover:bg-white/15 hover:text-emerald-300 disabled:opacity-25 sm:min-h-0 sm:min-w-0 sm:bg-transparent" data-move-up="${escapeHtml(item.id)}" ${isFirst ? "disabled" : ""} title="우선순위 위로">
+                      <i class="fa-solid fa-chevron-up text-xs"></i>
+                    </button>
+                    <button type="button" class="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg bg-white/5 px-2 py-1.5 text-violet-200/80 transition hover:bg-white/15 hover:text-emerald-300 disabled:opacity-25 sm:min-h-0 sm:min-w-0 sm:bg-transparent" data-move-down="${escapeHtml(item.id)}" ${isLast ? "disabled" : ""} title="우선순위 아래로">
+                      <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1 sm:gap-0.5">
+                    <button type="button" class="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg bg-white/5 px-2 py-1.5 text-emerald-300/85 transition hover:bg-emerald-400/15 hover:text-emerald-200 sm:min-h-0 sm:min-w-0 sm:bg-transparent" data-focus-daily="${escapeHtml(item.id)}" title="집중 타이머에 연결">
+                      <i class="fa-solid fa-hourglass-start text-xs"></i>
+                    </button>
+                    <button type="button" class="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg bg-white/5 px-2 py-1.5 text-violet-200/75 transition hover:bg-white/15 hover:text-white sm:min-h-0 sm:min-w-0 sm:bg-transparent" data-edit-daily="${escapeHtml(item.id)}" title="수정">
+                      <i class="fa-solid fa-pen text-xs"></i>
+                    </button>
+                    <button type="button" class="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg bg-white/5 px-2 py-1.5 text-violet-200/75 transition hover:bg-white/15 hover:text-amber-200 sm:min-h-0 sm:min-w-0 sm:bg-transparent" data-copy-next="${escapeHtml(item.id)}" title="내일로 옮기기">
+                      <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    <button type="button" class="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg bg-white/5 px-2 py-1.5 text-violet-300 transition hover:bg-violet-400/20 hover:text-white sm:min-h-0 sm:min-w-0 sm:bg-transparent" data-move-action="${escapeHtml(item.id)}" title="이행 기록으로 옮기기">
+                      <i class="fa-solid fa-right-left text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("") : `<div class="app-card border-dashed p-12 text-center text-sm text-violet-200/55">등록된 할 일이 없습니다. 위 입력창에서 오늘의 첫 일정을 추가해 보세요.</div>`;
+
         const past = state.daily.todos.filter((item) => item.date < getTodayString() && item.status !== "DONE");
         $("#rolloverCount").textContent = past.length;
         if (!$("#rolloverBar").dataset.dismissed) $("#rolloverBar").classList.toggle("hidden", past.length === 0);
         $("#rolloverBar").classList.toggle("flex", past.length > 0 && !$("#rolloverBar").dataset.dismissed);
       }
+
+      // Drag and Drop delegation on #dailyList
+      const dailyListEl = $("#dailyList");
+      dailyListEl.addEventListener("dragstart", (event) => {
+        const card = event.target.closest("[data-daily-card]");
+        if (!card) return;
+        draggedDailyId = card.dataset.dailyCard;
+        card.classList.add("dragging");
+        event.dataTransfer.effectAllowed = "move";
+        try { event.dataTransfer.setData("text/plain", draggedDailyId); } catch (e) {}
+      });
+      dailyListEl.addEventListener("dragover", (event) => {
+        if (!draggedDailyId) return;
+        const card = event.target.closest("[data-daily-card]");
+        if (!card || card.dataset.dailyCard === draggedDailyId) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        dailyListEl.querySelectorAll(".drag-over-top, .drag-over-bottom").forEach((el) => el.classList.remove("drag-over-top", "drag-over-bottom"));
+        const rect = card.getBoundingClientRect();
+        const isBottom = event.clientY > rect.top + rect.height / 2;
+        card.classList.add(isBottom ? "drag-over-bottom" : "drag-over-top");
+      });
+      dailyListEl.addEventListener("dragleave", (event) => {
+        const card = event.target.closest("[data-daily-card]");
+        if (card) card.classList.remove("drag-over-top", "drag-over-bottom");
+      });
+      dailyListEl.addEventListener("drop", (event) => {
+        if (!draggedDailyId) return;
+        event.preventDefault();
+        const card = event.target.closest("[data-daily-card]");
+        if (card && card.dataset.dailyCard !== draggedDailyId) {
+          const rect = card.getBoundingClientRect();
+          const insertAfter = event.clientY > rect.top + rect.height / 2;
+          reorderDailyIds(draggedDailyId, card.dataset.dailyCard, insertAfter);
+          showToast("할 일 우선순위를 변경했습니다.");
+        }
+        draggedDailyId = null;
+      });
+      dailyListEl.addEventListener("dragend", () => {
+        draggedDailyId = null;
+        dailyListEl.querySelectorAll(".dragging, .drag-over-top, .drag-over-bottom").forEach((el) => {
+          el.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
+        });
+      });
+
+      // Touch drag-and-drop support for mobile (.drag-handle)
+      let touchDragId = null;
+      let touchTargetCard = null;
+      let touchInsertAfter = false;
+      dailyListEl.addEventListener("touchstart", (event) => {
+        const handle = event.target.closest(".drag-handle");
+        if (!handle) return;
+        const card = handle.closest("[data-daily-card]");
+        if (!card) return;
+        touchDragId = card.dataset.dailyCard;
+        card.classList.add("dragging");
+      }, { passive: true });
+
+      dailyListEl.addEventListener("touchmove", (event) => {
+        if (!touchDragId || !event.touches.length) return;
+        event.preventDefault();
+        const touch = event.touches[0];
+        const el = document.elementFromPoint(touch.clientX, touch.clientY);
+        const card = el ? el.closest("[data-daily-card]") : null;
+        dailyListEl.querySelectorAll(".drag-over-top, .drag-over-bottom").forEach((c) => c.classList.remove("drag-over-top", "drag-over-bottom"));
+        if (card && card.dataset.dailyCard !== touchDragId) {
+          const rect = card.getBoundingClientRect();
+          touchInsertAfter = touch.clientY > rect.top + rect.height / 2;
+          touchTargetCard = card;
+          card.classList.add(touchInsertAfter ? "drag-over-bottom" : "drag-over-top");
+        } else {
+          touchTargetCard = null;
+        }
+      }, { passive: false });
+
+      dailyListEl.addEventListener("touchend", () => {
+        if (!touchDragId) return;
+        if (touchTargetCard && touchTargetCard.dataset.dailyCard !== touchDragId) {
+          reorderDailyIds(touchDragId, touchTargetCard.dataset.dailyCard, touchInsertAfter);
+          showToast("할 일 우선순위를 변경했습니다.");
+        }
+        dailyListEl.querySelectorAll(".dragging, .drag-over-top, .drag-over-bottom").forEach((c) => {
+          c.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
+        });
+        touchDragId = null;
+        touchTargetCard = null;
+      });
+
+      // Mobile Quick Date Bar & Bottom Nav Tools scroll
+      const jumpToSidebar = () => {
+        const target = ui.board === "daily" ? $("#dailySidebar") : $("#actionSidebar");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      $("#mobilePrevDayBtn").addEventListener("click", () => {
+        ui.selectedDate = shiftDate(ui.selectedDate, -1);
+        ui.month = ui.selectedDate.slice(0, 7);
+        saveUi();
+        renderDaily();
+      });
+      $("#mobileNextDayBtn").addEventListener("click", () => {
+        ui.selectedDate = shiftDate(ui.selectedDate, 1);
+        ui.month = ui.selectedDate.slice(0, 7);
+        saveUi();
+        renderDaily();
+      });
+      $("#mobileTodayBtn").addEventListener("click", () => {
+        ui.selectedDate = getTodayString();
+        ui.month = ui.selectedDate.slice(0, 7);
+        saveUi();
+        renderDaily();
+      });
+      $("#mobileJumpCalBtn").addEventListener("click", jumpToSidebar);
+      $("#mobileToolsBtn").addEventListener("click", jumpToSidebar);
+
+      // Quick Focus Timer logic
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.14 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.14);
+            osc.stop(ctx.currentTime + i * 0.14 + 0.6);
+          });
+        } catch (e) {}
+      }
+
+      function renderFocusTimer() {
+        const mins = Math.floor(focusRemainSec / 60);
+        const secs = focusRemainSec % 60;
+        $("#focusDisplay").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        const circ = 2 * Math.PI * 42;
+        const ratio = focusTotalSec > 0 ? focusRemainSec / focusTotalSec : 0;
+        $("#focusRingCircle").style.strokeDashoffset = (circ * (1 - ratio)).toFixed(2);
+        $("#focusToggleBtn").innerHTML = focusRunning
+          ? `<i class="fa-solid fa-pause mr-1"></i>일시정지`
+          : `<i class="fa-solid fa-play mr-1"></i>${focusRemainSec < focusTotalSec && focusRemainSec > 0 ? "계속" : "시작"}`;
+        $("#focusStatePill").textContent = focusRunning ? "집중 중" : focusRemainSec === 0 ? "완료" : "대기";
+        $("#focusTaskLabel").textContent = focusLinkedTitle ? `집중 대상: ${focusLinkedTitle}` : "집중할 할 일을 선택하거나 바로 시작하세요";
+      }
+
+      function stopFocusTimer() {
+        if (focusInterval) clearInterval(focusInterval);
+        focusInterval = null;
+        focusRunning = false;
+      }
+
+      $("#focusToggleBtn").addEventListener("click", () => {
+        if (focusRunning) {
+          stopFocusTimer();
+          renderFocusTimer();
+          return;
+        }
+        if (focusRemainSec <= 0) focusRemainSec = focusTotalSec;
+        stopFocusTimer();
+        focusRunning = true;
+        renderFocusTimer();
+        focusInterval = setInterval(() => {
+          focusRemainSec -= 1;
+          if (focusRemainSec <= 0) {
+            focusRemainSec = 0;
+            stopFocusTimer();
+            playChime();
+            showToast(focusLinkedTitle ? `"${focusLinkedTitle}" 집중 세션을 완료했습니다!` : "집중 타이머가 완료되었습니다!", "fa-bell", "text-amber-200");
+          }
+          renderFocusTimer();
+        }, 1000);
+      });
+
+      $("#focusResetBtn").addEventListener("click", () => {
+        stopFocusTimer();
+        focusRemainSec = focusTotalSec;
+        renderFocusTimer();
+      });
+
+      document.querySelectorAll(".focus-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopFocusTimer();
+          const minutes = Number(btn.dataset.minutes) || 25;
+          focusTotalSec = minutes * 60;
+          focusRemainSec = focusTotalSec;
+          renderFocusTimer();
+        });
+      });
 
       function taskDueStatus(task) {
         if (task.status === "complete" || !task.dueDate) return "";
@@ -632,13 +1789,14 @@ service cloud.firestore {
       }
       function followupNeeded(task) { return task.status !== "complete" && task.followupDate && dateDiff(task.followupDate, getTodayString()) >= 0; }
       function dueText(task) {
-        if (!task.dueDate) return ["마감일 미지정", "bg-slate-100 text-slate-500"];
+        if (!task.dueDate) return ["마감일 미지정", "priority-low"];
         const diff = dateDiff(getTodayString(), task.dueDate);
-        if (task.status === "complete") return [`마감 ${formatDate(task.dueDate)}`, "bg-slate-100 text-slate-500"];
-        if (diff < 0) return [`마감 ${Math.abs(diff)}일 초과`, "bg-red-50 text-red-600"];
-        if (diff === 0) return ["오늘 마감", "bg-rose-50 text-rose-600"];
-        return [`마감 D-${diff}`, diff <= 3 ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-600"];
+        if (task.status === "complete") return [`마감 ${formatDate(task.dueDate)}`, "priority-low"];
+        if (diff < 0) return [`마감 ${Math.abs(diff)}일 초과`, "priority-urgent"];
+        if (diff === 0) return ["오늘 마감", "priority-urgent"];
+        return [`마감 D-${diff}`, diff <= 3 ? "priority-high" : "priority-normal"];
       }
+
       function filteredActions() {
         const filter = ui.action;
         return state.action.tasks.filter((task) => {
@@ -647,7 +1805,7 @@ service cloud.firestore {
           if (filter.status !== "all" && task.status !== filter.status) return false;
           if (filter.category !== "all" && task.categoryId !== filter.category) return false;
           if (filter.person !== "all" && task.person !== filter.person) return false;
-          const keyword = filter.search.trim().toLowerCase();
+          const keyword = (filter.search || "").trim().toLowerCase();
           if (keyword && !`${task.person} ${task.title} ${task.note || ""}`.toLowerCase().includes(keyword)) return false;
           const diff = task.dueDate ? dateDiff(getTodayString(), task.dueDate) : null;
           if (filter.urgency === "today" && !(task.status !== "complete" && diff === 0)) return false;
@@ -665,6 +1823,7 @@ service cloud.firestore {
           return String(a.dueDate || "9999").localeCompare(String(b.dueDate || "9999"));
         });
       }
+
       function renderAction() {
         const active = state.action.tasks.filter((task) => task.status !== "complete");
         const complete = state.action.tasks.length - active.length;
@@ -672,6 +1831,8 @@ service cloud.firestore {
         $("#actionRate").textContent = `${rate}%`;
         $("#actionTotalText").textContent = `전체 ${state.action.tasks.length}건`;
         $("#actionProgressBar").style.width = `${rate}%`;
+        const actionCirc = 2 * Math.PI * 40;
+        $("#actionProgressRing").style.strokeDashoffset = (actionCirc * (1 - rate / 100)).toFixed(2);
         $("#actionTodayText").textContent = `${formatDate(getTodayString())} 기준`;
         $("#beforeCount").textContent = state.action.tasks.filter((task) => task.status === "before").length;
         $("#progressCount").textContent = state.action.tasks.filter((task) => task.status === "progress").length;
@@ -680,26 +1841,59 @@ service cloud.firestore {
         $("#soonDueCount").textContent = active.filter((task) => task.dueDate && dateDiff(getTodayString(), task.dueDate) >= 0 && dateDiff(getTodayString(), task.dueDate) <= 3).length;
         $("#overdueCount").textContent = active.filter((task) => taskDueStatus(task) === "overdue").length;
         $("#followupCount").textContent = active.filter(followupNeeded).length;
+
         $("#actionCategoryFilters").innerHTML = [`<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.action.category === "all" ? "active" : ""}" data-action-category="all">전체</button>`]
-          .concat(state.action.categories.map((item) => `<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.action.category === item.id ? "active" : ""}" data-action-category="${escapeHtml(item.id)}">${escapeHtml(item.name)}</button>`)).join("");
+          .concat(state.action.categories.map((item) => `<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.action.category === item.id ? "active" : ""}" data-action-category="${escapeHtml(item.id)}"><i class="mr-1.5 inline-block h-2 w-2 rounded-full" style="background:${escapeHtml(item.color)}"></i>${escapeHtml(item.name)}</button>`)).join("");
+
         const people = [...new Set(state.action.tasks.map((task) => task.person).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
         const keyword = $("#personSearch").value.trim().toLowerCase();
         $("#personFilters").innerHTML = [`<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.action.person === "all" ? "active" : ""}" data-person="all">전체</button>`]
           .concat(people.filter((name) => name.toLowerCase().includes(keyword)).map((name) => `<button type="button" class="filter-btn rounded-full px-3 py-1.5 text-xs ${ui.action.person === name ? "active" : ""}" data-person="${escapeHtml(name)}">${escapeHtml(name)}</button>`)).join("");
+
         document.querySelectorAll("[data-view]").forEach((button) => button.classList.toggle("active", button.dataset.view === ui.action.view));
         document.querySelectorAll("[data-action-status]").forEach((button) => button.classList.toggle("active", button.dataset.actionStatus === ui.action.status));
         document.querySelectorAll(".urgency-filter").forEach((button) => button.classList.toggle("active", button.dataset.urgency === ui.action.urgency));
+
         const names = { all: "전체", active: "진행 업무", complete: "완료 보기", today: "오늘 마감", soon: "3일 이내", overdue: "마감 초과", followup: "후속 확인" };
-        $("#actionFilterText").textContent = `${names[ui.action.view] || "전체"} · ${filteredActions().length}건`;
         const tasks = filteredActions();
+        $("#actionFilterText").textContent = `${names[ui.action.view] || "전체"} · ${tasks.length}건`;
+
         $("#actionList").innerHTML = tasks.length ? tasks.map((task) => {
           const category = categoryOf("action", task.categoryId);
           const [statusLabel, statusClass] = ACTION_STATUS[task.status] || ACTION_STATUS.before;
           const [priorityLabel, priorityClass] = PRIORITY[task.priority] || PRIORITY.normal;
           const [dueLabel, dueClass] = dueText(task);
           const extra = `${taskDueStatus(task)} ${followupNeeded(task) ? "followup-due" : ""} ${task.status === "complete" ? "completed" : ""}`;
-          return `<article class="task-card ${extra} p-4"><div class="flex items-start gap-3"><button type="button" class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${task.status === "complete" ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300"}" data-cycle-action="${escapeHtml(task.id)}"><i class="fa-solid fa-check text-xs"></i></button><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5"><span class="badge ${statusClass}">${statusLabel}</span><span class="badge ${priorityClass}">${priorityLabel}</span><span class="badge ${dueClass}">${dueLabel}</span>${followupNeeded(task) ? `<span class="badge bg-violet-50 text-violet-700">후속 ${formatDate(task.followupDate)}</span>` : ""}</div><h3 class="task-title mt-2 font-extrabold">${escapeHtml(task.title)}</h3><p class="mt-1 text-xs text-slate-500"><span class="mr-1 inline-block h-2 w-2 rounded-full" style="background:${escapeHtml(category.color)}"></span>${escapeHtml(category.name)} · ${escapeHtml(task.person)} · 첫 소통 ${formatDate(task.firstDate)}</p>${task.note ? `<p class="task-note mt-2 text-sm text-slate-500">${escapeHtml(task.note)}</p>` : ""}</div><div class="flex shrink-0 gap-1"><button type="button" class="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100" data-edit-action="${escapeHtml(task.id)}"><i class="fa-solid fa-pen"></i></button><button type="button" class="rounded-lg px-2 py-1 text-violet-500 hover:bg-violet-50" data-move-daily="${escapeHtml(task.id)}" title="하루 일정으로 옮기기"><i class="fa-solid fa-right-left"></i></button></div></div></article>`;
-        }).join("") : `<div class="rounded-2xl border border-dashed border-slate-200 p-10 text-center text-sm text-slate-400">조건에 맞는 이행 업무가 없습니다.</div>`;
+          const checkClass = task.status === "complete" ? "is-done" : task.status === "progress" ? "is-progress" : "";
+          const checkIcon = task.status === "complete" ? "fa-check" : task.status === "progress" ? "fa-spinner" : "";
+          return `
+            <article class="task-card ${extra} p-4">
+              <div class="flex items-start gap-3">
+                <button type="button" class="glow-check mt-0.5 ${checkClass}" data-cycle-action="${escapeHtml(task.id)}" title="상태 전환">
+                  ${checkIcon ? `<i class="fa-solid ${checkIcon} text-[11px]"></i>` : ""}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" class="badge ${statusClass}" data-cycle-action="${escapeHtml(task.id)}">${statusLabel}</button>
+                    <span class="badge ${priorityClass}">${priorityLabel}</span>
+                    <span class="badge ${dueClass}">${dueLabel}</span>
+                    ${followupNeeded(task) ? `<span class="badge status-before">후속 ${formatDate(task.followupDate)}</span>` : ""}
+                  </div>
+                  <h3 class="task-title mt-2 text-[15px] font-extrabold text-white">${escapeHtml(task.title)}</h3>
+                  <p class="mt-1 text-xs text-violet-200/65">
+                    <span class="mr-1.5 inline-block h-2 w-2 rounded-full" style="background:${escapeHtml(category.color)};box-shadow:0 0 6px ${escapeHtml(category.color)}"></span>
+                    ${escapeHtml(category.name)} · ${escapeHtml(task.person)} · 첫 소통 ${formatDate(task.firstDate)}
+                  </p>
+                  ${task.note ? `<p class="task-note mt-2 text-xs leading-relaxed text-violet-100/70">${escapeHtml(task.note)}</p>` : ""}
+                </div>
+                <div class="flex shrink-0 gap-1">
+                  <button type="button" class="rounded-lg px-2 py-1.5 text-violet-200/70 transition hover:bg-white/10 hover:text-white" data-edit-action="${escapeHtml(task.id)}" title="수정"><i class="fa-solid fa-pen text-xs"></i></button>
+                  <button type="button" class="rounded-lg px-2 py-1.5 text-violet-300 transition hover:bg-violet-400/20 hover:text-white" data-move-daily="${escapeHtml(task.id)}" title="하루 일정으로 옮기기"><i class="fa-solid fa-right-left text-xs"></i></button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("") : `<div class="app-card border-dashed p-12 text-center text-sm text-violet-200/55">조건에 맞는 이행 업무가 없습니다.</div>`;
       }
 
       function cycleDaily(id) {
@@ -726,9 +1920,12 @@ service cloud.firestore {
       function moveDailyBy(id, days) {
         const item = state.daily.todos.find((todo) => todo.id === id);
         if (!item) return;
-        item.date = shiftDate(item.date, days);
+        const nextDate = shiftDate(item.date, days);
+        item.date = nextDate;
+        item.order = nextOrderForDate(nextDate);
         item.status = "TODO";
         ui.selectedDate = item.date;
+        ui.month = item.date.slice(0, 7);
         saveUi();
         saveState();
         renderAll();
@@ -743,6 +1940,7 @@ service cloud.firestore {
         $("#moveActionFields").classList.toggle("hidden", toDaily);
         if (toDaily) {
           const task = state.action.tasks.find((item) => item.id === id);
+          if (!task) return;
           const category = categoryOf("action", task.categoryId);
           $("#moveCategory").innerHTML = optionsHtml("daily");
           $("#moveCategory").value = ensurePreview("daily", category.name);
@@ -752,6 +1950,7 @@ service cloud.firestore {
           $("#moveMemo").value = [`상대방: ${task.person}`, task.note, task.dueDate ? `마감: ${task.dueDate}` : ""].filter(Boolean).join("\n");
         } else {
           const todo = state.daily.todos.find((item) => item.id === id);
+          if (!todo) return;
           const category = categoryOf("daily", todo.categoryId);
           $("#moveCategory").innerHTML = optionsHtml("action");
           $("#moveCategory").value = ensurePreview("action", category.name);
@@ -773,20 +1972,50 @@ service cloud.firestore {
       function mapStatusToAction(status) { return status === "DONE" ? "complete" : status === "IN_PROGRESS" ? "progress" : "before"; }
 
       function renderCategoryManager() {
-        $("#categoryManageList").innerHTML = boardCategories(categoryBoard).map((item) => `<div class="flex items-center gap-2 rounded-xl border border-slate-200 p-2"><input type="color" value="${escapeHtml(item.color)}" data-color-id="${escapeHtml(item.id)}" class="h-9 w-10 rounded-lg border-0" /><input value="${escapeHtml(item.name)}" data-name-id="${escapeHtml(item.id)}" class="input-base h-9 px-2 text-sm" /><button type="button" class="rounded-lg px-2 text-rose-500" data-delete-category="${escapeHtml(item.id)}"><i class="fa-solid fa-trash"></i></button></div>`).join("");
+        $("#categoryManageList").innerHTML = boardCategories(categoryBoard).map((item) => `
+          <div class="glass-subcard flex items-center gap-2 p-2">
+            <input type="color" value="${escapeHtml(item.color)}" data-color-id="${escapeHtml(item.id)}" class="h-9 w-10 cursor-pointer rounded-lg border-0 bg-transparent" />
+            <input value="${escapeHtml(item.name)}" data-name-id="${escapeHtml(item.id)}" class="input-base h-9 px-3 text-sm" />
+            <button type="button" class="rounded-lg px-2.5 py-1.5 text-rose-300 hover:bg-rose-500/15" data-delete-category="${escapeHtml(item.id)}"><i class="fa-solid fa-trash text-xs"></i></button>
+          </div>
+        `).join("");
       }
 
+      // Global click delegation
       document.addEventListener("click", (event) => {
         const dateButton = event.target.closest("[data-date]");
         if (dateButton) { ui.selectedDate = dateButton.dataset.date; saveUi(); renderDaily(); }
         const boardButton = event.target.closest("[data-board]");
         if (boardButton) setBoard(boardButton.dataset.board);
         const dailyCategory = event.target.closest("[data-daily-category]");
-        if (dailyCategory) { ui.dailyCategory = dailyCategory.dataset.dailyCategory; saveUi(); renderDaily(); }
+        if (dailyCategory) {
+          const catId = dailyCategory.dataset.dailyCategory;
+          ui.dailyCategory = (catId !== "all" && ui.dailyCategory === catId) ? "all" : catId;
+          saveUi();
+          renderDaily();
+        }
         const dailyStatus = event.target.closest("[data-daily-status]");
         if (dailyStatus) { ui.dailyStatus = dailyStatus.dataset.dailyStatus; saveUi(); renderDaily(); }
         const cycleDailyButton = event.target.closest("[data-cycle-daily]");
         if (cycleDailyButton) cycleDaily(cycleDailyButton.dataset.cycleDaily);
+        const moveUp = event.target.closest("[data-move-up]");
+        if (moveUp) moveDailyPriorityStep(moveUp.dataset.moveUp, -1);
+        const moveDown = event.target.closest("[data-move-down]");
+        if (moveDown) moveDailyPriorityStep(moveDown.dataset.moveDown, 1);
+        const focusDaily = event.target.closest("[data-focus-daily]");
+        if (focusDaily) {
+          const item = state.daily.todos.find((t) => t.id === focusDaily.dataset.focusDaily);
+          if (item) {
+            focusLinkedTitle = item.title;
+            renderFocusTimer();
+            showToast(`"${item.title}"을(를) 집중 타이머에 연결했습니다.`, "fa-hourglass-half", "text-emerald-300");
+          }
+        }
+        const openActionFromDaily = event.target.closest("[data-open-action-from-daily]");
+        if (openActionFromDaily) {
+          setBoard("action");
+          openActionEdit(openActionFromDaily.dataset.openActionFromDaily);
+        }
         const editDaily = event.target.closest("[data-edit-daily]");
         if (editDaily) openDailyEdit(editDaily.dataset.editDaily);
         const copyNext = event.target.closest("[data-copy-next]");
@@ -817,7 +2046,16 @@ service cloud.firestore {
         if (closeButton) closeModal(closeButton.dataset.close);
         if (event.target.classList.contains("modal-backdrop")) event.target.classList.remove("show");
       });
-      document.addEventListener("input", (event) => {
+
+      // ESC key closes open modals
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.show").forEach((m) => m.classList.remove("show"));
+        }
+      });
+
+      // Fix: update category name/color without destroying input focus (Korean IME safe!)
+      document.addEventListener("change", (event) => {
         const nameInput = event.target.closest("[data-name-id]");
         const colorInput = event.target.closest("[data-color-id]");
         if (!nameInput && !colorInput) return;
@@ -828,7 +2066,6 @@ service cloud.firestore {
         if (colorInput) category.color = colorInput.value;
         saveState();
         renderAll();
-        renderCategoryManager();
       });
 
       function openDailyEdit(id) {
@@ -869,13 +2106,38 @@ service cloud.firestore {
         renderCategoryManager();
       }
 
+      $("#sortDailyByTimeBtn").addEventListener("click", () => {
+        const dateTodos = state.daily.todos.filter((item) => item.date === ui.selectedDate);
+        if (dateTodos.length < 2) return;
+        dateTodos.sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+        dateTodos.forEach((t, idx) => { t.order = idx; });
+        saveState();
+        renderDaily();
+        showToast("예정 시간순으로 정렬했습니다.");
+      });
+
+      $("#jumpActionFromReminder").addEventListener("click", () => setBoard("action"));
+
       $("#dailyForm").addEventListener("submit", (event) => {
         event.preventDefault();
         const title = $("#dailyTitle").value.trim();
         if (!title) return;
-        state.daily.todos.push({ id: makeId("todo"), title, categoryId: $("#dailyCategory").value, date: ui.selectedDate, status: "TODO", memo: $("#dailyMemo").value.trim(), time: $("#dailyTime").value, createdAt: Date.now() });
+        const selectedCat = $("#dailyCategory").value;
+        state.daily.todos.push({
+          id: makeId("todo"),
+          title,
+          categoryId: selectedCat,
+          date: ui.selectedDate,
+          status: "TODO",
+          memo: $("#dailyMemo").value.trim(),
+          time: $("#dailyTime").value,
+          order: nextOrderForDate(ui.selectedDate),
+          createdAt: Date.now()
+        });
         event.target.reset();
+        $("#dailyCategory").value = selectedCat;
         $("#dailyDetail").classList.add("hidden");
+        $("#dailyDetailBtn").textContent = "+ 세부 메모 및 예정 시간 적기";
         saveState();
         renderAll();
         showToast("할 일을 등록했습니다.");
@@ -904,26 +2166,34 @@ service cloud.firestore {
       $("#editDailyForm").addEventListener("submit", (event) => {
         event.preventDefault();
         const item = state.daily.todos.find((todo) => todo.id === $("#editDailyId").value);
-        if (!item) return;
+        const title = $("#editDailyTitle").value.trim();
+        if (!item || !title) { showToast("제목을 입력해 주세요.", "fa-circle-exclamation", "text-amber-300"); return; }
+        const dateChanged = item.date !== $("#editDailyDate").value;
         item.date = $("#editDailyDate").value;
+        if (dateChanged) item.order = nextOrderForDate(item.date);
         item.categoryId = $("#editDailyCategory").value;
-        item.title = $("#editDailyTitle").value.trim();
+        item.title = title;
         item.status = $("#editDailyStatus").value;
         item.time = $("#editDailyTime").value;
         item.memo = $("#editDailyMemo").value.trim();
         closeModal("editDailyModal");
         saveState();
         renderAll();
+        showToast("할 일을 수정했습니다.");
       });
       $("#editActionForm").addEventListener("submit", (event) => {
         event.preventDefault();
         const task = state.action.tasks.find((item) => item.id === $("#editActionId").value);
-        if (!task || !$("#editActionPerson").value.trim() || !$("#editActionTitle").value.trim()) return;
+        if (!task || !$("#editActionPerson").value.trim() || !$("#editActionTitle").value.trim()) {
+          showToast("상대방과 이행 업무를 입력해 주세요.", "fa-circle-exclamation", "text-amber-300");
+          return;
+        }
         Object.assign(task, { categoryId: $("#editActionCategory").value, person: $("#editActionPerson").value.trim(), title: $("#editActionTitle").value.trim(), firstDate: $("#editActionFirst").value, dueDate: $("#editActionDue").value, followupDate: $("#editActionFollow").value, priority: $("#editActionPriority").value, status: $("#editActionStatus").value, note: $("#editActionNote").value.trim() });
         task.completedAt = task.status === "complete" ? (task.completedAt || new Date().toISOString()) : null;
         closeModal("editActionModal");
         saveState();
         renderAll();
+        showToast("이행 업무를 수정했습니다.");
       });
       $("#deleteDailyBtn").addEventListener("click", () => {
         const id = $("#editDailyId").value;
@@ -932,6 +2202,7 @@ service cloud.firestore {
           closeModal("editDailyModal");
           saveState();
           renderAll();
+          showToast("할 일을 삭제했습니다.");
         });
       });
       $("#deleteActionBtn").addEventListener("click", () => {
@@ -941,6 +2212,7 @@ service cloud.firestore {
           closeModal("editActionModal");
           saveState();
           renderAll();
+          showToast("이행 업무를 삭제했습니다.");
         });
       });
       $("#moveForm").addEventListener("submit", (event) => {
@@ -953,9 +2225,21 @@ service cloud.firestore {
           if (!source) return;
           const chosen = state.daily.categories.find((item) => item.id === $("#moveCategory").value);
           const categoryId = chosen ? chosen.id : ensureCategory("daily", categoryOf("action", source.categoryId).name, categoryOf("action", source.categoryId).color);
-          state.daily.todos.push({ id: makeId("todo"), title, categoryId, date: $("#moveDate").value || getTodayString(), status: mapStatusToDaily(source.status), memo: $("#moveMemo").value.trim(), time: $("#moveTime").value, createdAt: Date.now() });
+          const targetDate = $("#moveDate").value || getTodayString();
+          state.daily.todos.push({
+            id: makeId("todo"),
+            title,
+            categoryId,
+            date: targetDate,
+            status: mapStatusToDaily(source.status),
+            memo: $("#moveMemo").value.trim(),
+            time: $("#moveTime").value,
+            order: nextOrderForDate(targetDate),
+            createdAt: Date.now()
+          });
           state.action.tasks = state.action.tasks.filter((item) => item.id !== source.id);
-          ui.selectedDate = $("#moveDate").value || ui.selectedDate;
+          ui.selectedDate = targetDate;
+          ui.month = targetDate.slice(0, 7);
         } else {
           const source = state.daily.todos.find((item) => item.id === moveContext.id);
           const person = $("#movePerson").value.trim();
@@ -978,7 +2262,7 @@ service cloud.firestore {
         if (boardCategories(categoryBoard).some((item) => item.name.toLowerCase() === name.toLowerCase())) { showToast("같은 이름의 분류가 있습니다.", "fa-circle-exclamation", "text-amber-300"); return; }
         boardCategories(categoryBoard).push({ id: makeId(categoryBoard === "daily" ? "cat" : "category"), name, color: $("#newCategoryColor").value });
         event.target.reset();
-        $("#newCategoryColor").value = "#5b4be5";
+        $("#newCategoryColor").value = "#a78bfa";
         saveState();
         renderAll();
         renderCategoryManager();
@@ -1000,7 +2284,12 @@ service cloud.firestore {
         if (!items.length) { showToast("옮길 미완료 항목이 없습니다.", "fa-circle-info", "text-violet-300"); return; }
         const next = shiftDate(ui.selectedDate, 1);
         showConfirm("내일로 옮길까요?", `${items.length}개 항목이 ${next}로 이동하고, 오늘 목록에서는 빠집니다.`, () => {
-          items.forEach((item) => { item.date = next; item.status = "TODO"; });
+          let nextOrd = nextOrderForDate(next);
+          items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).forEach((item) => {
+            item.date = next;
+            item.order = nextOrd++;
+            item.status = "TODO";
+          });
           ui.selectedDate = next;
           ui.month = next.slice(0, 7);
           saveUi();
@@ -1010,8 +2299,12 @@ service cloud.firestore {
       });
       $("#carryOverBtn").addEventListener("click", () => {
         const today = getTodayString();
+        let nextOrd = nextOrderForDate(today);
         state.daily.todos.filter((item) => item.date < today && item.status !== "DONE").forEach((item) => {
-          if (!state.daily.todos.some((todo) => todo.date === today && todo.title === item.title)) item.date = today;
+          if (!state.daily.todos.some((todo) => todo.date === today && todo.title === item.title)) {
+            item.date = today;
+            item.order = nextOrd++;
+          }
         });
         ui.selectedDate = today;
         ui.month = today.slice(0, 7);
@@ -1023,13 +2316,14 @@ service cloud.firestore {
       });
       $("#dismissRolloverBtn").addEventListener("click", () => { $("#rolloverBar").dataset.dismissed = "1"; $("#rolloverBar").classList.add("hidden"); });
       $("#personSearch").addEventListener("input", renderAction);
-      $("#actionSearch").addEventListener("input", () => { ui.action.search = $("#actionSearch").value; renderAction(); });
+      $("#actionSearch").addEventListener("input", () => { ui.action.search = $("#actionSearch").value; saveUi(); renderAction(); });
       $("#actionSort").addEventListener("change", () => { ui.action.sort = $("#actionSort").value; saveUi(); renderAction(); });
       $("#confirmCancelBtn").addEventListener("click", () => { confirmCallback = null; closeModal("confirmModal"); });
       $("#confirmActionBtn").addEventListener("click", () => { const callback = confirmCallback; confirmCallback = null; closeModal("confirmModal"); if (callback) callback(); });
 
-      function getSyncToken() { return localStorage.getItem(SYNC_KEY_TOKEN) || ""; }
-      function isAutoUpload() { return localStorage.getItem(SYNC_KEY_AUTO) === "true"; }
+      // ==================== SYNC (GitHub + Firebase) ====================
+      function getSyncToken() { return safeGetStorage(SYNC_KEY_TOKEN) || ""; }
+      function isAutoUpload() { return safeGetStorage(SYNC_KEY_AUTO) === "true"; }
       function getFirebaseSettings() { return readJson(FIREBASE_KEY) || { enabled: false, passphrase: "", raw: "", config: null }; }
       function utf8ToBase64(value) {
         const bytes = new TextEncoder().encode(value);
@@ -1055,11 +2349,14 @@ service cloud.firestore {
         return { categories: parsed.categories, todos: parsed.todos.filter((item) => item && !String(item.id || "").startsWith("todo_demo_")), time: stampOf(parsed) };
       }
       async function fetchJson(url) {
-        const response = await fetch(`${url}?t=${Date.now()}`);
-        if (!response.ok) return null;
-        return response.json();
+        try {
+          const response = await fetch(`${url}?t=${Date.now()}`);
+          if (!response.ok) return null;
+          return response.json();
+        } catch (error) {
+          return null;
+        }
       }
-      // planner 파일이 없을 때만 기존 두 JSON을 읽어 하나의 후보로 합칩니다.
       async function fetchGithubCandidate() {
         const planner = unwrapUnified(await fetchJson(PLANNER_URL));
         if (planner) return planner;
@@ -1076,9 +2373,10 @@ service cloud.firestore {
       function applyRemote(payload, time, origin) {
         suppressRemoteWrite = true;
         try {
+          normalizeDailyOrders(payload.daily?.todos);
           state = { daily: payload.daily, action: payload.action, updatedAt: time || Date.now() };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(SYNC_KEY_LOCAL, String(state.updatedAt));
+          safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+          safeSetStorage(SYNC_KEY_LOCAL, String(state.updatedAt));
           renderAll();
         } finally {
           suppressRemoteWrite = false;
@@ -1102,7 +2400,7 @@ service cloud.firestore {
             if (!silent) showToast(putResponse.status === 409 ? "서버 파일이 방금 바뀌었습니다. 동기화 후 다시 업로드하세요." : `업로드 실패 (${putResponse.status})`, "fa-circle-exclamation", "text-rose-300");
             return false;
           }
-          localStorage.setItem(SYNC_KEY_LAST, String(Date.now()));
+          safeSetStorage(SYNC_KEY_LAST, String(Date.now()));
           updateSyncStatusText();
           if (!silent) showToast("GitHub 업로드를 완료했습니다.");
           return true;
@@ -1147,7 +2445,7 @@ service cloud.firestore {
         try {
           const remote = await fetchGithubCandidate();
           if (!remote) return;
-          const localTime = Number(state.updatedAt || localStorage.getItem(SYNC_KEY_LOCAL) || 0);
+          const localTime = Number(state.updatedAt || safeGetStorage(SYNC_KEY_LOCAL) || 0);
           if (remote.time > localTime) {
             showConfirm("최신 데이터 가져오기", `${remote.source}에 더 최신 데이터가 있습니다. 이 기기로 가져올까요?`, () => applyRemote(remote, remote.time, "github"));
           } else if (localTime > remote.time && isAutoUpload() && getSyncToken()) {
@@ -1158,7 +2456,7 @@ service cloud.firestore {
         }
       }
       function updateSyncStatusText() {
-        const last = Number(localStorage.getItem(SYNC_KEY_LAST) || 0);
+        const last = Number(safeGetStorage(SYNC_KEY_LAST) || 0);
         $("#syncStatusText").textContent = last ? `마지막 업로드: ${new Date(last).toLocaleString("ko-KR")}` : "마지막 업로드: 기록 없음";
       }
       function parseFirebaseConfig(text) {
@@ -1259,8 +2557,8 @@ service cloud.firestore {
         openModal("syncModal");
       }
       async function saveSyncSettings() {
-        localStorage.setItem(SYNC_KEY_TOKEN, $("#syncTokenInput").value.trim());
-        localStorage.setItem(SYNC_KEY_AUTO, String($("#syncAutoInput").checked));
+        safeSetStorage(SYNC_KEY_TOKEN, $("#syncTokenInput").value.trim());
+        safeSetStorage(SYNC_KEY_AUTO, String($("#syncAutoInput").checked));
         const enabled = $("#firebaseEnabledInput").checked;
         const raw = $("#firebaseConfigInput").value.trim();
         const config = raw ? parseFirebaseConfig(raw) : null;
@@ -1268,7 +2566,7 @@ service cloud.firestore {
           showToast("Firebase를 켜려면 구성값과 공유 암호가 필요합니다.", "fa-circle-exclamation", "text-amber-300");
           return;
         }
-        localStorage.setItem(FIREBASE_KEY, JSON.stringify({ enabled, passphrase: $("#firebasePassInput").value.trim(), raw, config }));
+        safeSetStorage(FIREBASE_KEY, JSON.stringify({ enabled, passphrase: $("#firebasePassInput").value.trim(), raw, config }));
         closeModal("syncModal");
         showToast("동기화 설정을 저장했습니다.");
         await connectFirebase(false);
@@ -1296,10 +2594,15 @@ service cloud.firestore {
             const daily = unwrapDaily(parsed);
             if (!unified && !action && !daily) throw new Error("형식 오류");
             showConfirm("백업을 복원할까요?", unified ? "두 보드가 모두 백업 내용으로 바뀝니다." : "인식한 보드만 바뀌고 다른 보드는 유지됩니다.", () => {
-              if (unified) state = { daily: unified.daily, action: unified.action, updatedAt: Date.now() };
-              else {
+              if (unified) {
+                normalizeDailyOrders(unified.daily.todos);
+                state = { daily: unified.daily, action: unified.action, updatedAt: Date.now() };
+              } else {
                 if (action) state.action = { categories: action.categories, tasks: action.tasks };
-                if (daily) state.daily = { categories: daily.categories, todos: daily.todos };
+                if (daily) {
+                  normalizeDailyOrders(daily.todos);
+                  state.daily = { categories: daily.categories, todos: daily.todos };
+                }
                 state.updatedAt = Date.now();
               }
               saveState();
@@ -1322,8 +2625,11 @@ service cloud.firestore {
       $("#syncSettingsBtn").addEventListener("click", openSyncModal);
       $("#syncSaveBtn").addEventListener("click", saveSyncSettings);
 
+      // Initial boot
       $("#actionFirstDate").value = getTodayString();
       $("#actionSort").value = ui.action.sort;
+      $("#actionSearch").value = ui.action.search || "";
+      renderFocusTimer();
       setBoard(ui.board);
       updateSyncStatusText();
       autoSyncOnStart();
