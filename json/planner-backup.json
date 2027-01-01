@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2026-12-31T11:41:46.135Z",
-  "updatedAt": 1798717306135,
+  "exportedAt": "2027-01-01T03:48:56.637Z",
+  "updatedAt": 1798775336637,
   "daily": {
     "categories": [
       {
@@ -1157,7 +1157,7 @@
         "title": "우리은행 정기예금 만기60",
         "categoryId": "cat_1792046741546",
         "date": "2027-01-01",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1796496063068
