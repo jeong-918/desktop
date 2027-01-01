@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2027-01-01T15:04:56.685Z",
-  "updatedAt": 1798815896685,
+  "exportedAt": "2027-01-01T17:03:00.445Z",
+  "updatedAt": 1798822980445,
   "daily": {
     "categories": [
       {
@@ -1714,7 +1714,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798717306135,
-        "order": 4
+        "order": 6
       },
       {
         "id": "todo_1798813972588_fsi04",
@@ -1736,7 +1736,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798814011399,
-        "order": 6
+        "order": 4
       },
       {
         "id": "todo_1798814056197_2v5sk",
@@ -1748,6 +1748,17 @@
         "time": "",
         "createdAt": 1798814056197,
         "order": 0
+      },
+      {
+        "id": "todo_1798822980445_t7ksy",
+        "title": "세미 인원 3명에 대해 등록, 자리배정 원장에게 요청해두기",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-02",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "order": 7,
+        "createdAt": 1798822980445
       }
     ]
   },
