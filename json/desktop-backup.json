@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:58:53.890Z",
+  "updatedAt": "2027-01-01T14:51:10.548Z",
   "apps": [
     {
       "id": "m_daol",
@@ -299,6 +299,30 @@
       "badge": "링크",
       "openMode": "newtab",
       "xPct": 4,
+      "yPct": 77
+    },
+    {
+      "id": "m_1798445511423",
+      "name": "기출해체분석기",
+      "url": "https://kicegg.com/",
+      "icon": "🚀",
+      "desc": "각종 시험지 문항 분석, 해체",
+      "catId": "cat_ext2",
+      "badge": "시험지 문항 해체",
+      "openMode": "newtab",
+      "xPct": 19,
+      "yPct": 77
+    },
+    {
+      "id": "m_1798529221480",
+      "name": "교과세특도서관",
+      "url": "https://www.campusmentor.co.kr/web/library300/index.html?utm_source=talk_teatime&utm_medium=community&utm_campaign=CMP-2612-15&utm_content=CMP-2612-15-04#top",
+      "icon": "🚀",
+      "desc": "교과세특 추천도서 300 책 발췌 데이터",
+      "catId": "cat_ext2",
+      "badge": "세특연계독서",
+      "openMode": "newtab",
+      "xPct": 34,
       "yPct": 77
     }
   ],
@@ -613,6 +637,24 @@
         "badge": "링크",
         "url": "https://jeong-918.github.io/desktop/go1hub/go1index.html",
         "desc": "사용자 설정 메뉴"
+      },
+      {
+        "id": "m_1798445511423",
+        "catId": "cat_ext2",
+        "name": "기출해체분석기",
+        "icon": "🚀",
+        "badge": "시험지 문항 해체",
+        "url": "https://kicegg.com/",
+        "desc": "각종 시험지 문항 분석, 해체"
+      },
+      {
+        "id": "m_1798529221480",
+        "catId": "cat_ext2",
+        "name": "교과세특도서관",
+        "icon": "🚀",
+        "badge": "세특연계독서",
+        "url": "https://www.campusmentor.co.kr/web/library300/index.html?utm_source=talk_teatime&utm_medium=community&utm_campaign=CMP-2612-15&utm_content=CMP-2612-15-04#top",
+        "desc": "교과세특 추천도서 300 책 발췌 데이터"
       }
     ]
   }
