@@ -161,11 +161,11 @@
           <span id="global-edit-label">전체 편집모드 OFF</span>
         </button>
 
-        <!-- GitHub 동기화 -->
-        <button onclick="openSyncModal()" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+        <!-- GitHub 자동 동기화 버튼 -->
+        <button onclick="openSyncModal()" id="header-sync-btn" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition" title="GitHub 자동 동기화 설정 및 상태">
           <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <i class="fa-brands fa-github"></i>
-          <span data-ui-text="syncBtnLabel" class="hidden sm:inline">동기화</span>
+          <span id="header-sync-label" data-ui-text="syncBtnLabel" class="hidden sm:inline">동기화</span>
         </button>
       </div>
     </div>
@@ -180,10 +180,9 @@
       <div id="top-category-tabs" class="flex items-center gap-1.5 shrink-0"></div>
 
       <!-- 우측: 보기 레이아웃 전환 (섹션 전체 나열 vs 선택 카테고리만 크게 보기) -->
-        <div class="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
-          <button onclick="setBoardLayout('sections')" id="layout-btn-sections" class="px-2 py-0.5 rounded-md font-bold bg-indigo-600 text-white">전체 섹션뷰</button>
-          <button onclick="setBoardLayout('grid')" id="layout-btn-grid" class="px-2 py-0.5 rounded-md font-semibold text-slate-400 hover:text-white">통합 그리드뷰</button>
-        </div>
+      <div class="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px] shrink-0">
+        <button onclick="setBoardLayout('sections')" id="layout-btn-sections" class="px-2 py-0.5 rounded-md font-bold bg-indigo-600 text-white">전체 섹션뷰</button>
+        <button onclick="setBoardLayout('grid')" id="layout-btn-grid" class="px-2 py-0.5 rounded-md font-semibold text-slate-400 hover:text-white">통합 그리드뷰</button>
       </div>
     </div>
   </nav>
@@ -256,15 +255,13 @@
 
     <!-- ----------------------------------------------------------------- -->
     <!-- 좌측 사이드바: 상단 메뉴와 절대 겹치지 않는 [실무 전용 퀵 툴박스] -->
-    <!-- (1. NEIS 바이트 계산기 / 2. 즉석 5→9등급 미니 환산기 / 3. 빠른 할일·메모장) -->
     <!-- ----------------------------------------------------------------- -->
     <aside id="left-toolbox-sidebar" class="hidden w-80 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0 z-30 shadow-2xl overflow-y-auto">
       <div class="p-3.5 space-y-4">
-        <!-- 사이드바 헤더 (역할 명시 & 모든 문구 편집 가능) -->
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
           <div>
             <h2 data-ui-text="sidebarMainTitle" class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-Screwdriver-wrench"></i> 선생님 실무 보조 툴박스
+              <i class="fa-solid fa-screwdriver-wrench"></i> 선생님 실무 보조 툴박스
             </h2>
             <p data-ui-text="sidebarSubDesc" class="text-[11px] text-slate-400 mt-0.5">
               상단 런처 메뉴와 겹치지 않는 상담·세특 작성용 즉석 계산/메모 도구함입니다.
@@ -320,13 +317,13 @@
           <input type="range" min="1.00" max="5.00" step="0.05" value="2.00" oninput="updateToolboxConverter(this.value)" class="w-full accent-rose-500 cursor-pointer" />
         </div>
 
-        <!-- 도구 3: 상담 스크래치패드 메모장 (자동 저장) -->
+        <!-- 도구 3: 상담 스크래치패드 메모장 (자동 저장 + GitHub 동기화) -->
         <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
           <div class="flex items-center justify-between">
             <span data-ui-text="toolMemoTitle" class="text-xs font-extrabold text-indigo-300">
               <i class="fa-solid fa-note-sticky mr-1"></i>상담 퀵 메모장 (자동저장)
             </span>
-            <span data-ui-text="toolMemoSub" class="text-[10px] text-slate-500">로컬/백업 연동</span>
+            <span data-ui-text="toolMemoSub" class="text-[10px] text-slate-500">로컬/GitHub 연동</span>
           </div>
           <textarea id="toolbox-memo-area" oninput="saveToolboxMemo(this.value)" rows="5" placeholder="전화 상담 중 메모나 임시 링크, 할 일을 적어두세요..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 leading-relaxed"></textarea>
         </div>
@@ -485,7 +482,6 @@
   <!-- 모달 3: 내장 [개인 학습 계획 실천 허브] 전체화면 오버레이 뷰 (새창 & 모달 겸용) -->
   <!-- ===================================================================== -->
   <div id="studyhub-fullscreen-modal" class="hidden fixed inset-0 z-50 bg-slate-100 text-slate-900 flex flex-col overflow-hidden">
-    <!-- 상단 바 -->
     <div class="bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2.5">
         <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">개인 학습 계획 실천 허브</span>
@@ -500,61 +496,73 @@
         </button>
       </div>
     </div>
-    <!-- 본문 Iframe (Blob/srcdoc으로 완벽 격리 실행) -->
     <iframe id="studyhub-Embedded-frame" class="w-full flex-1 border-0 bg-slate-100"></iframe>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 모달 4: GitHub (`jeong-918/desktop`) 동기화 & JSON 백업 센터 -->
+  <!-- 모달 4: GitHub (`jeong-918/desktop`) 자동 동기화 & JSON 백업 센터 -->
   <!-- ===================================================================== -->
   <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-slate-900 border border-indigo-500/40 rounded-2xl shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <h4 class="text-sm font-extrabold text-white flex items-center gap-2">
-            <i class="fa-brands fa-github text-indigo-400"></i> GitHub (`jeong-918/desktop`) 통합 동기화 및 백업
-          </h4>
-          <p class="text-[11px] text-slate-400 mt-0.5">편집한 모든 카테고리·메뉴·링크·텍스트 설정을 `json/desktop-backup.json` 및 로컬에 동기화합니다.</p>
-        </div>
+    <div class="w-full max-w-lg bg-[#16192c] border border-indigo-400/25 rounded-2xl shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-base font-extrabold text-white flex items-center gap-2">
+          <i class="fa-brands fa-github text-indigo-300"></i> GitHub 자동 동기화
+        </h4>
         <button onclick="closeSyncModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <div class="space-y-3 text-xs">
-        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-300">GitHub Personal Access Token (`sync_github_token`)</span>
-            <span id="sync-token-status" class="text-[11px] text-amber-400">미설정</span>
-          </div>
-          <input id="sync-token-input" type="password" placeholder="ghp_... 또는 github_pat_..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-indigo-500" />
-          <div class="flex justify-end pt-1">
-            <button onclick="saveGithubToken()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold">토큰 저장</button>
-          </div>
+      <!-- Access Token (fine-grained) 입력 섹션 -->
+      <div class="space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <label for="sync-token-input" class="font-bold text-slate-300">Access Token (fine-grained)</label>
+          <span id="sync-token-status" class="text-[11px] text-amber-400 font-semibold">미설정</span>
         </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="syncWithGithub('pull')" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center gap-1.5 border border-slate-700">
-            <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i>
-            <span>GitHub에서 설정 불러오기</span>
-          </button>
-          <button onclick="syncWithGithub('push')" class="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-            <span>GitHub에 현재 구성 업로드</span>
-          </button>
+        <div class="flex gap-2">
+          <input id="sync-token-input" type="password" placeholder="github_pat_..." onchange="saveGithubToken()" class="flex-1 bg-[#1e2238] border border-slate-600/60 rounded-xl px-3.5 py-2.5 text-white font-mono text-xs focus:outline-none focus:border-indigo-400 placeholder-slate-400" />
+          <button onclick="saveGithubToken()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shrink-0 transition">저장</button>
         </div>
-
-        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
-          <span class="text-slate-300 font-semibold">수동 JSON 파일 백업 / 복원</span>
-          <div class="flex items-center gap-2">
-            <button onclick="exportLauncherConfigJson()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-slate-700">JSON 다운로드</button>
-            <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold border border-slate-700 cursor-pointer">
-              JSON 복원
-              <input type="file" accept=".json" onchange="importLauncherConfigJson(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <div id="sync-log-msg" class="text-xs font-bold text-indigo-300"></div>
+        <p class="text-[11px] text-slate-400 leading-relaxed pt-0.5">
+          기존 desktop 저장소용 토큰(<code class="text-slate-300">sync_github_token</code>)을 그대로 씁니다. 업로드 파일은 <code class="text-indigo-300">json/desktop-backup.json</code>이며, 접속 시 원격 최신 구성을 자동으로 확인합니다.
+        </p>
       </div>
+
+      <!-- 자동 백업 켜기 (수정 후 5초 뒤 자동 업로드) -->
+      <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#252a45] hover:bg-[#2b3150] border border-slate-600/40 cursor-pointer transition select-none">
+        <input id="sync-auto-backup-checkbox" type="checkbox" onchange="toggleAutoBackupSetting(this.checked)" class="w-4 h-4 rounded accent-indigo-500 cursor-pointer" />
+        <span class="text-xs sm:text-sm font-extrabold text-white">자동 백업 켜기 (수정 후 5초 뒤 자동 업로드)</span>
+      </label>
+
+      <!-- 마지막 업로드 기록 표시 박스 -->
+      <div id="sync-last-upload-box" class="px-3.5 py-2.5 rounded-xl bg-[#252a45]/75 border border-slate-700/60 text-xs text-slate-300 font-medium flex items-center justify-between gap-2">
+        <span id="sync-last-upload-text">마지막 업로드: 기록 없음</span>
+        <span id="sync-live-badge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold"></span>
+      </div>
+
+      <!-- 수동 즉시 동기화 버튼 -->
+      <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+        <button onclick="syncWithGithub('pull')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center gap-1.5 border border-slate-700 transition">
+          <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i>
+          <span>지금 불러오기 (Pull)</span>
+        </button>
+        <button onclick="syncWithGithub('push')" class="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>지금 업로드 (Push)</span>
+        </button>
+      </div>
+
+      <!-- 수동 JSON 파일 백업 / 복원 -->
+      <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between text-xs">
+        <span class="text-slate-300 font-semibold">수동 JSON 파일 백업 / 복원</span>
+        <div class="flex items-center gap-2">
+          <button onclick="exportLauncherConfigJson()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-slate-700">JSON 다운로드</button>
+          <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold border border-slate-700 cursor-pointer">
+            JSON 복원
+            <input type="file" accept=".json" onchange="importLauncherConfigJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div id="sync-log-msg" class="text-[11px] font-bold text-indigo-300 min-h-[16px]"></div>
     </div>
   </div>
 
@@ -565,20 +573,29 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 메인 스크립트: 5대 카테고리 + 19개 지정 메뉴 + 무제한 텍스트/링크/카테고리 편집 -->
+  <!-- 메인 스크립트: 5대 카테고리 + 20개 메뉴 + 실시간 GitHub 자동 동기화 -->
   <!-- ===================================================================== -->
   <script>
     const STORAGE_DATA_KEY = 'EDUOS_LAUNCHER_CONFIG_V4';
     const LEGACY_APPS_KEY = 'web_desktop_apps';
     const GITHUB_TOKEN_KEY = 'sync_github_token';
+    const GITHUB_AUTO_SYNC_KEY = 'eduos_launcher_auto_sync';
+    const GITHUB_LAST_UPLOAD_KEY = 'eduos_launcher_last_upload';
+    const LOCAL_UPDATED_AT_KEY = 'eduos_launcher_updated_at';
     const GITHUB_OWNER = 'jeong-918';
     const GITHUB_REPO = 'desktop';
     const GITHUB_BRANCH = 'main';
+    const GITHUB_BACKUP_PATH = 'json/desktop-backup.json';
+    const AUTO_SYNC_DELAY_MS = 5000; // 수정 후 5초 뒤 자동 업로드
 
-    // 사용자 요청에 맞춘 초기 5대 카테고리 & 19개 지정 메뉴 (+ 주간 학습계획 실천허브) 기본값
+    let autoSyncTimer = null;
+    let isSyncing = false;
+    let pendingAutoSync = false;
+
+    // 초기 5대 카테고리 & 20개 지정 메뉴 기본값
     function getInitialLauncherData() {
       return {
-        boardLayout: 'sections', // 'sections' | 'grid'
+        boardLayout: 'sections',
         activeCategoryId: 'ALL',
         briefingOpen: false,
         sidebarOpen: false,
@@ -608,7 +625,7 @@
           toolNeisLbl3: 'NEIS 바이트',
           toolConvTitle: '5등급 → 9등급 즉석 간이환산',
           toolMemoTitle: '상담 퀵 메모장 (자동저장)',
-          toolMemoSub: '로컬/백업 연동',
+          toolMemoSub: '로컬/GitHub 연동',
           footerLeftNote: '💡 팁: 모든 메뉴 카드는 클릭 시 화면이 작아지지 않도록 새 브라우저 탭(풀스크린)으로 즉시 열립니다.',
           footerRightNote: '우측 상단 [전체 편집모드] 또는 각 카드의 [✏️] 버튼을 눌러 언제든 링크 주소와 명칭을 변경하세요.'
         },
@@ -620,7 +637,6 @@
           { id: 'cat_ext2', name: '5) 외부입시도구2 (링크)', icon: '🌐', color: 'emerald', desc: '교과탐구, 기사검색, 과목설계, 2028 아틀라스, 고교편제, 옆반 외부 연동 링크' }
         ],
         items: [
-          // 1) 업무 : 다올105입시자습관, 파인만입시컨설팅, 구글드라이브
           {
             id: 'm_daol',
             catId: 'cat_work',
@@ -648,8 +664,6 @@
             url: 'https://docs.google.com/spreadsheets/d/1VfebRB5vL1V-Ni7RT9cp8xWSwVL543DQ0uJlzn-uZDA/edit?gid=1547895475',
             desc: '학원 운영 및 학생 관리 통합 구글 드라이브 / 스프레드시트 허브'
           },
-
-          // 2) 개인 : TO-DO, 글자수체크
           {
             id: 'm_todo',
             catId: 'cat_personal',
@@ -668,8 +682,6 @@
             url: 'https://hjh010501.github.io/neis-counter/',
             desc: '학교생활기록부 세특·행특·자율·진로 영역 글자수 및 NEIS 바이트 계산기'
           },
-
-          // 3) 입시도구 : 등급환산툴, 2028대입설계, 학생부세특진단, 탐구설계스튜디오, 모의고사관리센터 (+ 주간학습계획실천허브)
           {
             id: 'm_5to9',
             catId: 'cat_ipsi',
@@ -724,8 +736,6 @@
             url: 'builtin://study-practice-hub',
             desc: '주간 시간표(08~22시) O/△/X 이행 점검, 월~금 미완수 일요일 클리닉 보충 & A4 1장 출력'
           },
-
-          // 4) 외부입시도구1 : 그들의탐구, 탐구질문생성, 핵심역량강화
           {
             id: 'm_tamgu1',
             catId: 'cat_ext1',
@@ -753,8 +763,6 @@
             url: 'https://jeong-918.github.io/ipsi/explorer/yeokryang1.html',
             desc: '학업역량·진로역량·공동체역량 핵심 평가 요소 점검 및 강화 솔루션'
           },
-
-          // 5) 외부입시도구2 (링크) : 모두의교과탐구, 모두의기사검색, 모두의과목설계, 2028대입아틀라스, 강남권고교편제, 옆반
           {
             id: 'm_gyogwa',
             catId: 'cat_ext2',
@@ -823,6 +831,13 @@
       try { localStorage.setItem(key, val); } catch (e) {}
     }
 
+    function isAutoBackupEnabled() {
+      const saved = safeGet(GITHUB_AUTO_SYNC_KEY);
+      // 설정한 적이 없어도 토큰이 있으면 기본값 true로 활성화
+      if (saved === null) return Boolean(safeGet(GITHUB_TOKEN_KEY));
+      return saved === 'true';
+    }
+
     function loadLauncherData() {
       try {
         const raw = safeGet(STORAGE_DATA_KEY);
@@ -841,9 +856,13 @@
       }
     }
 
-    function saveLauncherData() {
+    // skipAutoSync: true일 경우(원격 Pull 직후 등) 불필요한 재업로드 방지
+    function saveLauncherData(options = {}) {
+      const { skipAutoSync = false, updatedAt = new Date().toISOString() } = options;
       safeSet(STORAGE_DATA_KEY, JSON.stringify(appData));
-      // 기존 desktop-backup.json 의 web_desktop_apps 포맷과도 하위 호환 유지
+      safeSet(LOCAL_UPDATED_AT_KEY, updatedAt);
+
+      // 기존 desktop-backup.json 의 web_desktop_apps 포맷과 하위 호환 유지
       const compatApps = appData.items.map((it, idx) => ({
         id: it.id,
         name: it.name,
@@ -857,6 +876,10 @@
         yPct: Math.floor(idx / 6) * 18 + 5
       }));
       safeSet(LEGACY_APPS_KEY, JSON.stringify(compatApps));
+
+      if (!skipAutoSync) {
+        scheduleAutoBackup();
+      }
     }
 
     let toastTimer = null;
@@ -876,10 +899,10 @@
     }
 
     // =====================================================================
-    // 1. 새 창(새 탭) 100% 풀화면 실행 로직 (우측 서랍으로 빠지거나 파일이 다운로드되는 현상 원천 차단)
+    // 1. 새 창(새 탭) 100% 풀화면 실행 로직
     // =====================================================================
     function launchMenuItem(itemId) {
-      if (globalEditMode) return; // 편집 모드 중에는 텍스트 클릭 시 새창이 뜨지 않도록 보호
+      if (globalEditMode) return;
       const item = appData.items.find(i => i.id === itemId);
       if (!item) return;
 
@@ -931,7 +954,7 @@
     function toggleBriefingDrawer() {
       if (globalEditMode) return;
       appData.briefingOpen = !appData.briefingOpen;
-      saveLauncherData();
+      saveLauncherData({ skipAutoSync: true });
       renderBriefingState();
     }
 
@@ -941,7 +964,6 @@
       if (panel) panel.classList.toggle('hidden', !appData.briefingOpen);
       if (chev) chev.className = appData.briefingOpen ? 'fa-solid fa-chevron-up text-[10px]' : 'fa-solid fa-chevron-down text-[10px]';
 
-      // 로컬스토리지 연동 실시간 요약 수치 업데이트
       try {
         const srRaw = safeGet('academy_suite_v3');
         if (srRaw) {
@@ -974,7 +996,7 @@
 
     function toggleToolboxSidebar() {
       appData.sidebarOpen = !appData.sidebarOpen;
-      saveLauncherData();
+      saveLauncherData({ skipAutoSync: true });
       const sb = document.getElementById('left-toolbox-sidebar');
       if (sb) sb.classList.toggle('hidden', !appData.sidebarOpen);
     }
@@ -988,12 +1010,11 @@
     function selectCategoryFilter(catId) {
       if (globalEditMode) return;
       appData.activeCategoryId = catId;
-      saveLauncherData();
+      saveLauncherData({ skipAutoSync: true });
       renderTopCategoryTabs();
       renderMainBoard();
     }
 
-    // 상단 2단 바의 카테고리 탭 렌더링
     function renderTopCategoryTabs() {
       const wrap = document.getElementById('top-category-tabs');
       if (!wrap) return;
@@ -1029,7 +1050,7 @@
     }
 
     // =====================================================================
-    // 3. 메인 5대 카테고리 & 메뉴 카드 보드 렌더링 (인라인 편집 + 순서이동 + 수정/삭제 완벽 지원)
+    // 3. 메인 5대 카테고리 & 메뉴 카드 보드 렌더링
     // =====================================================================
     const COLOR_MAP = {
       blue:    { border: 'border-blue-500/30',    badge: 'bg-blue-500/15 text-blue-300 border-blue-500/30',       btn: 'bg-blue-600 hover:bg-blue-500' },
@@ -1043,7 +1064,6 @@
       const board = document.getElementById('main-launcher-board');
       if (!board) return;
 
-      // 레이아웃 토글 버튼 하이라이트
       const btnSec = document.getElementById('layout-btn-sections');
       const btnGrd = document.getElementById('layout-btn-grid');
       if (btnSec && btnGrd) {
@@ -1062,7 +1082,6 @@
         : appData.categories.filter(c => c.id === appData.activeCategoryId);
 
       if (appData.boardLayout === 'grid' && appData.activeCategoryId === 'ALL') {
-        // 통합 그리드 뷰
         const allFiltered = appData.items.filter(it => {
           if (!query) return true;
           return it.name.toLowerCase().includes(query) || (it.desc || '').toLowerCase().includes(query) || (it.badge || '').toLowerCase().includes(query);
@@ -1073,7 +1092,6 @@
           </div>
         `;
       } else {
-        // 카테고리 섹션별 모아보기 뷰 (기본)
         let sectionsHtml = '';
         catsToShow.forEach((cat, catIdx) => {
           const theme = COLOR_MAP[cat.color] || COLOR_MAP.indigo;
@@ -1095,7 +1113,6 @@
                   <p data-cat-field="desc" data-cat-id="${cat.id}" class="text-xs text-slate-400">${escapeHtml(cat.desc || '')}</p>
                 </div>
 
-                <!-- 카테고리 제어 버튼들 (순서 이동 / 이 카테고리에 메뉴 바로 추가 / 카테고리 편집) -->
                 <div class="flex items-center gap-1">
                   <button onclick="moveCategoryOrder(${catIdx}, -1)" title="카테고리 위로 이동" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">
                     <i class="fa-solid fa-arrow-up"></i>
@@ -1137,7 +1154,6 @@
       return `
         <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500/60 flex flex-col justify-between gap-3 transition group shadow-md">
           <div>
-            <!-- 카드 상단: 아이콘 + 메뉴명 + 배지 + 편집/순서/삭제 컨트롤 -->
             <div class="flex items-start justify-between gap-2 mb-2">
               <div onclick="launchMenuItem('${item.id}')" class="flex items-center gap-2 cursor-pointer min-w-0">
                 <span data-item-field="icon" data-item-id="${item.id}" class="text-lg shrink-0">${escapeHtml(item.icon || '🚀')}</span>
@@ -1157,13 +1173,11 @@
               </div>
             </div>
 
-            <!-- 카드 중단: 설명 텍스트 (직접 편집 가능) -->
             <p data-item-field="desc" data-item-id="${item.id}" onclick="launchMenuItem('${item.id}')" class="cursor-pointer text-xs text-slate-400 leading-relaxed line-clamp-2">
               ${escapeHtml(item.desc || item.url)}
             </p>
           </div>
 
-          <!-- 카드 하단: URL 미리보기 & 100% 새창 실행 버튼 -->
           <div class="pt-2.5 border-t border-slate-900 flex items-center justify-between gap-2">
             <span class="text-[10px] font-mono text-slate-500 truncate max-w-[150px]" title="${escapeHtml(item.url)}">${escapeHtml(item.url)}</span>
             <button onclick="launchMenuItem('${item.id}')" class="px-3 py-1.5 rounded-lg ${theme.btn} text-white text-xs font-extrabold shadow flex items-center gap-1.5 shrink-0 transition">
@@ -1176,7 +1190,7 @@
     }
 
     // =====================================================================
-    // 4. 전체 편집 모드 (모든 카테고리·메뉴·UI 텍스트 인라인 즉시 수정)
+    // 4. 전체 편집 모드
     // =====================================================================
     function toggleGlobalEditMode() {
       globalEditMode = !globalEditMode;
@@ -1361,7 +1375,6 @@
     function moveItemOrder(itemId, delta) {
       const item = appData.items.find(i => i.id === itemId);
       if (!item) return;
-      // 같은 카테고리 내에서의 상대 순서 교환
       const sameCatItems = appData.items.filter(i => i.catId === item.catId);
       const posInCat = sameCatItems.findIndex(i => i.id === itemId);
       const targetPosInCat = posInCat + delta;
@@ -1483,7 +1496,7 @@
     }
 
     // =====================================================================
-    // 7. 좌측 실무 보조 툴박스 기능 (NEIS 바이트 계산기 / 5→9등급 간이환산 / 퀵 메모장)
+    // 7. 좌측 실무 보조 툴박스 기능
     // =====================================================================
     function updateToolboxNeis() {
       const text = document.getElementById('toolbox-neis-input')?.value || '';
@@ -1515,6 +1528,8 @@
 
     function saveToolboxMemo(val) {
       safeSet('desktop_notepad_content', val);
+      safeSet(LOCAL_UPDATED_AT_KEY, new Date().toISOString());
+      scheduleAutoBackup();
     }
 
     function resetAllCustomizations() {
@@ -1526,7 +1541,7 @@
     }
 
     // =====================================================================
-    // 8. 개인 학습 계획 실천 허브 (Study Practice Hub) 풀스크린 & 독립 새 탭 오픈
+    // 8. 개인 학습 계획 실천 허브 (Study Practice Hub)
     // =====================================================================
     function getStudyHubStandaloneHtml() {
       return `<!DOCTYPE html>
@@ -1647,12 +1662,47 @@
     }
 
     // =====================================================================
-    // 9. GitHub (`jeong-918/desktop`) 동기화 및 JSON 백업/복원
+    // 9. GitHub (`jeong-918/desktop`) 실시간 자동 동기화 & JSON 백업/복원
     // =====================================================================
+    function getGithubHeaders(token) {
+      return {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+    }
+
+    function encodeUtf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach(b => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function decodeBase64ToUtf8(b64) {
+      const binary = atob(b64.replace(/\s/g, ''));
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function formatKoreanDateTime(isoStr) {
+      if (!isoStr) return '기록 없음';
+      try {
+        return new Date(isoStr).toLocaleString('ko-KR', {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+      } catch (e) {
+        return isoStr;
+      }
+    }
+
     function openSyncModal() {
       const tok = safeGet(GITHUB_TOKEN_KEY) || '';
       const inp = document.getElementById('sync-token-input');
+      const chk = document.getElementById('sync-auto-backup-checkbox');
       if (inp) inp.value = tok;
+      if (chk) chk.checked = isAutoBackupEnabled();
       updateSyncStatusUI();
       document.getElementById('sync-modal')?.classList.remove('hidden');
     }
@@ -1661,78 +1711,260 @@
       document.getElementById('sync-modal')?.classList.add('hidden');
     }
 
-    function updateSyncStatusUI() {
+    // statusMode: 'idle' | 'scheduled' | 'syncing' | 'error'
+    function updateSyncStatusUI(statusMode = 'idle', detailText = '') {
       const tok = safeGet(GITHUB_TOKEN_KEY) || '';
+      const autoOn = isAutoBackupEnabled();
       const dot = document.getElementById('sync-status-dot');
       const st = document.getElementById('sync-token-status');
-      if (tok) {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        if (st) { st.textContent = '토큰 설정됨'; st.className = 'text-[11px] text-emerald-400 font-bold'; }
-      } else {
+      const chk = document.getElementById('sync-auto-backup-checkbox');
+      const lastEl = document.getElementById('sync-last-upload-text');
+      const liveBadge = document.getElementById('sync-live-badge');
+
+      if (chk) chk.checked = autoOn;
+
+      const lastUpload = safeGet(GITHUB_LAST_UPLOAD_KEY);
+      if (lastEl) {
+        lastEl.textContent = `마지막 업로드: ${lastUpload ? formatKoreanDateTime(lastUpload) : '기록 없음'}`;
+      }
+
+      if (!tok) {
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        if (st) { st.textContent = '미설정 (로컬 저장 모드)'; st.className = 'text-[11px] text-amber-400'; }
+        if (st) { st.textContent = '미설정 (로컬 저장 모드)'; st.className = 'text-[11px] text-amber-400 font-semibold'; }
+        if (liveBadge) liveBadge.classList.add('hidden');
+        return;
+      }
+
+      if (st) {
+        st.textContent = autoOn ? '토큰 연결됨 · 자동 동기화 ON' : '토큰 연결됨 · 수동 모드';
+        st.className = 'text-[11px] text-emerald-400 font-bold';
+      }
+
+      if (statusMode === 'scheduled') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-indigo-400 animate-pulse';
+        if (liveBadge) {
+          liveBadge.textContent = detailText || '5초 후 자동 업로드 예정...';
+          liveBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-300 font-bold';
+        }
+      } else if (statusMode === 'syncing') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-pulse';
+        if (liveBadge) {
+          liveBadge.textContent = detailText || '동기화 중...';
+          liveBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/25 text-cyan-300 font-bold';
+        }
+      } else if (statusMode === 'error') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        if (liveBadge) {
+          liveBadge.textContent = detailText || '동기화 오류';
+          liveBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-rose-500/25 text-rose-300 font-bold';
+        }
+      } else {
+        if (dot) dot.className = autoOn ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-slate-400';
+        if (liveBadge) {
+          if (autoOn) {
+            liveBadge.textContent = '실시간 자동 백업 활성';
+            liveBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold';
+          } else {
+            liveBadge.classList.add('hidden');
+          }
+        }
       }
     }
 
     function saveGithubToken() {
       const val = document.getElementById('sync-token-input')?.value.trim() || '';
       safeSet(GITHUB_TOKEN_KEY, val);
-      updateSyncStatusUI();
-      showToast('GitHub 토큰(sync_github_token)이 저장되었습니다.');
+      if (val && safeGet(GITHUB_AUTO_SYNC_KEY) === null) {
+        safeSet(GITHUB_AUTO_SYNC_KEY, 'true');
+      }
+      updateSyncStatusUI('idle');
+      showToast(val ? 'GitHub 토큰(sync_github_token)이 저장되었습니다.' : 'GitHub 토큰이 해제되었습니다.');
+      if (val && isAutoBackupEnabled()) {
+        autoPullOnStartup();
+      }
     }
 
-    async function syncWithGithub(mode) {
+    function toggleAutoBackupSetting(enabled) {
+      safeSet(GITHUB_AUTO_SYNC_KEY, enabled ? 'true' : 'false');
+      if (!enabled && autoSyncTimer) {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      updateSyncStatusUI('idle');
+      showToast(enabled
+        ? '자동 백업이 켜졌습니다. (수정 후 5초 뒤 GitHub 자동 업로드)'
+        : '자동 백업이 꺼졌습니다. (수동 동기화 모드)'
+      );
+      if (enabled && safeGet(GITHUB_TOKEN_KEY)) {
+        scheduleAutoBackup();
+      }
+    }
+
+    // 수정 발생 시 5초 뒤 자동 업로드 예약 (디바운스)
+    function scheduleAutoBackup() {
       const token = safeGet(GITHUB_TOKEN_KEY) || '';
-      const logEl = document.getElementById('sync-log-msg');
-      if (!token) {
-        if (logEl) logEl.textContent = '먼저 GitHub Personal Access Token을 입력하고 저장해 주세요.';
+      if (!token || !isAutoBackupEnabled()) return;
+
+      if (isSyncing) {
+        pendingAutoSync = true;
         return;
       }
-      const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' };
+
+      if (autoSyncTimer) clearTimeout(autoSyncTimer);
+      updateSyncStatusUI('scheduled', '5초 뒤 자동 업로드 예정');
+
+      autoSyncTimer = setTimeout(() => {
+        autoSyncTimer = null;
+        syncWithGithub('push', { silent: true });
+      }, AUTO_SYNC_DELAY_MS);
+    }
+
+    async function fetchRemoteBackup(token) {
+      const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_BACKUP_PATH}?ref=${GITHUB_BRANCH}&_t=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: getGithubHeaders(token),
+        cache: 'no-store'
+      });
+      if (res.status === 404) return { notFound: true, sha: null, data: null };
+      if (!res.ok) throw new Error(`GitHub 조회 실패 (${res.status})`);
+      const json = await res.json();
+      const decoded = JSON.parse(decodeBase64ToUtf8(json.content));
+      return { notFound: false, sha: json.sha, data: decoded };
+    }
+
+    async function pushBackupToGithub(token, retryOnConflict = true) {
+      const remote = await fetchRemoteBackup(token);
+      const nowIso = new Date().toISOString();
+      const payload = {
+        updatedAt: nowIso,
+        apps: JSON.parse(safeGet(LEGACY_APPS_KEY) || '[]'),
+        eduosConfigV4: appData,
+        notepad: safeGet('desktop_notepad_content') || ''
+      };
+      const contentB64 = encodeUtf8ToBase64(JSON.stringify(payload, null, 2));
+      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_BACKUP_PATH}`, {
+        method: 'PUT',
+        headers: { ...getGithubHeaders(token), 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `Auto-sync launcher config (${nowIso})`,
+          content: contentB64,
+          branch: GITHUB_BRANCH,
+          ...(remote.sha ? { sha: remote.sha } : {})
+        })
+      });
+
+      if (putRes.status === 409 && retryOnConflict) {
+        // 다른 기기에서 동시에 수정해 SHA 충돌 시 1회 자동 재시도
+        return await pushBackupToGithub(token, false);
+      }
+      if (!putRes.ok) {
+        const errBody = await putRes.text().catch(() => '');
+        throw new Error(`GitHub 업로드 실패 (${putRes.status}) ${errBody.slice(0, 80)}`);
+      }
+      return nowIso;
+    }
+
+    async function syncWithGithub(mode, options = {}) {
+      const { silent = false } = options;
+      const token = safeGet(GITHUB_TOKEN_KEY) || '';
+      const logEl = document.getElementById('sync-log-msg');
+
+      if (!token) {
+        if (logEl) logEl.textContent = '먼저 Access Token (fine-grained)을 입력하고 저장해 주세요.';
+        if (!silent) showToast('GitHub Access Token을 먼저 입력해 주세요.');
+        return;
+      }
+
+      if (isSyncing) return;
+      isSyncing = true;
+      updateSyncStatusUI('syncing', mode === 'pull' ? '불러오는 중...' : '업로드 중...');
+      if (logEl) logEl.textContent = `GitHub 저장소(${GITHUB_OWNER}/${GITHUB_REPO})와 동기화 중...`;
+
       try {
-        if (logEl) logEl.textContent = 'GitHub 저장소(jeong-918/desktop)와 동기화 중...';
         if (mode === 'pull') {
-          const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/json/desktop-backup.json?ref=${GITHUB_BRANCH}`, { headers });
-          if (!res.ok) throw new Error('백업 파일 조회 실패');
-          const json = await res.json();
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\s/g, '')))));
+          const remote = await fetchRemoteBackup(token);
+          if (remote.notFound || !remote.data) {
+            throw new Error('원격 백업 파일(json/desktop-backup.json)이 아직 없습니다.');
+          }
+          const decoded = remote.data;
           if (decoded.eduosConfigV4) {
-            appData = Object.assign(getInitialLauncherData(), decoded.eduosConfigV4);
-            saveLauncherData();
+            const def = getInitialLauncherData();
+            appData = {
+              ...def,
+              ...decoded.eduosConfigV4,
+              uiTexts: { ...def.uiTexts, ...(decoded.eduosConfigV4.uiTexts || {}) }
+            };
+            saveLauncherData({ skipAutoSync: true, updatedAt: decoded.updatedAt || new Date().toISOString() });
+          }
+          if (typeof decoded.notepad === 'string') {
+            safeSet('desktop_notepad_content', decoded.notepad);
+            const memoEl = document.getElementById('toolbox-memo-area');
+            if (memoEl) memoEl.value = decoded.notepad;
           }
           renderTopCategoryTabs();
           renderMainBoard();
+          updateSyncStatusUI('idle');
           if (logEl) logEl.textContent = 'GitHub에서 최신 메뉴 및 구성을 불러왔습니다!';
-          showToast('GitHub 동기화 불러오기 완료!');
+          if (!silent) showToast('GitHub 동기화 불러오기 완료!');
         } else {
-          let sha = null;
-          const getRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/json/desktop-backup.json?ref=${GITHUB_BRANCH}`, { headers });
-          if (getRes.ok) {
-            const getJson = await getRes.json();
-            sha = getJson.sha;
+          const uploadedAt = await pushBackupToGithub(token, true);
+          safeSet(GITHUB_LAST_UPLOAD_KEY, uploadedAt);
+          safeSet(LOCAL_UPDATED_AT_KEY, uploadedAt);
+          updateSyncStatusUI('idle');
+          if (logEl) logEl.textContent = `GitHub ${GITHUB_BACKUP_PATH} 업로드 완료 (${formatKoreanDateTime(uploadedAt)})`;
+          if (!silent) {
+            showToast('GitHub 백업 업로드 완료!');
           }
-          const payload = {
-            updatedAt: new Date().toISOString(),
-            apps: JSON.parse(safeGet(LEGACY_APPS_KEY) || '[]'),
-            eduosConfigV4: appData
-          };
-          const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
-          const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/json/desktop-backup.json`, {
-            method: 'PUT',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              message: `Update launcher config (${new Date().toISOString()})`,
-              content: contentB64,
-              branch: GITHUB_BRANCH,
-              ...(sha ? { sha } : {})
-            })
-          });
-          if (!putRes.ok) throw new Error('GitHub 업로드 실패');
-          if (logEl) logEl.textContent = 'GitHub json/desktop-backup.json에 최신 구성을 업로드했습니다!';
-          showToast('GitHub 백업 업로드 완료!');
         }
       } catch (e) {
+        updateSyncStatusUI('error', '동기화 오류');
         if (logEl) logEl.textContent = '오류: ' + e.message;
+        if (!silent) showToast('동기화 오류: ' + e.message);
+      } finally {
+        isSyncing = false;
+        if (pendingAutoSync) {
+          pendingAutoSync = false;
+          scheduleAutoBackup();
+        }
+      }
+    }
+
+    // 페이지 접속 시 원격 파일이 로컬보다 최신이면 자동으로 불러오기
+    async function autoPullOnStartup() {
+      const token = safeGet(GITHUB_TOKEN_KEY) || '';
+      if (!token || !isAutoBackupEnabled()) return;
+
+      try {
+        updateSyncStatusUI('syncing', '최신 구성 확인 중...');
+        const remote = await fetchRemoteBackup(token);
+        if (remote.notFound || !remote.data || !remote.data.eduosConfigV4) {
+          updateSyncStatusUI('idle');
+          return;
+        }
+        const remoteTime = Date.parse(remote.data.updatedAt || '');
+        const localTime = Date.parse(safeGet(LOCAL_UPDATED_AT_KEY) || '');
+
+        if (!isNaN(remoteTime) && (isNaN(localTime) || remoteTime > localTime)) {
+          const def = getInitialLauncherData();
+          appData = {
+            ...def,
+            ...remote.data.eduosConfigV4,
+            uiTexts: { ...def.uiTexts, ...(remote.data.eduosConfigV4.uiTexts || {}) }
+          };
+          saveLauncherData({ skipAutoSync: true, updatedAt: remote.data.updatedAt });
+          if (typeof remote.data.notepad === 'string') {
+            safeSet('desktop_notepad_content', remote.data.notepad);
+            const memoEl = document.getElementById('toolbox-memo-area');
+            if (memoEl) memoEl.value = remote.data.notepad;
+          }
+          safeSet(GITHUB_LAST_UPLOAD_KEY, remote.data.updatedAt);
+          renderTopCategoryTabs();
+          renderMainBoard();
+          showToast('GitHub에서 최신 구성을 자동으로 동기화했습니다.');
+        }
+        updateSyncStatusUI('idle');
+      } catch (e) {
+        updateSyncStatusUI('error', '자동 확인 실패');
       }
     }
 
@@ -1786,10 +2018,13 @@
       const sb = document.getElementById('left-toolbox-sidebar');
       if (sb) sb.classList.toggle('hidden', !appData.sidebarOpen);
 
-      updateSyncStatusUI();
+      updateSyncStatusUI('idle');
       renderBriefingState();
       renderTopCategoryTabs();
       renderMainBoard();
+
+      // 페이지 로드 시 GitHub 자동 동기화 체크
+      autoPullOnStartup();
     });
   </script>
 </body>
