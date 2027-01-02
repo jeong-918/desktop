@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2027-01-02T07:15:16.608Z",
-  "updatedAt": 1798874116608,
+  "exportedAt": "2027-01-02T07:19:37.237Z",
+  "updatedAt": 1798874377237,
   "daily": {
     "categories": [
       {
@@ -1762,7 +1762,7 @@
       },
       {
         "id": "todo_1798869226090_qdvzc",
-        "title": "예비고1 이우진 인터뷰 (스케쥴 체크)",
+        "title": "4시 예비고1 이우진 인터뷰 (스케쥴 체크)",
         "categoryId": "cat_1792046767402",
         "date": "2027-01-05",
         "status": "TODO",
