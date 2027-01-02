@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2027-01-02T07:33:17.736Z",
-  "updatedAt": 1798875197736,
+  "exportedAt": "2027-01-02T08:26:44.078Z",
+  "updatedAt": 1798878404078,
   "daily": {
     "categories": [
       {
@@ -1670,7 +1670,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798704304665,
-        "order": 4
+        "order": 5
       },
       {
         "id": "todo_1798704315443_6h5m1",
@@ -1721,7 +1721,7 @@
         "title": "미사고 3학년 6명 전달 → 1/4,5일 3시 + 1/6수부터 오전 10시 (문자발송)",
         "categoryId": "cat_1792046767402",
         "date": "2027-01-02",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "createdAt": 1798813972588,
@@ -1736,7 +1736,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798814011399,
-        "order": 2
+        "order": 4
       },
       {
         "id": "todo_1798814056197_2v5sk",
@@ -1754,10 +1754,10 @@
         "title": "세미 인원 3명에 대해 등록, 자리배정 원장에게 요청해두기",
         "categoryId": "cat_1792046767402",
         "date": "2027-01-02",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
-        "order": 5,
+        "order": 2,
         "createdAt": 1798822980445
       },
       {
