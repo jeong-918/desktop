@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2027-01-02T05:56:12.871Z",
-  "updatedAt": 1798869372871,
+  "exportedAt": "2027-01-02T07:15:16.608Z",
+  "updatedAt": 1798874116608,
   "daily": {
     "categories": [
       {
@@ -1666,7 +1666,7 @@
         "title": "3시 이윤서(하남중3) 인터뷰",
         "categoryId": "cat_1792046767402",
         "date": "2027-01-02",
-        "status": "IN_PROGRESS",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798704304665,
@@ -1703,18 +1703,18 @@
         "memo": "",
         "time": "",
         "createdAt": 1798705624933,
-        "order": 4
+        "order": 0
       },
       {
         "id": "todo_1798717306135_7y4ec",
-        "title": "코엔자임Q10",
+        "title": "Q10",
         "categoryId": "cat_1792046741546",
         "date": "2027-01-02",
         "status": "TODO",
         "memo": "",
         "time": "",
         "createdAt": 1798717306135,
-        "order": 7
+        "order": 6
       },
       {
         "id": "todo_1798813972588_fsi04",
@@ -1725,7 +1725,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798813972588,
-        "order": 5
+        "order": 4
       },
       {
         "id": "todo_1798814011399_67qh1",
@@ -1736,7 +1736,7 @@
         "memo": "",
         "time": "",
         "createdAt": 1798814011399,
-        "order": 4
+        "order": 3
       },
       {
         "id": "todo_1798814056197_2v5sk",
@@ -1757,7 +1757,7 @@
         "status": "TODO",
         "memo": "",
         "time": "",
-        "order": 6,
+        "order": 5,
         "createdAt": 1798822980445
       },
       {
