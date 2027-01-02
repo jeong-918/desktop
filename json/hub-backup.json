@@ -1,7 +1,7 @@
 {
   "app": "eduhub_unified_v1",
   "version": 1,
-  "exportedAt": "2027-01-02T11:02:49.397Z",
+  "exportedAt": "2027-01-02T12:44:54.285Z",
   "students": [
     {
       "id": "STU-00188",
@@ -1821,7 +1821,7 @@
     {
       "id": "MOGO-DIAG-1798887769397",
       "studentId": "STU-63564",
-      "date": "2026-12-17",
+      "date": "2027-01-02",
       "examType": "진단(기출)",
       "examTitle": "[진단] 2026년 9월 고2",
       "subject": "수학",
@@ -4292,7 +4292,7 @@
       "subject": "수학",
       "examCode": "2026-G2-09",
       "examLabel": "2026년 9월 고2",
-      "date": "2026-12-17",
+      "date": "2027-01-02",
       "mode": "ox",
       "answers": {
         "1": {
