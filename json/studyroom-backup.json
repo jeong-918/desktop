@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2027-01-02T08:42:43.284Z",
+  "exportedAt": "2027-01-02T08:42:59.327Z",
   "version": 3,
   "data": {
     "students": [
@@ -20434,6 +20434,18 @@
         "subject": "수학",
         "type": "인강+문풀",
         "eval": "학습완료",
+        "start": "18:00",
+        "end": "22:00",
+        "minutes": 240,
+        "note": ""
+      },
+      {
+        "id": "log_mye6bztz7sma",
+        "studentId": "stu_mvxa04ymfwd2",
+        "date": "2026-12-31",
+        "subject": "수학",
+        "type": "인강+문풀",
+        "eval": "보완필요",
         "start": "18:00",
         "end": "22:00",
         "minutes": 240,
