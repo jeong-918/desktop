@@ -1,6 +1,6 @@
 {
   "app": "studyroom",
-  "exportedAt": "2027-01-02T08:40:27.041Z",
+  "exportedAt": "2027-01-02T08:40:36.544Z",
   "version": 3,
   "data": {
     "students": [
@@ -20361,6 +20361,18 @@
         "start": "18:10",
         "end": "20:00",
         "minutes": 110,
+        "note": ""
+      },
+      {
+        "id": "log_mye68xn4d2gm",
+        "studentId": "stu_mwn4ll3s1xvk",
+        "date": "2026-12-31",
+        "subject": "수학",
+        "type": "과제",
+        "eval": "학습완료",
+        "start": "20:00",
+        "end": "20:30",
+        "minutes": 30,
         "note": ""
       }
     ],
