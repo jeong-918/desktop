@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "appName": "통합 일정 관리",
-  "exportedAt": "2027-01-02T07:19:37.237Z",
-  "updatedAt": 1798874377237,
+  "exportedAt": "2027-01-02T07:29:30.141Z",
+  "updatedAt": 1798874970141,
   "daily": {
     "categories": [
       {
@@ -1743,7 +1743,7 @@
         "title": "중3 안형주 학부모 통화 -> 부재 + 데스크에서 문자 발송하도록 전달",
         "categoryId": "cat_1792046767402",
         "date": "2027-01-02",
-        "status": "TODO",
+        "status": "DONE",
         "memo": "",
         "time": "",
         "createdAt": 1798814056197,
@@ -1754,7 +1754,7 @@
         "title": "세미 인원 3명에 대해 등록, 자리배정 원장에게 요청해두기",
         "categoryId": "cat_1792046767402",
         "date": "2027-01-02",
-        "status": "TODO",
+        "status": "IN_PROGRESS",
         "memo": "",
         "time": "",
         "order": 5,
@@ -1770,6 +1770,17 @@
         "time": "",
         "order": 1,
         "createdAt": 1798869226091
+      },
+      {
+        "id": "todo_1798874970141_qbx7w",
+        "title": "4시 하남중3 이윤서 인터뷰 (화목토 남은 스케쥴 체크) - 영어 수업전",
+        "categoryId": "cat_1792046767402",
+        "date": "2027-01-05",
+        "status": "TODO",
+        "memo": "",
+        "time": "",
+        "order": 2,
+        "createdAt": 1798874970141
       }
     ]
   },
