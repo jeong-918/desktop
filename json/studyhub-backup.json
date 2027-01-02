@@ -1,9 +1,9 @@
 {
   "app": "studyhub",
-  "exportedAt": "2026-12-29T10:47:52.139Z",
+  "exportedAt": "2027-01-02T07:10:51.834Z",
   "state": {
     "schemaVersion": 2,
-    "activeStudentId": "std_1798300362767",
+    "activeStudentId": "std_1798531988233",
     "currentDateKey": "2026-11-23",
     "currentMonthKey": "2026-11",
     "subjects": [
